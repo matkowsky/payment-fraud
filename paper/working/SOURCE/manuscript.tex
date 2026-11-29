@@ -144,7 +144,7 @@ Jonathan Matkowsky
 
 New York, New York. Correspondence: Jonathan@matkowsky.com
 
-27 November 2026 · Accepted working draft for version 1.1 · Not
+29 November 2026 · Accepted working draft for version 1.1 · Not
 published · Not peer reviewed
 
 \FloatBarrier
@@ -1619,10 +1619,11 @@ and attribution records may already exist, and its two channel-state
 records are new. The records took 1.7 GB per million payments as JSON
 and 2.6 GB in a single-file SQLite store, and reading one payment's
 fraud-chargeback state and counting its reports took a median of 17
-microseconds. A query run's coverage record took about 900 bytes, and
-checking an absence claim against its runs took 38 microseconds
-(Supplement S4.4). These figures describe one synthetic file on one
-machine, not a platform's cost. Reviewer time is not measured.
+microseconds. In a separate synthetic test, a query run's coverage
+record took about 900 bytes, and checking an absence claim against its
+runs took a median of 59 microseconds (Supplement S4.4). These tests ran
+on one machine and do not estimate a platform's costs. Reviewer time is
+not measured.
 
 \hypertarget{public-cases-two-replays-14-complaints-and-three-court-records}{%
 \subsubsection{8.5 Public cases: two replays, 14 complaints and three

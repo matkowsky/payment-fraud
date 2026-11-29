@@ -131,6 +131,7 @@ Accepted pull requests:
 - [#138](https://github.com/matkowsky/payment-fraud/pull/138) Distinguish court findings from draft and receiver accounts
 - [#140](https://github.com/matkowsky/payment-fraud/pull/140) Review package: supplement links resolve; anonymous copy drops the rebuild claim
 - [#141](https://github.com/matkowsky/payment-fraud/pull/141) Clarify how to deliver the anonymous manuscript and supplemental files
+- [#142](https://github.com/matkowsky/payment-fraud/pull/142) Correct the manuscript’s absence-check timing
 
 | Document | Read the current version | Paragraphs changed | Added | Removed | Moved between documents |
 |---|---|---|---|---|---|
@@ -141,7 +142,7 @@ Accepted pull requests:
 
 **Changed, under "Threat Analytics Across Payment Products: Evidence Requirements for Agent Investigations", by the automatic status update:**
 
-<del>29</del><ins>27</ins> <del>October</del><ins>November</ins> 2026 · <del>Preprint,</del><ins>Accepted working draft for</ins> version <del>1.0</del><ins>1.1 · Not published</ins> · Not peer reviewed
+29 <del>October</del><ins>November</ins> 2026 · <del>Preprint,</del><ins>Accepted working draft for</ins> version <del>1.0</del><ins>1.1 · Not published</ins> · Not peer reviewed
 
 **Changed, under "Abstract", by [#69](https://github.com/matkowsky/payment-fraud/pull/69), [#127](https://github.com/matkowsky/payment-fraud/pull/127):**
 
@@ -923,9 +924,9 @@ A risk assessment and a rejected application identify similar <del>storefronts.<
 
 <ins>A platform that already logs decisions, payments and disputes can start with the records behind Table 2: each decision's effect on each outcome channel and each channel's state for each payment \(C1\), a gateway record of what each query covered and when each fact became known \(C2\), and a release step before an agent conclusion enters reusable memory \(C3\). Stripe already exposes parts of the first two \(Section 2.4\). Engineers can run Supplement S4's schemas, rules and checkers on a platform's records mapped to the schemas.</ins>
 
-**Added, under "8.4 Where to start and what it costs", by [#38](https://github.com/matkowsky/payment-fraud/pull/38), [#39](https://github.com/matkowsky/payment-fraud/pull/39), [#45](https://github.com/matkowsky/payment-fraud/pull/45), [#57](https://github.com/matkowsky/payment-fraud/pull/57), [#109](https://github.com/matkowsky/payment-fraud/pull/109):**
+**Added, under "8.4 Where to start and what it costs", by [#38](https://github.com/matkowsky/payment-fraud/pull/38), [#39](https://github.com/matkowsky/payment-fraud/pull/39), [#45](https://github.com/matkowsky/payment-fraud/pull/45), [#57](https://github.com/matkowsky/payment-fraud/pull/57), [#109](https://github.com/matkowsky/payment-fraud/pull/109), [#142](https://github.com/matkowsky/payment-fraud/pull/142):**
 
-<ins>To estimate C1's cost, one million synthetic payments with two outcome channels each were built from the schema's valid conformance case \(Supplement S4.3\). Each payment needed about four records; its decision and attribution records may already exist, and its two channel-state records are new. The records took 1.7 GB per million payments as JSON and 2.6 GB in a single-file SQLite store, and reading one payment's fraud-chargeback state and counting its reports took a median of 17 microseconds. A query run's coverage record took about 900 bytes, and checking an absence claim against its runs took 38 microseconds \(Supplement S4.4\). These figures describe one synthetic file on one machine, not a platform's cost. Reviewer time is not measured.</ins>
+<ins>To estimate C1's cost, one million synthetic payments with two outcome channels each were built from the schema's valid conformance case \(Supplement S4.3\). Each payment needed about four records; its decision and attribution records may already exist, and its two channel-state records are new. The records took 1.7 GB per million payments as JSON and 2.6 GB in a single-file SQLite store, and reading one payment's fraud-chargeback state and counting its reports took a median of 17 microseconds. In a separate synthetic test, a query run's coverage record took about 900 bytes, and checking an absence claim against its runs took a median of 59 microseconds \(Supplement S4.4\). These tests ran on one machine and do not estimate a platform's costs. Reviewer time is not measured.</ins>
 
 **Added, under "8.5 Public cases: two replays, 14 complaints and three court records", by [#38](https://github.com/matkowsky/payment-fraud/pull/38), [#39](https://github.com/matkowsky/payment-fraud/pull/39), [#57](https://github.com/matkowsky/payment-fraud/pull/57), [#59](https://github.com/matkowsky/payment-fraud/pull/59), [#90](https://github.com/matkowsky/payment-fraud/pull/90), [#127](https://github.com/matkowsky/payment-fraud/pull/127):**
 
@@ -1128,7 +1129,7 @@ The next test is operational <del>value. Evaluations must determine</del><ins>va
 
 **Changed, under "Supplement: signals, interfaces and worked-example data", by the automatic status update:**
 
-<del>29</del><ins>27</ins> <del>October</del><ins>November</ins> 2026 · <del>Supplement</del><ins>Accepted</ins> <del>to</del><ins>working</ins> <del>preprint</del><ins>draft for</ins> version <del>1.0</del><ins>1.1 · Not published</ins> · Not peer reviewed
+29 <del>October</del><ins>November</ins> 2026 · <del>Supplement</del><ins>Accepted</ins> <del>to</del><ins>working</ins> <del>preprint</del><ins>draft for</ins> version <del>1.0</del><ins>1.1 · Not published</ins> · Not peer reviewed
 
 **Changed, under "Supplement: signals, interfaces and worked-example data", by [#3](https://github.com/matkowsky/payment-fraud/pull/3), [#68](https://github.com/matkowsky/payment-fraud/pull/68), [#90](https://github.com/matkowsky/payment-fraud/pull/90), [#103](https://github.com/matkowsky/payment-fraud/pull/103), [#106](https://github.com/matkowsky/payment-fraud/pull/106), [#130](https://github.com/matkowsky/payment-fraud/pull/130):**
 
