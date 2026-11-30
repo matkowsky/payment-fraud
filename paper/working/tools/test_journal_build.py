@@ -123,4 +123,14 @@ try:
     assert jb.anonymous_supplement(check_only=True)[1], 'a changed word in the anonymous supplement must fail'
 finally:
     jb.article_tex = real_tex
+
+# PDF text: the first page's author address, read after the page's last line, must not split a paragraph
+# that continues on page 2. Elsewhere, a line that starts the same way is kept.
+heads = {jb.norm('Title'), ''}
+page1 = 'Title\nFirst half of a paragraph\nAuthor’s address: A. Author, City, a@example.com.\n'
+page2 = 'Title\n2\nsecond half of it.\n'
+text = jb.norm('\n'.join(jb.clean_page(p, n, heads) for n, p in enumerate([page1, page2], 1)))
+assert jb.norm('First half of a paragraph second half of it.') in text, text
+assert jb.norm('Author’s address:') not in text
+assert jb.norm('Author’s address: kept') in jb.norm(jb.clean_page('Body\nAuthor’s address: kept\n', 2, heads))
 print('OK')
