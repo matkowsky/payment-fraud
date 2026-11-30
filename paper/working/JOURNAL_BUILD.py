@@ -269,20 +269,27 @@ def pdf_text(pdf, mode, title):
     crop = ['-x', '70', '-y', '0', '-W', str(int(w) - 70), '-H', str(int(h))] if mode == 'anonymous' else []
     pages = run(['pdftotext', *crop, str(pdf), '-']).split('\f')
     heads = {norm(title), norm('Jonathan Matkowsky'), norm('Anon.'), ''}
-    out = []
-    for n, page in enumerate(pages, 1):
-        page = re.sub(r'Digit\. Threat\. Res\. Pract\., Vol\. \d+, No\. \d+, Article \S*\. Publication date: \w+ \d{4}\.', '', page)
-        lines = page.split('\n')
-        # Running head and folio: the first lines of each page, in whatever order pdftotext reads them.
-        head, folio = [], False
-        for k, l in enumerate(lines[:8]):
-            s = norm(l)
-            if s in heads: head.append(k)
-            elif not folio and s == str(n): head.append(k); folio = True
-        lines = [l for k, l in enumerate(lines) if k not in head]
-        # Draft-mode figure boxes print their file name.
-        out.append('\n'.join(l for l in lines if not re.fullmatch(r'\s*FIGURES/\S+\.pdf\s*', l)))
-    return '\n'.join(out)
+    return '\n'.join(clean_page(page, n, heads) for n, page in enumerate(pages, 1))
+
+
+def clean_page(page, n, heads):
+    page = re.sub(r'Digit\. Threat\. Res\. Pract\., Vol\. \d+, No\. \d+, Article \S*\. Publication date: \w+ \d{4}\.', '', page)
+    lines = page.split('\n')
+    # Running head and folio: the first lines of each page, in whatever order pdftotext reads them.
+    head, folio = [], False
+    for k, l in enumerate(lines[:8]):
+        s = norm(l)
+        if s in heads: head.append(k)
+        elif not folio and s == str(n): head.append(k); folio = True
+    lines = [l for k, l in enumerate(lines) if k not in head]
+    # The preprint's first page ends with the author's address, a footnote that pdftotext reads after the
+    # page's last line of text. Drop it and the rest of the page, or it splits a paragraph that continues on
+    # page 2. If pdftotext ever reads it earlier, body text is lost and the check fails, not passes.
+    if n == 1:
+        cut = next((k for k, l in enumerate(lines) if re.match(r"\s*Authors?['’]s? address(es)?:", l)), None)
+        if cut is not None: lines = lines[:cut]
+    # Draft-mode figure boxes print their file name.
+    return '\n'.join(l for l in lines if not re.fullmatch(r'\s*FIGURES/\S+\.pdf\s*', l))
 
 
 def pdf_check(units, pdf, mode, log, citeproc):
