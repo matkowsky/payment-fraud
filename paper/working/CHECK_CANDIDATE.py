@@ -63,7 +63,7 @@ if not SOURCES_ONLY:
     assert set(re.findall(r'<div id="ref-([^"]+)"', t)) == mkeys
     assert set(re.findall(r'<div id="ref-([^"]+)"', ts)) == skeys
 assert {x['citation_key'] for x in rows('S1_CITED_SOURCE_NOTES.csv')} == refkeys
-assert set(re.findall(r'\*\*Table (\d+)\.', body)) == set(map(str, range(1, 4)))
+assert not re.findall(r'\*\*Table (\d+)\.', body)  # the manuscript has no tables
 assert set(re.findall(r'\*\*Figure (\d+)\.', body)) == set(map(str, range(1, 3)))
 for path in re.findall(r'!\[[^]]*\]\(([^)]+)\)', body):
     assert (B / 'SOURCE' / path).is_file(), path
@@ -360,9 +360,9 @@ assert 'seven are new failures of the rules, one does not break a requirement, a
 assert 'the round 1 rules had rejected three of 13' in sbody and 'the two agreed on seven' in sbody
 assert ('10 of its next 12 histories meant to break a requirement passed, seven through new gaps. Revised again and frozen, '
         'the rules rejected 11 of 13 such histories from a third model') in sbody  # Supplement S12.1
-assert 'three adversarial rounds tested the rules' in body  # abstract and Section 1; counts in Table 3 and S12.1
+assert 'three adversarial rounds tested the rules' in body  # abstract and Section 1; counts in Tables S12.1 and S4.4
 assert ('46 adversarial histories in three rounds (S4.4) | Resistance to evasion: 10 of 12 attempts passed in round 2, and '
-        "round 3's tester differed") in body and len(outside) + len(held) + len(third) == 46
+        "round 3's tester differed") in sbody and len(outside) + len(held) + len(third) == 46
 # Docket check (Supplement S10.3): all 14 dockets of the count were searched; one holds a counted document.
 dockets = list(csv.DictReader((B / 'tools/receiver_report/DOCKET_CHECK.csv').open(encoding='utf-8')))
 units14 = [r['unit'] for r in csv.DictReader((B / 'tools/complaint_audit/UNITS.csv').open(encoding='utf-8'))]
@@ -395,7 +395,7 @@ for said in ('the report states two of the seven tactics as fact, and both are t
              'One result fits the records, by analogy only.'):
     assert said in sbody, said
 assert 'Three court records were then read against the specification (S10.2 to S10.4)' in sbody  # Supplement S12.9
-assert body.count('Three court records describe most of those tactics and mark a limit') == 1 and '| Court records describe most tactics |' in body
+assert body.count('Three court records describe most of those tactics and mark a limit') == 1 and '| Court records describe most tactics |' in sbody
 assert 'tactics as fact' not in body  # the reports are not court findings
 # Section 8.5's figures for the court records, against the first case's sheet and transcribed tables.
 apex = {r['tactic'].split()[0]: r['stated'] for r in csv.DictReader((B / 'tools/receiver_report/FINDINGS.csv').open(encoding='utf-8'))}
@@ -451,7 +451,7 @@ assert '21 of its 110 in-scope techniques have no retained mechanism' in body
 result = {'signals': 71, 'families': 12, 'pairs': 163, 'explicit_inference_pairs': 9, 'lineage': 'valid and acyclic',
           'source_directory': 61, 'source_join_rows': 126, 'allocation': dict(counts),
           'posting_priority': {'candidates': 24, 'tier1': 26, 'tier1_with_posting_topic': 23, 'their_links': 65}, 'functions': 24,
-          'public_counterparts': dict(public), 'cited_works': 134, 'cited_in_manuscript': len(mkeys), 'cited_in_supplement': len(skeys), 'tables': 3, 'figures': 2,
+          'public_counterparts': dict(public), 'cited_works': 134, 'cited_in_manuscript': len(mkeys), 'cited_in_supplement': len(skeys), 'tables': 0, 'figures': 2,
           'synthetic': {'transactions': 400, 'chargebacks': 8, 'alerts': 14, 'overlap': 2, 'union': 20,
                         'chargeback_ratio': .02, 'broader_report_ratio': .05, 'undeduplicated_sum_rejected': .055,
                         'D_by_recording_account': by_recording['D'], 'D_by_transaction_attribution': by_attribution['D'],

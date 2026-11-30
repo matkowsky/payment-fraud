@@ -605,7 +605,7 @@ The detection candidate needs an appropriate outcome. A payout moves an account'
 
 Victim reports and incident findings have no defined reporting window here. Those channels can supply confirmed positives but cannot reach “matured with no report.” Evaluation must either justify a delay model, as conversion research does in its setting [@Chapelle2014Delayed], or leave negatives unconfirmed. The recorded decision and channel states determine which interpretation is available.
 
-**The blocked payout in manuscript Table 2 (manuscript Section 8.3).** Excluding the case is valid only for a rate explicitly restricted to completed transfers. Estimating outcomes over all attempted payouts retains it in the target population and must address its unobserved outcome.
+**The blocked payout in Table S12.2 (manuscript Section 8.3).** Excluding the case is valid only for a rate explicitly restricted to completed transfers. Estimating outcomes over all attempted payouts retains it in the target population and must address its unobserved outcome.
 
 ### S6.2 Trace B: narrative
 
@@ -652,9 +652,9 @@ Any change to report links or outcome definitions must be stated. If it applies 
 [CHECK_CANDIDATE.py](../CHECK_CANDIDATE.py) checks these calculations and excludes the +1-day destination-reuse link from the +30-minute assessment. It also checks identifiers, counts, feature lineage, citation-reference agreement and links between files. [REPRODUCE.md](../REPRODUCE.md) gives build and verification instructions. These are checks of the supplied artifacts and arithmetic, not an evaluation of the proposed system.
 
 
-Manuscript Table 2 uses eleven signals: SIG-04, SIG-15, SIG-16, SIG-18, SIG-20, SIG-24, SIG-25, SIG-32, SIG-56, SIG-58 and SIG-71. Their complete lineage inputs and the storage requirements are also needed. These examples explain the required context without claiming that each named signal is uniquely necessary. The denominator requires the eligible completed-transaction cohort from SIG-27, including transactions without reports.
+Table S12.2 uses eleven signals: SIG-04, SIG-15, SIG-16, SIG-18, SIG-20, SIG-24, SIG-25, SIG-32, SIG-56, SIG-58 and SIG-71. Their complete lineage inputs and the storage requirements are also needed. These examples explain the required context without claiming that each named signal is uniquely necessary. The denominator requires the eligible completed-transaction cohort from SIG-27, including transactions without reports.
 
-**Context each row of manuscript Table 2 needs (manuscript Section 8.3).** The first two rows need request coverage, credential exposure, destination history and learned times. The second row also needs the frozen assessment and its freeze time, which the assessment store holds; none of the eleven signals records it. The third needs the control's effect on each channel. The fourth needs verified report-to-transaction links, deduplication and versioned cluster membership, which Trace B builds from storefront-to-merchant links. The fifth needs the separation between observations and organizational memory.
+**Context each row of Table S12.2 needs (manuscript Section 8.3).** The first two rows need request coverage, credential exposure, destination history and learned times. The second row also needs the frozen assessment and its freeze time, which the assessment store holds; none of the eleven signals records it. The third needs the control's effect on each channel. The fourth needs verified report-to-transaction links, deduplication and versioned cluster membership, which Trace B builds from storefront-to-merchant links. The fifth needs the separation between observations and organizational memory.
 
 ## S7. Evaluation conditions
 
@@ -1203,6 +1203,10 @@ Businesses, customers and outside sources can supply content the agent reads: st
 
 The architecture treats this material as data with no authority over instructions or tools. The gateway enforces task and tenant scope, least privilege, the allowed tools, query limits and outbound-traffic restrictions. These boundaries constrain access and action even if hostile input influences reasoning.
 
+**Approvals, memory and outbound traffic have separate controls.** Approval binds to the exact operation reviewed and never grants authority over accounts, payments or controls [@Kumar2026]. Proposed lessons stay outside organizational memory until testing, quality review and human release, and outbound traffic is restricted, because memory-poisoning routes are documented and injected instructions have passed user data to attackers [@Dash2026; @Greshake2023]. Testing includes adaptive attackers [@Nasr2025]; S11.3 gives the details.
+
+One consequential attack produces a plausible but false benign explanation. Human release alone does not defeat it.
+
 ### S12.6 Channel rules, interference, exploration and measured ratios (manuscript Section 7.1)
 
 Interference matters most when blocked actors move to sibling accounts or other merchants. Links from each report to every decision that may have shaped it make these dependencies visible; they do not remove them.
@@ -1233,11 +1237,15 @@ A reusable procedure follows a different path. A productive query, a useful move
 
 After testing, quality review and human release, a lesson may be reused within a defined scope and version. It remains monitored and can be withdrawn. This is controlled learning (responsibility 23 in S4).
 
+New evidence may require correcting or retracting released intelligence. The correction links to the original, retains the new evidence's provenance, repeats applicable review and release, and notifies downstream users where warranted.
+
+Memory-poisoning and experience-reuse studies show how planted or mistaken entries can steer later work [@Dash2026; @Xiong2026MemoryManagement]. A validated lesson therefore guides procedure; it is never evidence that the suspected activity occurred in the current case.
+
 ### S12.8 Cost measurements (manuscript Section 8.4)
 
 To estimate C1's cost, one million synthetic payments with two outcome channels each were built from the schema's valid conformance case (S4.3). Each payment needed about four records; its decision and attribution records may already exist, and its two channel-state records are new. The records took 1.7 GB per million payments as JSON and 2.6 GB in a single-file SQLite store, and reading one payment's fraud-chargeback state and counting its reports took a median of 17 microseconds. In a separate synthetic test, a query run's coverage record took about 900 bytes, and checking an absence claim against its runs took a median of 59 microseconds (S4.4). These tests ran on one machine and do not estimate a platform's costs. Reviewer time is not measured.
 
-A platform that already logs decisions, payments and disputes can start with the records behind manuscript Table 2: each decision's effect on each outcome channel and each channel's state for each payment (C1), a gateway record of what each query covered and when each fact became known (C2), and a release step before an agent conclusion enters reusable memory (C3). Stripe already exposes parts of the first two (manuscript Section 2.4). Engineers can run S4's schemas, rules and checkers on a platform's records mapped to the schemas.
+A platform that already logs decisions, payments and disputes can start with the records behind Table S12.2: each decision's effect on each outcome channel and each channel's state for each payment (C1), a gateway record of what each query covered and when each fact became known (C2), and a release step before an agent conclusion enters reusable memory (C3). Stripe already exposes parts of the first two (manuscript Section 2.4). Engineers can run S4's schemas, rules and checkers on a platform's records mapped to the schemas.
 
 ### S12.9 Public cases in detail (manuscript Section 8.5)
 
@@ -1271,6 +1279,10 @@ Two payment-agent preprints show why specification and operational benefit must 
 
 The closest designs differ in who authorizes reuse and what a reused item can establish. Anamnesis needs a separately recorded grant, not necessarily from a human, before a model-derived claim gains authority [@Dan2026Anamnesis]; GovMem permits automatic promotion or human review [@Qi2026GovMem]; and Quipu's write gate requires human approval only under some policies [@Brown2026Quipu]. A data-governance preprint is closer on authorization: no agent-proposed metadata decision is committed before a steward reviews it, and only verified records are admitted as precedent, but it does not say who authorizes promotion or what a retrieved precedent may establish [@Akhtar2026Contestable]. In Stripe's agent-assisted fraud modeling, the agents received earlier results for one attack, and the account does not say whether those were approved for reuse [@Drapeau2026ScalingRadar]. A threat-detection design drops its own compiled detections at ingest but leaves as a residual risk an analyst who copies one into a report that is later ingested [@Evron2026AdversaryBrains]. S9.4 describes these designs in full.
 
+Three financial-sector and audit documents on AI agents partly parallel C2, C3 and E8 (S9.3), but none asks for outcome records by channel (C1), separates when a fact held from when it became available to queries (C2), or requires human release before a conclusion is reused from memory (C3).
+
+Two runtime-governance designs for financial agents bar context from authorizing actions and limit what counts as evidence; neither requires human release before reuse [@Tang2026SAGEFin; @Szpruch2026RuntimeGovernance].
+
 ### S12.11 Derivation (manuscript Section 3)
 
 The scope, read on 27 September 2026, contains 88 product and feature entries. A retained mechanism must target a documented capability, serve a plausible adversary goal and have supporting public evidence. Stripe's public job postings for abuse, risk and machine-learning roles helped prioritize topics as a statement of its current priorities, not as evidence of incidents. S2 records the 99 candidate mechanisms, how postings set priorities, the nine search paths and each candidate's final disposition; every mapped mechanism also has supporting sources beyond postings.
@@ -1295,6 +1307,12 @@ Human tasking and release stay with people, and quality review remains independe
 
 For example, two accounts using the same device is an observation. Common control is an inference. A released report retaining that qualified inference becomes organizational memory; retrieving it creates no new observation. An investigator may follow its lineage to cite the original observations at their original times and sources.
 
+S4 defines 24 responsibilities for the investigation system. They are functions, not proposed teams or a required number of agents.
+
+Payment authorization, payouts and account-review systems produce C1's decision records; their operational owners sit outside the investigation responsibilities.
+
+The investigating agent may query permitted records and prepare intelligence, hunting and detection candidates, recommendations and proposed lessons. It cannot change accounts, payments or controls, certify its own output, or release conclusions into organizational memory.
+
 ### S12.13 Labels, store properties, public schemas and privacy (manuscript Section 5)
 
 This comparison shows how much of a required record a published interface already supplies and where the specification goes beyond it. It asks whether a proposed observation has at least a partial counterpart in a published object, field or event. Where the question applies, most signals have a partial counterpart, and a keyword search of the three published schemas found none for the rest.
@@ -1309,15 +1327,53 @@ A decision's reproducible snapshot need not copy the entire store. The system lo
 
 Privacy and operating obligations constrain the specification; S4.1 states them in full. A deployment must specify retention and deletion for each record class before collecting it. Append-only logs must still permit required deletion. The agent-and-approval ledger uses references to regulated data, not copies. Cross-business linking requires a stated purpose and authorization for each identifier type. This paper does not determine which legal basis applies in a particular deployment.
 
-### S12.14 Traces and model answers (manuscript Sections 8.3 and 8.6)
+A payment log, risk score and fraud report may concern the same transaction but establish different facts. The log records activity, the score a model's assessment, and the report what someone alleged. Copies of one report are not independent confirmations. The record's class makes these limits explicit.
 
-Each row of manuscript Table 2 isolates one requirement. The first two rows of manuscript Table 1 are pairs of histories in which two requirements hold and only the third shows whether an absence is a negative (S4.4).
+### S12.14 Traces, their conclusions and model answers (manuscript Sections 8.1 to 8.3 and 8.6)
 
-Two rows of manuscript Table 2 add hypothetical conditions: Trace A's payout is permanently blocked, and Trace B retrieves an earlier assessment of the same descriptor pattern. Omission does not force an error; it removes information needed to rule the error out.
+Each row of Table S12.2 isolates one requirement. The first two cases of manuscript Section 1 are pairs of histories in which two requirements hold and only the third shows whether an absence is a negative (S4.4).
+
+Two rows of Table S12.2 add hypothetical conditions: Trace A's payout is permanently blocked, and Trace B retrieves an earlier assessment of the same descriptor pattern. Omission does not force an error; it removes information needed to rule the error out.
 
 Eight AI models from two vendors answered written versions of Traces A and B in two runs of 30 sessions per model and condition (S8; two models were added to the first after six had been scored). Given the cases alone, every model judged account D's chargeback rate lower than the others' in at least 25 sessions; given the C1 to C3 records, none did. That answer is correct on the counts the case lists. In the second run, fixed in advance, records modeled on what providers already document (manuscript Section 2.4) removed it as fully, so this question does not show what the specification adds. That run set such current-practice records against the C1 to C3 records in 32 planned comparisons: each model on two coverage questions, channel state and learned time. After correction for multiple tests, counted errors were more frequent with current-practice records in 4, less frequent in 2, both on learned time, and not shown to differ in 26. The models are not investigators, and the cases do not show how often such errors occur.
 
+**Table S12.2. Five conclusions that depend on recorded context.** Both columns use the stipulated observations. The comparison is logical, not a measured baseline. S4.4 gives four C2 and C3 dependencies as pairs of record histories that permit different conclusions but are identical once one group of fields is removed.
+
+| Question and fixed observations | If context is omitted | If context is retained |
+|---|---|---|
+| Did misuse begin after exposure? A seven-day query returns two hours of earlier history; changed requests appear at +19 minutes. | The lack of an earlier returned match does not distinguish absent activity from missing history. | The baseline is partial. The change is observed, but the onset of misuse remains inconclusive. |
+| Could the first assessment use destination reuse? The link was effective before exposure, learned at +1 day; the assessment was frozen at +30 minutes. | Effective-date ordering can introduce information unavailable at the decision. | Learned time excludes the link from that assessment. It may inform a later investigation; later labels may still evaluate the fixed assessment. |
+| Can a blocked payout receive a negative outcome label? The transfer never completes. | The absence of a return or victim report can be mistaken for a benign outcome. | The return-or-recall channel is closed, not negative. Victim-report and incident-finding channels remain open. The blocked case remains in any target cohort covering all attempts. |
+| Which transactions do reports concern? Four cohorts contain 400 transactions, eight with chargebacks; D001 and D002 are recorded at account-X. Two of fourteen alert resolutions overlap. | Recording-account counts show D at 0/100. Adding report flags gives 22/400 and changes the outcome definition. | Transaction links restore D to 2/100 and remove double counting. Chargebacks are 8/400 = 2%; the broader measure is 20/400 = 5%, with A and B at 8/100 and C and D at 2/100. Neither establishes fraud. |
+| Does an earlier released assessment corroborate the cluster finding? It concerns the same descriptor pattern. | The conclusion can become apparent independent support for itself. | The assessment supplies a hypothesis or context. It adds no root observation and no independent corroboration. |
+
+Two traces apply the specification to fixed hypothetical observations. Each asks what happened, which explanations remain plausible, and what further test would distinguish them. Table S12.2 gives what the recorded context changes. S6 gives each trace's reasoning and outputs, the synthetic transaction records and reproducible arithmetic.
+
+**Observations.** Nineteen minutes after publication, requests arrive through a residential proxy range with a different client fingerprint. The same burst creates a webhook endpoint, changes the payout destination and accelerates the payout schedule; the trace assumes the key permits these changes. The next day, delayed records show that the same verified destination identifier was attached to two other accounts before exposure.
+
+**Observations.** The hypothetical investigation links eleven storefronts that share two templates and a descriptor pattern and settle through four merchant accounts. A principal also appears on a closed account and the rejected application. In a synthetic cohort of 100 completed transactions per account, every account has a chargeback ratio of 2 percent once reports are linked to transactions. A separate chargeback-or-alert-resolution measure, counting each transaction once, is 5 percent pooled: 8 percent at A and B and 2 percent at C and D.
+
+Each row of Table S12.2 isolates one requirement, and two rows add hypothetical conditions. Omission does not force an error; it removes information needed to rule the error out (S12.14).
+
+That context costs storage, query work, controlled cross-account access and investigator time. E1 tests the first two rows of Table S12.2, E9, E3 and E8 the next three, and E5 the human work the agent creates; manuscript Section 8.4 estimates storage and query cost on synthetic data (S12.14).
+
 ### S12.15 Evaluation questions and strength of evidence (manuscript Section 9)
+
+**Table S12.1. Each claim, its evidence and what that evidence does not show.** S9.6 gives further limits.
+
+| Claim | Evidence | Not shown |
+|---|---|---|
+| Each field group changes what a history supports | Necessity pairs (true by construction); failing cases (S4.2, S4.4) | That the records improve investigations |
+| No two requirements replace the third | Two cross-requirement pairs (manuscript Section 8.3; S4.4) | That they cover every interaction |
+| Reference checkers apply the rules | Two checkers; 46 adversarial histories in three rounds (S4.4) | Resistance to evasion: 10 of 12 attempts passed in round 2, and round 3's tester differed |
+| Record costs on one synthetic file | Synthetic measurement (manuscript Section 8.4) | The cost of producing them on a platform |
+| Missing context changes conclusions | Two traces; eight AI models on written versions (manuscript Sections 8.1 to 8.3 and 8.6; S8) | How often; investigators' conclusions; use of learned time |
+| The records expose two alleged patterns | Synthetic replays and sweeps (manuscript Section 8.5; S10) | Detection on real data |
+| Each of the five tactics the records could expose is alleged in 5 to 13 of 14 FTC complaints | Count by two model coders and three model adjudicators (manuscript Section 8.5; S10.1) | How often the tactics occur; that a record would have exposed them; any human coding |
+| Court records describe most tactics | One model's reading; the three reports are not court findings (manuscript Section 8.5; S10.2 to S10.4) | Frequency; that a record would have helped |
+| The signals and responsibilities cover the mechanisms | The author's mapping; a model as second rater; an F3 crosswalk (manuscript Section 3; S2.2, S3) | Completeness; agreement between human coders |
+| No source states C1 to C3 together | Two searches (manuscript Section 2; S9.6) | That none exists |
+| C1's channel fields reflect network rules | Stripe's descriptions (manuscript Section 7.1) | The networks' own rules; other rails reviewed less fully |
 
 - **E2, unobserved outcomes:** which assumptions needed to estimate unobserved outcomes are defensible, and how sensitive are estimates to late or false reports?
 
