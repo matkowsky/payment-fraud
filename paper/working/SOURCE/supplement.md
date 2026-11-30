@@ -1148,3 +1148,69 @@ Sales can also be inflated or moved. One FTC complaint alleges plans to add stor
 Resolution also changes what becomes a chargeback. One FTC complaint alleges refunding on pre-dispute alerts to avoid chargeback recording; the resulting order was stipulated [@FTC2025Paddle]. Stripe's dispute guide says a business can proactively refund a payment flagged by an early fraud warning to prevent a dispute, while advising against refunding every flagged payment. It adds that such a refund does not affect the fraud warning [@Stripe2026Disputes]. A lower chargeback ratio after alert resolution therefore does not establish less abuse.
 
 The records retain each alert, its resolution and any later chargeback. Transaction links allow a defined measure to count each affected transaction once. Table S7.1 summarizes the resulting requirements.
+
+## S12. Detail moved from the manuscript
+
+The manuscript summarizes each passage below in place. The passages are unchanged except that their cross-references now name the manuscript or the supplement.
+
+### S12.1 Adversarial rounds (manuscript Section 1)
+
+Draft schemas, 29 cross-record rules and two checkers make the requirements testable, and every rule has a failing case (S4). Fifteen histories written by a second model to test the rules exposed eight gaps, and the rules were revised on them. Against those revised and frozen rules, 10 of its next 12 histories meant to break a requirement passed, seven through new gaps. Revised again and frozen, the rules rejected 11 of 13 such histories from a third model; one passed under a stated limit, and one exposed a fault in a checker, since fixed. The testers differ, so this gain cannot be credited to the revision alone (S4.4). Two hypothetical investigations show which conclusions survive when particular records are missing, replays of two FTC complaints on synthetic records show what the records expose and miss, and a count across 14 such complaints shows how often each tactic is alleged. Three court records describe most of those tactics and mark a limit (manuscript Section 8).
+
+### S12.2 External knowledge and normalized observations (manuscript Section 5.1)
+
+External knowledge is identified separately by source and type. It may be an observation, such as an exposed API key, an assessment, or a published catalog of abuse techniques. It supports what that source observed or described, not by itself a claim that abuse occurred inside the platform.
+
+A class describes meaning, not reliability. A derived feature is only as reliable as its inputs and computation. An outcome label records who reported what and when; any separately established finding remains distinct.
+
+Each normalized observation preserves its source and event identifiers, schema version, entities and lineage. It records event time and learned time, plus actor and request identifiers where available. Its environment distinguishes production from tests, synthetic data, replay or emulation. Its *tenant scope* identifies the business or other boundary within which the data may be accessed and used. Delivery identifiers prevent repeated delivery from counting or acting on one event twice.
+
+### S12.3 Entity links (manuscript Section 5.3)
+
+**An entity link is not a claim of common control.** A verified identifier from the same namespace and relevant interval supports a stronger, or hard, link. A weaker, or soft, link may have several explanations: benign accounts can share a proxy IP address [@Liu2018GEM]. Both retain source and confounders (plausible alternative explanations). Account-age records address aged accounts sold for abuse [@Thomas2013]. S4 defines each relationship's fields.
+
+### S12.4 Coverage records, review and capacity (manuscript Sections 6.2 to 6.4)
+
+The rule checker (manuscript Section 6.4) and the quality reviewer read the full coverage record. The agent sees only information allowed by its scope, including counts only when disclosure is authorized. A scope-limited flag identifies when authorized scope is narrower than the task's named entities, without disclosing outside records. The checker restricts absence claims accordingly. An unassessable hypothesis differs from a query's status.
+
+Likewise, no chargebacks may mean no abusive completed payments, blocked attempts, immature reporting or reports attributed elsewhere. Resolving a pre-dispute alert, an issuer notice that can be addressed before a chargeback, may also avert one. The agent examines decision gates, report times and transaction links before interpreting the absence.
+
+Independent quality review examines the cited records directly, weighs contradicting evidence and alternative explanations, and checks attribution and fit to the intended reader. It verifies claims of detection validation against engineering evidence; detection development and threat-model integration (responsibilities 16 and 17 in S4) still perform that validation. Reviewers and checkers are subject to the same untrusted-content safeguards as the agent.
+
+When realistic volume forces reviewers to sample the cited records, sampling is tiered by materiality. Claims about named entities are checked in full, and every draft still requires human release. E8 tests this policy.
+
+Human review also creates a capacity limit. At an assumed 30 minutes per draft, review alone requires 10 hours daily at 20 drafts and 100 hours at 200, and half or twice that at 15 or 60 minutes. The system monitors release volume, returned drafts and the oldest queued draft. Urgent containment takes priority when the queue is saturated; expired drafts are discarded, not released automatically. E5 measures whether the agent's contribution justifies this work.
+
+### S12.5 Threat model (manuscript Section 6.5)
+
+The threat model includes four attacker positions: an external abuser controlling retrieved content; a merchant also supplying decisions and refund evidence; a compromised operator; and an insider with approval or release authority. Each plane's write rules must be evaluated against all four. No control in this design stops the fourth position from releasing a false claim or removing an agent-output or released-item link, because its authority permits both. Against that position the safeguards are the release record, the logged link removal, expiry and re-testing of exonerating items, and correction (manuscript Section 7.3). They can detect and limit such actions but do not prevent them.
+
+### S12.6 Interference, exploration and measured ratios (manuscript Section 7.1)
+
+Interference matters most when blocked actors move to sibling accounts or other merchants. Links from each report to every decision that may have shaped it make these dependencies visible; they do not remove them.
+
+Obtaining missing comparisons through prospective exploration would mean allowing some attempts the existing policy would block. That requires separate ethical, human and operational authorization. It is neither performed nor authorized here.
+
+FTC complaints allege pooling or spreading activity across accounts to evade monitoring, sales inflated with stored-value card purchases, processing continued through a linked account after closure, and refunds on pre-dispute alerts to keep chargebacks from being recorded [@FTC2020FirstData; @FTC2019Allied; @FTC2025Paddle]. Stripe's dispute guide says a refund on an early fraud warning can prevent a dispute [@Stripe2026Disputes]. The records therefore link each report to its transactions, keep payments the business or platform funds out of a ratio's denominator, measure a closure across linked accounts and keep each alert, its resolution and any later chargeback. Account and cluster ratios are comparable only with the same outcome definition, cohort and window (manuscript Section 8.2). A lower chargeback ratio after alert resolution does not establish less abuse (S11.4 and Table S7.1).
+
+### S12.7 Control errors (manuscript Section 7.2)
+
+A known control decision can have unknown correctness. A study of five commercial identity-verification products reported false negative rates of 10.5 to 53.1 percent, the share of genuine participants' verification attempts that were rejected [@Fatima2024]. It did not report fraud-detection results. Those cohort results cannot become probabilities that an individual platform decision is wrong.
+
+Denominators matter as much as percentages: S1 works through one login-challenge study's rates.
+
+### S12.8 Cost measurements (manuscript Section 8.4)
+
+To estimate C1's cost, one million synthetic payments with two outcome channels each were built from the schema's valid conformance case (S4.3). Each payment needed about four records; its decision and attribution records may already exist, and its two channel-state records are new. The records took 1.7 GB per million payments as JSON and 2.6 GB in a single-file SQLite store, and reading one payment's fraud-chargeback state and counting its reports took a median of 17 microseconds. In a separate synthetic test, a query run's coverage record took about 900 bytes, and checking an absence claim against its runs took a median of 59 microseconds (S4.4). These tests ran on one machine and do not estimate a platform's costs. Reviewer time is not measured.
+
+### S12.9 Public cases in detail (manuscript Section 8.5)
+
+In the first replay, the account view flags only when each account alone reaches the floor, at about 2,500 captures a period; a view over recorded links flags the group from about 350 (Figure 3A). The linked view also flags legitimate groups, in at least 98 percent of runs at report rates of 1.75 to 3 percent (Figure 3B), so it belongs beside the account view, not in its place. In the second replay, one account reaches the chargeback rule's 100 chargebacks a month only at about 4,000 payments a month, if a fifth of reported payments are refunded before a dispute; the modeled accounts had 185 (Figure 3C). The rule the complaint attributes to Visa, fraud reports at $75,000 a month or 1 percent of sales by value [@FTC2019Allied], flags in at least 98 percent of runs at every volume swept; it needs the separate fraud-report channel and each report's amount. With no count floor it also flags an account at an assumed legitimate rate of 0.3 percent in 39 to 54 percent of runs below 200 payments a month.
+
+Three searches found 14 FTC pleadings, filed 1 January 2019 to 16 November 2026, that first charge a payment provider over processing for other sellers; each was coded against a sheet of seven tactics fixed beforehand (S10.1). Two language models coded them separately and gave the same mark in 78 of 98 cells (pooled kappa 0.60). Three further models ruled on the differences; a ruling stands only where all three agreed, and the other marks are disputed, so some counts are ranges. No human coded a complaint or ruled on a difference, and agreed marks were not rechecked.
+
+As alleged, several sellers' sales ran through one merchant account in 12 to 13 of the 14 complaints. Accounts were opened under shells or straw owners, or with false statements about who the seller was, in 10 to 12. A descriptor, name or account was changed so that history would not follow the seller in 7 to 12. One seller's sales were split across accounts to stay under a threshold in 6 to 8, and refunds or alerts were used so that chargebacks would not be recorded in 5. These are the five tactics the specified records could expose if the needed data were recorded; an allegation does not show that a record would have exposed the conduct. Of the 10 to 12 alleging split volume or front accounts, 9 to 12 tie a shared attribute, such as an owner, address or website, to them.
+
+Two results cut the other way. Padding with small or sham sales, which the records cannot expose, is alleged in 4 complaints. And all 14 allege that a defendant saw chargeback or fraud-report levels, program notices, complaints or warnings about a seller and kept processing. On those allegations the evidence was not missing, and no record makes a processor act. Enforced cases are selected, and the count cannot show how far that explains the 14. The sheet was written after three of the 14 had been read; S10.1 gives every count without them.
+
+Three court records were then read against the specification (S10.2 to S10.4): an appeals opinion with a processor's draft internal report and, under a protocol that fixed in advance what would count against the records, two receivers' reports. One receiver's preliminary report describes four of the five tactics; it is not a court finding. Its seller sold through 57 nominee companies, which the receiver ties to volume caps and chargeback limits, and refunded alert-flagged orders daily; its U.K. books record refunds of 12.7 percent of sales beside chargebacks of 14.6. A processor's draft report describes losses unseen for 17 months in a reserve that accounting did not reconcile. The three records also bound the claim: in each case a processor had the information or ran the conduct, one offering new accounts after sending the seller its fraud figures, and account closures stopped neither receivership's operation. Three records, read once by one model, show neither frequency nor that a record would have changed an outcome.

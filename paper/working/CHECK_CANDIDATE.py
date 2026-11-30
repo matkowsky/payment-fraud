@@ -359,8 +359,8 @@ for said in ('It wrote 16 histories where the plan asked for 15', 'The frozen ch
 assert 'seven are new failures of the rules, one does not break a requirement, and two are unresolved' in sbody
 assert 'the round 1 rules had rejected three of 13' in sbody and 'the two agreed on seven' in sbody
 assert ('10 of its next 12 histories meant to break a requirement passed, seven through new gaps. Revised again and frozen, '
-        'the rules rejected 11 of 13 such histories from a third model') in body
-assert 'two of 12 adversarial histories from a second model and, after revision, 11 of 13 from a third' in body
+        'the rules rejected 11 of 13 such histories from a third model') in sbody  # Supplement S12.1
+assert 'three adversarial rounds tested the rules' in body  # abstract and Section 1; counts in Table 3 and S12.1
 assert ('46 adversarial histories in three rounds (S4.4) | Resistance to evasion: 10 of 12 attempts passed in round 2, and '
         "round 3's tester differed") in body and len(outside) + len(held) + len(third) == 46
 # Docket check (Supplement S10.3): all 14 dockets of the count were searched; one holds a counted document.
@@ -394,17 +394,17 @@ for said in ('the report states two of the seven tactics as fact, and both are t
              'All three results fixed in advance as counting against the records occur here, at least in part.',
              'One result fits the records, by analogy only.'):
     assert said in sbody, said
-assert 'Three court records were then read against the specification (Supplement S10.2 to S10.4)' in body
-assert body.count('Three court records describe most of those tactics and mark a limit') == 2 and '| Court records describe most tactics |' in body
+assert 'Three court records were then read against the specification (S10.2 to S10.4)' in sbody  # Supplement S12.9
+assert body.count('Three court records describe most of those tactics and mark a limit') == 1 and '| Court records describe most tactics |' in body
 assert 'tactics as fact' not in body  # the reports are not court findings
 # Section 8.5's figures for the court records, against the first case's sheet and transcribed tables.
 apex = {r['tactic'].split()[0]: r['stated'] for r in csv.DictReader((B / 'tools/receiver_report/FINDINGS.csv').open(encoding='utf-8'))}
 stated_fact = {t for t in ('T1', 'T2', 'T3', 'T5', 'T6') if apex[t].startswith('yes')}
-assert stated_fact == {'T1', 'T2', 'T5', 'T6'} and "One receiver's preliminary report describes four of the five tactics" in body
+assert stated_fact == {'T1', 'T2', 'T5', 'T6'} and "One receiver's preliminary report describes four of the five tactics" in sbody
 all_seven = {t for t in ('T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7') if apex[t].startswith('yes') or found[t]['stated'] == 'yes'}
-assert len(all_seven) == 5  # "most of those tactics" in the abstract and Section 1
+assert len(all_seven) == 5  # "most of those tactics" in Sections 1 and 8.5
 for said in ('57 nominee companies', 'refunds of 12.7 percent of sales beside chargebacks of 14.6', 'losses unseen for 17 months'):
-    assert said in body, said
+    assert said in sbody, said  # Supplement S12.9
 for said in ('57 nominee companies with 68 bank accounts', 'chargebacks of 14.6 percent of 2015 to 2018 sales and refunds of 12.7 percent',
              'The losses went undiscovered from August 2011 to January 2013'):
     assert said in sbody, said

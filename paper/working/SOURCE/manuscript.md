@@ -8,9 +8,9 @@ New York, New York. Correspondence: Jonathan@matkowsky.com
 
 ## Abstract
 
-Abuse of a payment platform can cross products and accounts, and the platform's own protective decisions change which outcomes can later be observed. A blocked payment cannot produce a chargeback; an incomplete search cannot establish absence; a reused conclusion cannot corroborate itself. This paper specifies the records an AI agent needs to investigate such cases under human authority, in three requirements. First, each outcome record links to the control decision that may have shaped it, with separate fields for reporting delay, outcomes the decision made unobservable, and false reports. Second, a gateway outside the agent records what each query actually covered, and every fact keeps when it happened and when the system learned it. Third, a person must release a conclusion before it enters organizational memory for reuse; a released conclusion serves only as a hypothesis or context, and any record an agent output informed links back to that output.
+Abuse of a payment platform can cross products and accounts, and the platform's own protective decisions change which outcomes can later be observed. A blocked payment cannot produce a chargeback; an incomplete search cannot establish absence; a reused conclusion cannot corroborate itself. This paper specifies the records an AI agent needs to investigate such cases under human authority, in three requirements. First, each outcome record links to the control decision that may have shaped it, with separate fields for reporting delay, outcomes the decision made unobservable, and false reports. Second, a gateway outside the agent records what each query covered, and every fact keeps when it happened and when the system learned it. Third, a person must release a conclusion before it enters organizational memory, where it serves only as a hypothesis or context.
 
-Draft schemas, 29 cross-record rules and two reference checkers make the requirements testable; frozen rules rejected two of 12 adversarial histories from a second model and, after revision, 11 of 13 from a third. A model-coded count across 14 FTC complaints shows how often each tactic is alleged. Three court records describe most of those tactics and mark a limit: in each, a processor had the information or ran the conduct. Synthetic replays of two complaints show what the records expose and miss. In two hypothetical investigations, AI models given written versions made more counted errors with records modeled on providers' documentation than with the specified records in 4 of 32 planned comparisons, and fewer in 2. Public sources supply the premises, and Stripe's documentation an illustrative product scope. The specification is a synthesis of established methods and recent agent-governance designs, not a new method. The architecture has not been built, no private platform data were used, its only experiments use synthetic records, one simulation and written cases answered by AI models, and no practitioner has reviewed it. The supplement provides the schemas, checkers and a closed-case audit kit for field studies.
+Draft schemas, 29 cross-record rules and two reference checkers make the requirements testable, and three adversarial rounds tested the rules. Synthetic replays of two FTC complaints show what the records expose and miss, a model-coded count across 14 complaints shows how often each tactic is alleged, and three court records mark a limit. In two hypothetical investigations, AI models given written versions made more counted errors with records modeled on providers' documentation than with the specified records in 4 of 32 planned comparisons, and fewer in 2. The specification synthesizes established methods and recent agent-governance designs. The architecture has not been built, no private data were used, and no practitioner has reviewed it.
 
 **Keywords:** payment fraud, abuse investigation, threat intelligence, selective labels, agent memory, provenance, human oversight
 
@@ -52,7 +52,7 @@ The contribution is three requirements on the investigation's records:
 
 The requirements work together. C1 identifies which outcomes the platform's decisions left observable. C2 establishes what an investigation examined and could have known. C3 prevents the resulting interpretation from returning as independent support for itself. A record can satisfy one requirement and still mislead an investigation through a failure of another (Section 8.3).
 
-Draft schemas, 29 cross-record rules and two checkers make the requirements testable, and every rule has a failing case (Supplement S4). Fifteen histories written by a second model to test the rules exposed eight gaps, and the rules were revised on them. Against those revised and frozen rules, 10 of its next 12 histories meant to break a requirement passed, seven through new gaps. Revised again and frozen, the rules rejected 11 of 13 such histories from a third model; one passed under a stated limit, and one exposed a fault in a checker, since fixed. The testers differ, so this gain cannot be credited to the revision alone (Supplement S4.4). Two hypothetical investigations show which conclusions survive when particular records are missing, replays of two FTC complaints on synthetic records show what the records expose and miss, and a count across 14 such complaints shows how often each tactic is alleged. Three court records describe most of those tactics and mark a limit (Section 8).
+Draft schemas, 29 cross-record rules and two checkers make the requirements testable, and every rule has a failing case; three adversarial rounds tested the rules (Section 9.2; Supplement S4.4 and S12.1). Two hypothetical investigations show which conclusions survive when particular records are missing, replays of two FTC complaints on synthetic records show what the records expose and miss, and a count across 14 such complaints shows how often each tactic is alleged. Three court records describe most of those tactics and mark a limit (Section 8).
 
 The intended readers design, audit or evaluate investigation systems. Stripe's public product pages and documentation supply an illustrative product scope, not a description of its internal systems. The paper reports no implementation of the architecture and no measurement on platform data; its only experiments use synthetic records (Sections 8.4 and 8.5), one simulation of an interval method (Supplement S7.1) and written cases answered by AI models (Section 8.6). Sections 2 and 3 give the prior work and the derivation. Sections 4 and 5 answer RQ1, with Section 6.3 and Supplement Table S4.2 adding the agent's analytical capabilities; Section 6 answers RQ2 and Section 7 RQ3. Section 8 applies the design to hypothetical and public cases, and Section 9 states how its value would be tested.
 
@@ -176,11 +176,7 @@ The specification uses seven record classes (Supplement Figure S3.1):
 - **Analytical inferences** state conclusions drawn from evidence.
 - **Finished intelligence**, also called released intelligence, is analysis approved for reuse.
 
-External knowledge is identified separately by source and type. It may be an observation, such as an exposed API key, an assessment, or a published catalog of abuse techniques. It supports what that source observed or described, not by itself a claim that abuse occurred inside the platform.
-
-A class describes meaning, not reliability. A derived feature is only as reliable as its inputs and computation. An outcome label records who reported what and when; any separately established finding remains distinct.
-
-Each normalized observation preserves its source and event identifiers, schema version, entities and lineage. It records event time and learned time, plus actor and request identifiers where available. Its environment distinguishes production from tests, synthetic data, replay or emulation. Its *tenant scope* identifies the business or other boundary within which the data may be accessed and used. Delivery identifiers prevent repeated delivery from counting or acting on one event twice.
+A class describes meaning, not reliability. External knowledge, such as an exposed API key, is identified separately by source and type. Each normalized observation keeps its source and identifiers, lineage, event and learned times, environment and tenant scope (Supplement S12.2).
 
 Supplement Table S3.1 organizes the signals by family and class, and S3 defines each signal and the inputs of every derived feature.
 
@@ -210,7 +206,7 @@ A decision's reproducible snapshot need not copy the entire store. The system lo
 
 **Channel state differs from report presence and access.** For each affected item, channel and read time, the records distinguish an open channel, a temporary delay, a permanent closure and unknown state. A missing report counts as a negative only after a defined window that remained open and was fully covered, and only under the channel's original meaning. Even then it is provisional, because network and bank rules can reopen a window. Inaccessible records do not erase a known channel state (Supplement S11.1).
 
-**An entity link is not a claim of common control.** A verified identifier from the same namespace and relevant interval supports a stronger, or hard, link. A weaker, or soft, link may have several explanations: benign accounts can share a proxy IP address [@Liu2018GEM]. Both retain source and confounders (plausible alternative explanations). Account-age records address aged accounts sold for abuse [@Thomas2013]. Supplement S4 defines each relationship's fields.
+**An entity link is not a claim of common control.** Each link keeps its source, its strength and plausible alternative explanations (Supplement S12.3).
 
 ### 5.4 What public schemas reveal
 
@@ -251,7 +247,7 @@ The gateway that enforces the agent's scope (Section 6.5) also attaches the cove
 
 Fixed rules derive complete, partial, truncated, denied or unavailable status from that record; several statuses may apply. The agent can interpret results but cannot alter coverage fields. An unrecorded gap can still make a result appear complete, so recorded completeness is not knowledge of every possible loss.
 
-The rule checker (Section 6.4) and the quality reviewer read the full coverage record. The agent sees only information allowed by its scope, including counts only when disclosure is authorized. A scope-limited flag identifies when authorized scope is narrower than the task's named entities, without disclosing outside records. The checker restricts absence claims accordingly. An unassessable hypothesis differs from a query's status.
+The rule checker (Section 6.4) and the quality reviewer read the full coverage record; the agent sees only what its scope allows, and the checker restricts absence claims accordingly (Supplement S12.4).
 
 ### 6.3 Capabilities and their boundaries
 
@@ -259,7 +255,7 @@ Supplement Table S4.2 lists the agent's permitted capabilities. Every use is sco
 
 Entity links and labels require particular care. The agent retrieves each cluster's membership rule and version and tests benign explanations, including shared proxies [@Liu2018GEM].
 
-Likewise, no chargebacks may mean no abusive completed payments, blocked attempts, immature reporting or reports attributed elsewhere. Resolving a pre-dispute alert, an issuer notice that can be addressed before a chargeback, may also avert one. The agent examines decision gates, report times and transaction links before interpreting the absence.
+Likewise, an absence of chargebacks is interpreted only after the decision gates, report times and transaction links are examined (Section 7.1; Supplement S12.4).
 
 A detection candidate states the behavior to detect, its inputs and an evaluation plan. That plan covers label provenance and how an adversary might adapt.
 
@@ -269,9 +265,7 @@ A draft separates material claims from context; a claim is material when its fal
 
 A checker outside the agent enforces these rules before quality review. It rejects substitution of organizational memory for observations. It counts repeated records of one root observation once. That count is a lower bound: several extractions from one root can add information, but no more than the root holds [@Bara2026EpistemicSybil]. Each supporting record names the process or person that produced it. A record without a producer, or without inputs unless it is a source observation, counts as dependent and adds no root. Distinct roots are not automatically independent: shared sources, producers and common causes still need review. Supplement S4 lists the required fields.
 
-Independent quality review examines the cited records directly, weighs contradicting evidence and alternative explanations, and checks attribution and fit to the intended reader. It verifies claims of detection validation against engineering evidence; detection development and threat-model integration (responsibilities 16 and 17 in Supplement S4) still perform that validation. Reviewers and checkers are subject to the same untrusted-content safeguards as the agent.
-
-When realistic volume forces reviewers to sample the cited records, sampling is tiered by materiality. Claims about named entities are checked in full, and every draft still requires human release. E8 tests this policy.
+Independent quality review then examines the cited records directly, weighs contradicting evidence and alternative explanations, and checks attribution. When volume forces sampling, claims about named entities are still checked in full; E8 tests this policy (Supplement S12.4).
 
 Independence is a hypothesis, not a property guaranteed by a model name. E6 and E8 measure whether review catches attacks and planted errors. E8 plants errors taken from the agent's own earlier runs alongside independently written errors and reports the catch rate for each. Separate sessions may share errors through common weights [@Bara2026EpistemicSybil], and different models may share training data. A distinct method and organizational role can provide separation, but the reviewer must still examine the evidence.
 
@@ -279,7 +273,7 @@ Normal release follows quality review. The release decision records the person, 
 
 Urgent containment has a narrower route. An authorized on-call human may approve a reversible action, such as a payout pause or API-key restriction, within minutes; quality review follows, and the draft does not enter organizational memory this way. Reversible actions can still interrupt service, so outage-class actions require notification and a restoration path (Supplement S11.2).
 
-Human review also creates a capacity limit. At an assumed 30 minutes per draft, review alone requires 10 hours daily at 20 drafts and 100 hours at 200, and half or twice that at 15 or 60 minutes. The system monitors release volume, returned drafts and the oldest queued draft. Urgent containment takes priority when the queue is saturated; expired drafts are discarded, not released automatically. E5 measures whether the agent's contribution justifies this work.
+Human review also creates a capacity limit: at an assumed 30 minutes per draft, 20 drafts a day need 10 hours of review. Expired drafts are discarded, not released automatically, and E5 measures whether the agent's contribution justifies this work (Supplement S12.4).
 
 ### 6.5 Protect the investigation from its inputs
 
@@ -289,7 +283,7 @@ The architecture treats this material as data with no authority over instruction
 
 **Approvals, memory and outbound traffic have separate controls.** Approval binds to the exact operation reviewed and never grants authority over accounts, payments or controls [@Kumar2026]. Proposed lessons stay outside organizational memory until testing, quality review and human release, and outbound traffic is restricted, because memory-poisoning routes are documented and injected instructions have passed user data to attackers [@Dash2026; @Greshake2023]. Testing includes adaptive attackers [@Nasr2025]; Supplement S11.3 gives the details.
 
-The threat model includes four attacker positions: an external abuser controlling retrieved content; a merchant also supplying decisions and refund evidence; a compromised operator; and an insider with approval or release authority. Each plane's write rules must be evaluated against all four. No control in this design stops the fourth position from releasing a false claim or removing an agent-output or released-item link, because its authority permits both. Against that position the safeguards are the release record, the logged link removal, expiry and re-testing of exonerating items, and correction (Section 7.3). They can detect and limit such actions but do not prevent them.
+The threat model has four attacker positions, from an external abuser controlling retrieved content to an insider with approval or release authority. No control stops that insider from releasing a false claim; the release record, logged link removal, expiry and correction can detect and limit it (Supplement S12.5).
 
 One consequential attack produces a plausible but false benign explanation. Human release alone does not defeat it.
 
@@ -335,23 +329,17 @@ An observational evaluation must define its target population, the decisions it 
 
 Outcomes hidden by deterministic blocks support ranges, not a recovered comparison. With true resolved labels and no interference, if *m* of *n* attempts were blocked, and *k* allowed attempts are known fraud and *u* are unresolved, the share of these *n* that would be fraud if allowed lies between *k*/*n* and (*k* + *m* + *u*)/*n*.
 
-Interference matters most when blocked actors move to sibling accounts or other merchants. Links from each report to every decision that may have shaped it make these dependencies visible; they do not remove them.
-
-Delay and false reports add assumptions of their own (Supplement S7).
+Interference, delay and false reports add assumptions of their own (Supplement S7 and S12.6).
 
 These assumptions are joint. Allowed payments may receive chargebacks while blocked items receive investigator labels or complaints, with different delays and clocks. Separate fields make these differences visible; they do not make the observation processes independent.
 
-Obtaining missing comparisons through prospective exploration would mean allowing some attempts the existing policy would block. That requires separate ethical, human and operational authorization. It is neither performed nor authorized here.
-
 #### Attribution and resolution change measured ratios
 
-FTC complaints allege pooling or spreading activity across accounts to evade monitoring, sales inflated with stored-value card purchases, processing continued through a linked account after closure, and refunds on pre-dispute alerts to keep chargebacks from being recorded [@FTC2020FirstData; @FTC2019Allied; @FTC2025Paddle]. Stripe's dispute guide says a refund on an early fraud warning can prevent a dispute [@Stripe2026Disputes]. The records therefore link each report to its transactions, keep payments the business or platform funds out of a ratio's denominator, measure a closure across linked accounts and keep each alert, its resolution and any later chargeback. Account and cluster ratios are comparable only with the same outcome definition, cohort and window (Section 8.2). A lower chargeback ratio after alert resolution does not establish less abuse (Supplement S11.4 and Table S7.1).
+FTC complaints allege tactics that change measured ratios, such as spreading activity across accounts and refunding on pre-dispute alerts so that chargebacks are not recorded [@FTC2020FirstData; @FTC2019Allied; @FTC2025Paddle]. The records therefore link each report to its transactions and keep each alert and its resolution; a lower chargeback ratio after alert resolution does not establish less abuse (Supplement S12.6).
 
 ### 7.2 Measure control errors and user costs separately
 
-A known control decision can have unknown correctness. A study of five commercial identity-verification products reported false negative rates of 10.5 to 53.1 percent, the share of genuine participants' verification attempts that were rejected [@Fatima2024]. It did not report fraud-detection results. Those cohort results cannot become probabilities that an individual platform decision is wrong.
-
-Denominators matter as much as percentages: Supplement S1 works through one login-challenge study's rates.
+A known control decision can have unknown correctness. Published cohort error rates, such as identity-verification products' false negative rates, cannot become probabilities that an individual platform decision is wrong [@Fatima2024] (Supplement S12.7).
 
 The specification links a control decision to a correctness review where available and separately to applicable population error estimates. Each estimate retains its version, cohort, outcome window, denominator, uncertainty and scope. Evaluation weighs detection gain against legitimate-user cost. Unknown, not-assessed and failed-open states (a check that failed and let the activity proceed) remain distinct from low risk [@Stripe2026PAYG].
 
@@ -407,7 +395,7 @@ That context costs storage, query work, controlled cross-account access and inve
 
 A platform that already logs decisions, payments and disputes can start with the records behind Table 2: each decision's effect on each outcome channel and each channel's state for each payment (C1), a gateway record of what each query covered and when each fact became known (C2), and a release step before an agent conclusion enters reusable memory (C3). Stripe already exposes parts of the first two (Section 2.4). Engineers can run Supplement S4's schemas, rules and checkers on a platform's records mapped to the schemas.
 
-To estimate C1's cost, one million synthetic payments with two outcome channels each were built from the schema's valid conformance case (Supplement S4.3). Each payment needed about four records; its decision and attribution records may already exist, and its two channel-state records are new. The records took 1.7 GB per million payments as JSON and 2.6 GB in a single-file SQLite store, and reading one payment's fraud-chargeback state and counting its reports took a median of 17 microseconds. In a separate synthetic test, a query run's coverage record took about 900 bytes, and checking an absence claim against its runs took a median of 59 microseconds (Supplement S4.4). These tests ran on one machine and do not estimate a platform's costs. Reviewer time is not measured.
+On one million synthetic payments with two outcome channels each, C1's records took 1.7 GB as JSON, and reading one payment's fraud-chargeback state took a median of 17 microseconds; a query run's coverage record took about 900 bytes (Supplement S4.3, S4.4 and S12.8). These tests ran on one machine and do not estimate a platform's costs. Reviewer time is not measured.
 
 ### 8.5 Public cases: two replays, 14 complaints and three court records
 
@@ -417,15 +405,7 @@ Two FTC complaints were rebuilt as synthetic outcome records from the patterns a
 
 ![Figure 3: Share of runs flagged by each view as volume, report rate and payments a month change](../FIGURES/FIG3_REPLAY_SWEEPS.svg)
 
-In the first replay, the account view flags only when each account alone reaches the floor, at about 2,500 captures a period; a view over recorded links flags the group from about 350 (Figure 3A). The linked view also flags legitimate groups, in at least 98 percent of runs at report rates of 1.75 to 3 percent (Figure 3B), so it belongs beside the account view, not in its place. In the second replay, one account reaches the chargeback rule's 100 chargebacks a month only at about 4,000 payments a month, if a fifth of reported payments are refunded before a dispute; the modeled accounts had 185 (Figure 3C). The rule the complaint attributes to Visa, fraud reports at $75,000 a month or 1 percent of sales by value [@FTC2019Allied], flags in at least 98 percent of runs at every volume swept; it needs the separate fraud-report channel and each report's amount. With no count floor it also flags an account at an assumed legitimate rate of 0.3 percent in 39 to 54 percent of runs below 200 payments a month.
-
-Three searches found 14 FTC pleadings, filed 1 January 2019 to 16 November 2026, that first charge a payment provider over processing for other sellers; each was coded against a sheet of seven tactics fixed beforehand (Supplement S10.1). Two language models coded them separately and gave the same mark in 78 of 98 cells (pooled kappa 0.60). Three further models ruled on the differences; a ruling stands only where all three agreed, and the other marks are disputed, so some counts are ranges. No human coded a complaint or ruled on a difference, and agreed marks were not rechecked.
-
-As alleged, several sellers' sales ran through one merchant account in 12 to 13 of the 14 complaints. Accounts were opened under shells or straw owners, or with false statements about who the seller was, in 10 to 12. A descriptor, name or account was changed so that history would not follow the seller in 7 to 12. One seller's sales were split across accounts to stay under a threshold in 6 to 8, and refunds or alerts were used so that chargebacks would not be recorded in 5. These are the five tactics the specified records could expose if the needed data were recorded; an allegation does not show that a record would have exposed the conduct. Of the 10 to 12 alleging split volume or front accounts, 9 to 12 tie a shared attribute, such as an owner, address or website, to them.
-
-Two results cut the other way. Padding with small or sham sales, which the records cannot expose, is alleged in 4 complaints. And all 14 allege that a defendant saw chargeback or fraud-report levels, program notices, complaints or warnings about a seller and kept processing. On those allegations the evidence was not missing, and no record makes a processor act. Enforced cases are selected, and the count cannot show how far that explains the 14. The sheet was written after three of the 14 had been read; Supplement S10.1 gives every count without them.
-
-Three court records were then read against the specification (Supplement S10.2 to S10.4): an appeals opinion with a processor's draft internal report and, under a protocol that fixed in advance what would count against the records, two receivers' reports. One receiver's preliminary report describes four of the five tactics; it is not a court finding. Its seller sold through 57 nominee companies, which the receiver ties to volume caps and chargeback limits, and refunded alert-flagged orders daily; its U.K. books record refunds of 12.7 percent of sales beside chargebacks of 14.6. A processor's draft report describes losses unseen for 17 months in a reserve that accounting did not reconcile. The three records also bound the claim: in each case a processor had the information or ran the conduct, one offering new accounts after sending the seller its fraud figures, and account closures stopped neither receivership's operation. Three records, read once by one model, show neither frequency nor that a record would have changed an outcome.
+In the first replay, a view over recorded links flags the related accounts from about 350 captures a period, where the account view needs about 2,500; it also flags legitimate groups, so it belongs beside the account view (Figure 3A and 3B). In the second, one account reaches the chargeback rule's monthly floor only at about 4,000 payments a month if a fifth of reported payments are refunded first, against 185 in the modeled accounts; the fraud-report rule the complaint attributes to Visa flags in at least 98 percent of runs at every volume swept (Figure 3C). Across 14 FTC pleadings against payment providers, coded by two language models with three more ruling on differences and no human coder, the five tactics the records could expose are alleged in 5 to 13 complaints. An allegation does not show that a record would have exposed the conduct. Padding, which the records cannot expose, is alleged in 4, and all 14 allege that a defendant saw warning signs and kept processing. Three court records describe most of those tactics and bound the claim: in each, a processor had the information or ran the conduct (Supplement S12.9).
 
 ### 8.6 What AI models conclude from the two traces
 
