@@ -155,6 +155,9 @@ def check(records, schema):
             if (prior is None or prior['record_type'] != r['record_type'] or learned(prior) >= learned(r)
                     or (r['record_type'] == 'LabelEvent' and prior.get('report_id') != r['report_id'])):
                 add('OR-02', r['record_id'], f'{ref} is not an earlier record of the same type and report')
+    for rid, les in reports.items():  # OR-02 one report, one initial record, one item (a report spanning payments is not yet specified)
+        if len({le['record_id'] for le in les if le['revision_kind'] == 'initial'}) > 1 or len({json.dumps(le['item'], sort_keys=True) for le in les}) > 1:
+            add('OR-02', rid, 'a report has more than one initial record or names more than one item')
 
     for r in records:  # OR-03 references resolve
         if 'channel_id' in r and r['record_type'] != 'OutcomeChannel' and r['channel_id'] not in channels:

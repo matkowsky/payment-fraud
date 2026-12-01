@@ -146,6 +146,19 @@ def test_adjudicate_settles_disputes_and_bounds():
     assert rep['low bound']['by_tactic']['T2']['alleged'] == 0 and rep['high bound']['by_tactic']['T2']['alleged'] == 1
 
 
+def test_correction_keeps_earlier_mark():
+    adj = [{'unit': 'U01', 'T3': {'mark': 'alleged', 'paragraphs': ['5'], 'quote': '', 'source': 'agreed'}}]
+    fix = [{'unit': 'U01', 'field': 'T3', 'from': 'alleged', 'to': 'not alleged', 'reason': 'r'}]
+    out = adjudicate.correct(copy.deepcopy(adj), fix)
+    assert out[0]['T3']['mark'] == 'not alleged' and out[0]['T3']['before'] == adj[0]['T3']
+    try:
+        adjudicate.correct(out, fix)
+    except SystemExit:
+        pass
+    else:
+        raise AssertionError('a correction must name the current mark')
+
+
 def test_open_field_file_matches_sheets():
     import csv
     import json

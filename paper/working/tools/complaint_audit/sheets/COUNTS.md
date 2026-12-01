@@ -1,6 +1,6 @@
 # Complaint audit counts
 
-Computed by `adjudicate.py` from both coder sheets and `adjudication/FINAL_RULINGS.json`. Full output: `ADJUDICATED.json`. A `disputed` item is one the three adjudicators did not rule on unanimously (README, 17 Nov 2026, 19:30). Ranges put every disputed item at the lowest, then the highest, reading any adjudicator gave.
+Computed by `adjudicate.py` from both coder sheets, `adjudication/FINAL_RULINGS.json` and `CORRECTIONS.json`, which changes one agreed mark (U02, T3) after adjudication. Full output: `ADJUDICATED.json`. A `disputed` item is one the three adjudicators did not rule on unanimously (README, 17 Nov 2026, 19:30). Ranges put every disputed item at the lowest, then the highest, reading any adjudicator gave.
 
 ## All 14 (14 complaints)
 
@@ -8,7 +8,7 @@ Computed by `adjudicate.py` from both coder sheets and `adjudication/FINAL_RULIN
 |---|---|---|---|---|---|
 | T1 split volume | 6 | 2 | 4 | 2 | 6 to 8 |
 | T2 front accounts | 10 | 0 | 2 | 2 | 10 to 12 |
-| T3 pooled account | 12 | 0 | 1 | 1 | 12 to 13 |
+| T3 pooled account | 11 | 0 | 2 | 1 | 11 to 12 |
 | T4 dilution | 4 | 0 | 10 | 0 | 4 |
 | T5 outcome suppression | 5 | 0 | 9 | 0 | 5 |
 | T6 changed identity | 7 | 0 | 1 | 6 | 7 to 12 |
@@ -28,7 +28,7 @@ Computed by `adjudicate.py` from both coder sheets and `adjudication/FINAL_RULIN
 |---|---|---|---|---|---|
 | T1 split volume | 4 | 2 | 4 | 1 | 4 to 5 |
 | T2 front accounts | 7 | 0 | 2 | 2 | 7 to 9 |
-| T3 pooled account | 9 | 0 | 1 | 1 | 9 to 10 |
+| T3 pooled account | 8 | 0 | 2 | 1 | 8 to 9 |
 | T4 dilution | 3 | 0 | 8 | 0 | 3 |
 | T5 outcome suppression | 4 | 0 | 7 | 0 | 4 |
 | T6 changed identity | 4 | 0 | 1 | 6 | 4 to 9 |

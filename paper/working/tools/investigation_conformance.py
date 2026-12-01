@@ -263,15 +263,19 @@ def check(records, schema):
                 found.append(('IR-07', rid, 'roots or learned time do not follow from the inputs'))
             elif r['record_class'] == 'source_observation' and ts(r['learned_at']) < ts(r['event_interval']['from']):
                 found.append(('IR-07', rid, 'a source observation cannot be learned before its event began'))
+            # Exposure is judged when the producer wrote the record, which can precede its learned time.
+            written = r.get('written_at', r['learned_at'])
+            if ts(written) > ts(r['learned_at']):
+                found.append(('IR-14', rid, 'the record was written after it was learned'))
             owed = {x for i in ins for x in i['agent_output_links']}
             for x in records:   # whatever entity the record concerns (manuscript Section 4.2: the writer's session)
                 if x['record_type'] == 'OutputExposure' and x['viewer'] == r.get('producer') \
-                        and ts(x['opened_at']) <= ts(r['learned_at']) <= ts(x['closed_at']):
+                        and ts(x['opened_at']) <= ts(written) <= ts(x['closed_at']):
                     owed.add(x['output_id'])
             if not owed <= set(r['agent_output_links']):
                 found.append(('IR-14', rid, f'missing link to agent output {sorted(owed - set(r["agent_output_links"]))}'))
-            elif any(ts(by[x]['created_at']) > ts(r['learned_at']) for x in r['agent_output_links']):
-                found.append(('IR-14', rid, 'a linked agent output was written after the record was learned'))
+            elif any(ts(by[x]['created_at']) > ts(written) for x in r['agent_output_links']):
+                found.append(('IR-14', rid, 'a linked agent output was written after the record was written'))
         if t == 'OutputExposure':
             if ts(r['opened_at']) < ts(by[r['output_id']]['created_at']) or ts(r['closed_at']) < ts(r['opened_at']):
                 found.append(('IR-14', rid, 'an agent output is open only after it was written, and closes after it opens'))
