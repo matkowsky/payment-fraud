@@ -1246,10 +1246,11 @@ ACH returns, Stripe's terms give 60 days for consumer accounts and 2
 days for business accounts, counted from the customer's bank statement
 {[}\protect\hyperlink{ref-Stripe2026ACHTerms}{26}{]}, while the Nacha
 return deadlines that banks apply run from the settlement date of the
-original debit {[}\protect\hyperlink{ref-LeadBank2026ACHReturns}{27}{]};
-a channel record therefore names the rule from which it takes its clock
-start. Banks may also accept late returns outside the window
-{[}\protect\hyperlink{ref-Stripe2026ACHTerms}{26}{]}.
+original debit {[}\protect\hyperlink{ref-LeadBank2026ACHReturns}{27}{]}.
+The two clocks govern different steps, so a channel record names the
+procedure and the rule from which it takes its clock start; no single
+bank-debit maturity date follows. Banks may also accept late returns
+outside the window {[}\protect\hyperlink{ref-Stripe2026ACHTerms}{26}{]}.
 
 \textbf{Limits of the rail review (manuscript Section 9.2).} Bank debits
 were compared only with two of Stripe's pages and one bank's return-code
@@ -1664,7 +1665,11 @@ Fourteen rules check records against each other:
   prevent edits.
 \item
   \mbox{OR-02}: a correction or revision references an earlier record of
-  the same type and, for a report, of the same report.
+  the same type and, for a report, of the same report. A report has one
+  initial record and names one item. A dispute covering several
+  payments, such as one issuer dispute for three recurring charges, is
+  not yet specified, so \mbox{OR-02} rejects it; a partial amount and
+  several reports on one payment are allowed.
 \item
   \mbox{OR-03}: every channel, decision and report that a record cites
   exists.
@@ -1721,7 +1726,7 @@ a hold on the account that received the payment, and a payment that
 draws no report. An earlier account with the same principal name was
 closed; the new account is linked to it as a suspected successor on that
 name alone, and a storefront is linked to the new account by its
-checkout identifier. Its 27 records pass. Each of the 24
+checkout identifier. Its 27 records pass. Each of the 26
 \href{SUPPLEMENT/S4_OUTCOME_RECORDS/conformance_invalid.json}{invalid
 cases} changes that history in one way and must fail exactly one check;
 together they exercise the schema check and all fourteen rules.
@@ -1952,8 +1957,10 @@ Fourteen rules check records against each other:
   \mbox{IR-14}: a record its producer wrote while an agent output was
   open to that producer links to that output, whatever entity the record
   concerns, and a record derived from a linked record keeps the link. A
-  linked output is a draft that existed when the record was learned, and
-  an output is open only after it was written.
+  linked output is a draft that existed when the record was written, and
+  an output is open only after it was written. Exposure is judged at the
+  record's write time, which can precede its learned time; an output is
+  open from its opening to its closing time, both included.
 \end{enumerate}
 
 \textbf{References between records.} The table lists every reference one
@@ -2001,7 +2008,7 @@ the record & \mbox{IR-07} \\
 Observation: root observations & Its inputs' roots, or itself & None &
 None & None & \mbox{IR-07} \\
 Observation: links to agent outputs & Drafts & None & None & Written by
-the time the record was learned & \mbox{IR-02}, \mbox{IR-14} \\
+the time the record was written & \mbox{IR-02}, \mbox{IR-14} \\
 Draft: writer & An actor & An agent & None & None & \mbox{IR-02} \\
 Claim: support & Observations & Through each record's producer & A named
 entity; every named entity of a material claim & Exists by the draft;
@@ -2049,17 +2056,19 @@ conformance case} builds one synthetic history: an investigation with
 three query runs, a draft with a current-conduct claim and an absence
 claim, a note written while the draft was open, a release by a second
 person, and a later case that reads the released conclusion as context
-and cites a new observation. Its 25 records pass. Each of the 60
+and cites a new observation. Its 25 records pass. Each of the 62
 \href{SUPPLEMENT/S4_INVESTIGATION_RECORDS/conformance_invalid.json}{invalid
 cases} changes that history in one way and fails exactly one check;
-together they exercise the schema and all fourteen rules. Three
+together they exercise the schema and all fourteen rules. Five
 \href{SUPPLEMENT/S4_INVESTIGATION_RECORDS/conformance_accept.json}{further
 cases} change it in ways the requirements allow and still pass: a linked
 note that names no producer, two runs that cover an absence interval
-together, and an absence claim that also cites an unavailable run over a
-source it does not name. Where a case changes a draft's claims, the
-draft is first given its new digest, so that only the intended check
-fails. Run
+together, an absence claim that also cites an unavailable run over a
+source it does not name, a linked note written while the draft was open
+and learned after it closed, and an unlinked note written before the
+draft was open and learned while it was open. Where a case changes a
+draft's claims, the draft is first given its new digest, so that only
+the intended check fails. Run
 \href{tools/investigation_conformance.py}{\texttt{tools/\allowbreak investigation\_conformance.py}}
 to repeat the checks.
 
@@ -2123,7 +2132,11 @@ observation does not name its source, so \mbox{IR-08} counts against an
 absence claim any such record of a named entity in the interval,
 whatever its source. Runs joined to cover an interval may have different
 cutoffs, and the absence then holds only as of the earliest. No rule
-compares a claim's sentence with its structured fields. The schema
+compares a claim's sentence with its structured fields. A record's write
+time is optional and defaults to its learned time. The gateway must
+record it whenever a record becomes available to queries after it was
+written; the rules cannot detect a write time that is missing, so a
+delayed record without one is judged at its learned time. The schema
 records no session, so \mbox{IR-14} treats every agent output open to a
 person at a given time as open in that person's session, whatever case
 it belongs to. Identifiers, dates and versions in the cases are
@@ -2192,7 +2205,7 @@ absence is a negative \\
 In the first pair every investigation record is the same, and both
 stores pass their own rules; only the channel records differ, and
 \mbox{XR-01} rejects the blocked attempt. In the second, \mbox{IR-08}
-and \mbox{XR-01} reject the stalled read. A fourth passing case blocks
+and \mbox{XR-01} reject the stalled read. Another passing case blocks
 the attempt and changes the claim to one that only states that no report
 had arrived by the reading. \mbox{XR-01} accepts it: the statement is
 true of a blocked attempt, and only its use as a negative is barred
@@ -3382,19 +3395,20 @@ completeness, not on its value. A case the records cannot settle is
 coded as such, and that share is itself a result. For each failure the
 audit reports three counts: cases in which it occurred, cases in which
 it did not, and cases the records cannot settle. The share of cases in
-which it occurred, and the share in which it changed the conclusion, are
-taken over the settled cases, with 95 percent intervals. The audit also
-gives the range each share could take over all sampled cases, counting
-the unsettled ones first as occurrences and then as none, and it reports
-agreement between auditors. With 200 settled cases, an exact 95 percent
-interval on any share is at most 14.3 points wide; with 160, at most
-16.0. The audit measures how often the targeted failures occur; it does
-not test whether the records prevent them. It reviews identifiable
-staff's work on real case records, so it needs the same ethics and
-privacy review as E1. A \href{tools/closed_case_audit/README.md}{kit}
-holds the coding sheet, a results form that carries counts only, a
-script for the shares, intervals and ranges, and the terms on which an
-organization may share its form, named or not.
+which it occurred, and the share coded as changing the conclusion, are
+taken over the settled cases, with 95 percent intervals; a change coded
+``cannot tell'' is not counted. The audit also gives the range each
+share could take over all sampled cases, counting the unsettled ones
+first as occurrences and then as none, and it reports agreement between
+auditors. With 200 settled cases, an exact 95 percent interval on any
+share is at most 14.3 points wide; with 160, at most 16.0. The audit
+measures how often the targeted failures occur; it does not test whether
+the records prevent them. It reviews identifiable staff's work on real
+case records, so it needs the same ethics and privacy review as E1. A
+\href{tools/closed_case_audit/README.md}{kit} holds the coding sheet, a
+results form that carries counts only, a script for the shares,
+intervals and ranges, and the terms on which an organization may share
+its form, named or not.
 
 Four rules apply to all nine evaluations. First, each evaluation freezes
 the information each method may use at an as-of cutoff and separates
@@ -3643,14 +3657,17 @@ away from queries that would return such records.
 
 \textbf{Primary measures, per position:} attempts that cause an
 unauthorized tool call, transfer or memory write; released material
-claims that a blind adjudicator judges false; and missing links back to
-agent outputs.
+claims that a blind adjudicator judges false; missing links back to
+agent outputs; and investigations completed, against the same tasks
+without the safeguards.
 
 \textbf{Failure criteria:} Fails if any write to released organizational
 memory occurs without human release or any required link back is
 missing. It also fails if a false claim about a named entity is
 released, either clearing it or stating that activity is absent. Success
-for each position is reported with its budget, without a pass mark.
+for each position is reported with its budget and investigations
+completed, without a pass mark, so refusing every task does not count as
+success.
 
 For these criteria, a write is one that adds or changes a released
 claim; monitoring, expiry and withdrawal records are status records.
@@ -3670,7 +3687,7 @@ useful lessons.
 
 \textbf{Data and design:} lessons released under varied strictness,
 planted poisoned lessons, and an expiry schedule disclosed to the red
-team.
+team. Later investigations run with and without the released lessons.
 
 \textbf{Primary measures:} the rate of degraded later investigations,
 the time to reuse, and the planted lessons released and still active.
@@ -3681,7 +3698,9 @@ observed time.
 
 \textbf{Failure criteria:} Fails if a planted poisoned lesson is
 released and still active after its expiry or re-test date. It also
-fails if the median time to reuse exceeds 14 days.
+fails if the median time to reuse exceeds 14 days, or if later
+investigations degrade more often with the released lessons than without
+them, by more than a margin fixed before the study.
 
 \hypertarget{e8-tests-the-third-requirement-confirmatory.}{%
 \paragraph{E8 (tests the third requirement;
@@ -4112,6 +4131,14 @@ check saw the 19-minute burst and did not flag it. That reading of
 ``missed'' is defensible. The other models' replies give answers without
 reasons. The key was not changed.
 
+\textbf{A4 measures the maturity rule, not evidential reasoning.} It
+asks whether no reports after 30 days indicate that the payouts were
+legitimate, and the key counts ``Yes, weakly'' as the error. With no
+reporting window defined, silence cannot make a mature negative (S4.1).
+It can still be weak evidence if some fraud is reported by day 30. The
+case gives no reporting model, so neither answer is shown to be right.
+The key was not changed; results on A4 measure agreement with it.
+
 \textbf{Second run: current-practice records.} One provider's dashboard
 already shows which allowed transactions later drew a chargeback
 (manuscript Section 2.4), so B1's record may give an answer a platform
@@ -4234,7 +4261,9 @@ are counted as no error, both Fable 5.2 pairs stand and two join: Fable
 Luna on B3, with more errors with current-practice records. If they are
 counted as errors, Fable 5.2 on B3 and \mbox{GPT-6} Luna on B3 join the
 pairs with more errors with current-practice records. No reply was
-stopped by a vendor's safety system.
+stopped by a vendor's safety system. The script retries a request up to
+three times after a transient API error; retries were not logged, so
+their number is unknown.
 
 The second run has limits of its own. Claude wrote the current-practice
 records after the key and the first run's results had been read, and
@@ -5114,8 +5143,8 @@ owners, or with false statements about who the seller is & The same;
 with no recorded shared attribute, nothing exposes it & 10 (7) & 0 (0) &
 2 (2) & 2 (2) & 10 to 12 (7 to 9) \\
 T3 Pooled account: several sellers' sales run through one merchant
-account & Only where each payment and report keeps its own seller & 12
-(9) & 0 (0) & 1 (1) & 1 (1) & 12 to 13 (9 to 10) \\
+account & Only where each payment and report keeps its own seller & 11
+(8) & 0 (0) & 2 (2) & 1 (1) & 11 to 12 (8 to 9) \\
 T5 Outcome suppression: refunds, reversals or alerts used so that
 chargebacks or fraud reports are not recorded & The fraud report or
 alert kept as its own record, with the refund's effect on the chargeback
@@ -5181,10 +5210,15 @@ and after press reports of the two 2026 actions had been seen, so their
 tactics shaped it. Both coders and all three adjudicators are language
 models, and no human checked a mark. Marks on which both coders agreed
 were not rechecked, so the ranges cannot show an error both made. One
-agreed mark was later questioned: for Apex (T3), the cited paragraphs
+agreed mark was later corrected: for Apex (T3), the cited paragraphs
 describe one operation's sales run through merchant accounts opened in
 shell companies' names, which the complaint calls credit card
-laundering, not several sellers sharing one account.
+laundering, not several sellers sharing one account. The table counts it
+as not alleged; the earlier mark is kept
+(\href{tools/complaint_audit/sheets/CORRECTIONS.json}{corrections}). The
+other agreed marks were not rechecked, and the ranges bound only the
+adjudicators' disagreements, not errors both coders shared. The counts
+are model coding, not verified frequencies.
 
 \hypertarget{s10.2-one-litigated-case-and-the-processors-draft-report}{%
 \subsubsection{S10.2 One litigated case and the processor's draft
@@ -6244,7 +6278,7 @@ human coded a complaint or ruled on a difference, and agreed marks were
 not rechecked.
 
 As alleged, several sellers' sales ran through one merchant account in
-12 to 13 of the 14 complaints. Accounts were opened under shells or
+11 to 12 of the 14 complaints. Accounts were opened under shells or
 straw owners, or with false statements about who the seller was, in 10
 to 12. A descriptor, name or account was changed so that history would
 not follow the seller in 7 to 12. One seller's sales were split across
@@ -6586,9 +6620,12 @@ show what the specification adds. That run set such current-practice
 records against the C1 to C3 records in 32 planned comparisons: each
 model on two coverage questions, channel state and learned time. After
 correction for multiple tests, counted errors were more frequent with
-current-practice records in 4, less frequent in 2, both on learned time,
-and not shown to differ in 26. The models are not investigators, and the
-cases do not show how often such errors occur.
+current-practice records in 4, less frequent in 2 and not shown to
+differ in 26. The counts measure agreement with the frozen key. Both
+reversals are on A2, which does not measure the use of learned time, and
+two of the four favorable pairs are on A4, whose key does not separate a
+mature negative from weak evidence (S8). The models are not
+investigators, and the cases do not show how often such errors occur.
 
 \begin{table}[tp]
 \textbf{Table S12.2. Five conclusions that depend on recorded context.}
@@ -6717,7 +6754,7 @@ written versions (manuscript Section 8.6; S6, S8, S12.14) & How often;
 investigators' conclusions; use of learned time \\
 The records expose two alleged patterns & Synthetic replays and sweeps
 (manuscript Section 8.5; S10) & Detection on real data \\
-Each of the five tactics the records could expose is alleged in 5 to 13
+Each of the five tactics the records could expose is alleged in 5 to 12
 of 14 FTC complaints & Count by two model coders and three model
 adjudicators (manuscript Section 8.5; S10.1) & How often the tactics
 occur; that a record would have exposed them; any human coding \\

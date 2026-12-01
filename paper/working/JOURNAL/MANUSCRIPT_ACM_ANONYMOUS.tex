@@ -62,7 +62,7 @@ Synthetic replays of two FTC complaints show what the records expose and
 miss, a model-coded count across 14 complaints shows how often each
 tactic is alleged, and three court records mark a limit. In two
 hypothetical investigations, AI models given written versions made more
-counted errors with records modeled on providers' documentation than
+answer-key errors with records modeled on providers' documentation than
 with the specified records in 4 of 32 planned comparisons, and fewer in
 2. The specification synthesizes established methods and recent
 agent-governance designs. The architecture has not been built, no
@@ -167,15 +167,15 @@ record can satisfy one requirement and still mislead an investigation
 through a failure of another (Section 8.3).
 
 Draft schemas, 29 cross-record rules and two checkers make the
-requirements testable, and three adversarial rounds tested the rules.
-Against frozen rules, 10 of 12 histories from a second model meant to
-break a requirement passed in the second round; revised and frozen
-again, the rules rejected 11 of 13 from a third model, but the testers
-differ, so the gain cannot be credited to the revision alone (Supplement
-S4.4 and S12.1). Two hypothetical investigations, replays of two FTC
-complaints and a count of the tactics alleged in 14 complaints apply the
-records. Three court records describe most of those tactics and mark a
-limit (Section 8).
+requirements' structure and timing testable, and three adversarial
+rounds tested the rules. Against frozen rules, 10 of 12 histories from a
+second model meant to break a requirement passed in the second round;
+revised and frozen again, the rules rejected 11 of 13 from a third
+model, but the testers differ, so the gain cannot be credited to the
+revision alone (Supplement S4.4 and S12.1). Two hypothetical
+investigations, replays of two FTC complaints and a count of the tactics
+alleged in 14 complaints apply the records. Three court records describe
+most of those tactics and mark a limit (Section 8).
 
 \hypertarget{relationship-to-prior-work}{%
 \section{Relationship to prior work}\label{relationship-to-prior-work}}
@@ -209,7 +209,7 @@ unlabeled rather than negative
 {[}\protect\hyperlink{ref-Chapelle2014Delayed}{9}{]}. Two recent design
 preprints come closest to C1's record. The Decision Event Schema seals
 each decision record and appends facts learned later, such as ground
-truth, as typed linked records
+truth, as linked records
 {[}\protect\hyperlink{ref-Solozobov2026DecisionTrace}{10}{]}. An
 execution-coverage model links records to decisions and distinguishes
 refused execution branches from late reports
@@ -311,10 +311,11 @@ release before a conclusion is reused from memory (Supplement S9.3 and
 S12.10).
 
 Two payment-agent preprints show why specification and operational
-benefit must be kept apart. One reports better detection on a single
-non-public replay benchmark; in the other, on a small balanced synthetic
-sample, the agent was correct less often than thresholding its own
-classifier's score {[}\protect\hyperlink{ref-Tan2026SRFraud}{31},
+benefit must be kept apart. One reports better detection than its
+scoring agent alone on a single non-public replay benchmark; in the
+other, on a small balanced synthetic sample, the agent was correct less
+often than thresholding its own classifier's score
+{[}\protect\hyperlink{ref-Tan2026SRFraud}{31},
 \protect\hyperlink{ref-Sharma2026AuditableFraud}{32}{]}. Together they
 motivate comparing an agent with simpler alternatives given the same
 information (Supplement S12.10).
@@ -696,8 +697,10 @@ It rejects substitution of organizational memory for observations and
 counts repeated records of one root observation once; that count is a
 lower bound, since extractions from one root can add information but no
 more than the root holds
-{[}\protect\hyperlink{ref-Bara2026EpistemicSybil}{34}{]}. A record
-without a named producer counts as dependent (Supplement S4 and S12.4).
+{[}\protect\hyperlink{ref-Bara2026EpistemicSybil}{34}{]}. Distinct roots
+need not be independent: shared sources, producers and causes still need
+review. A record without a named producer counts as dependent
+(Supplement S4 and S12.4).
 
 Independent quality review then examines the cited records directly,
 weighs contradicting evidence and alternative explanations, and checks
@@ -891,7 +894,7 @@ measured ratios}
 FTC complaints allege tactics that change measured ratios, such as
 spreading activity across accounts and refunding on pre-dispute alerts
 {[}\protect\hyperlink{ref-FTC2020FirstData}{43}--\protect\hyperlink{ref-FTC2025Paddle}{45}{]}.
-The records therefore link each report to its transactions and keep each
+The records therefore link each report to its transaction and keep each
 alert and its resolution; a lower chargeback ratio after alert
 resolution does not establish less abuse (Supplement S12.6).
 
@@ -901,9 +904,9 @@ separately}\label{measure-control-errors-and-user-costs-separately}}
 
 A known control decision can have unknown correctness. Published cohort
 error rates, such as identity-verification products' false negative
-rates, cannot become probabilities that an individual platform decision
-is wrong {[}\protect\hyperlink{ref-Fatima2024}{46}{]} (Supplement
-S12.7).
+rates {[}\protect\hyperlink{ref-Fatima2024}{46}{]}, cannot directly
+serve as probabilities that an individual platform decision is wrong
+(Supplement S12.7).
 
 The specification links a control decision to a correctness review where
 available and separately to population error estimates, each with its
@@ -1002,18 +1005,20 @@ cannot be linked (Supplement S12.9).
 
 In the first replay, a view over recorded links flags the eight related
 accounts from about 350 captures per account a period, where the account
-view needs about 2,500 per account, but it also flags legitimate groups.
-In the second, one account reaches the chargeback rule's monthly floor
-only at about 4,000 payments a month if a fifth of reported payments are
-refunded first, against 185 modeled (Supplement Figure S12.1). In 14 FTC
-pleadings against payment providers, coded by two language models with
-three more ruling on differences and no human coder, the five tactics
-the records could expose are alleged in 5 to 13 and padding, which they
-cannot expose, in 4; all 14 allege that a defendant saw warning signs
-and kept processing. An allegation does not show that a record would
-have exposed the conduct. Three court records describe most of those
-tactics and bound the claim: in each, a processor had the information or
-ran the conduct (Supplement S12.9).
+view needs about 2,500 per account, but it also flags the modeled
+legitimate groups in at least 98 percent of runs at report rates of 1.75
+to 3 percent, so it belongs beside the account view. In the second, one
+account reaches the chargeback rule's monthly floor only at about 4,000
+payments a month if a fifth of reported payments are refunded first,
+against 185 modeled (Supplement Figure S12.1). In 14 FTC pleadings
+against payment providers, coded by two language models with three more
+ruling on differences and no human coder or recheck of agreed marks, the
+five tactics the records could expose are alleged in 5 to 12 and
+padding, which they cannot expose, in 4; all 14 allege that a defendant
+saw warning signs and kept processing. An allegation does not show that
+a record would have exposed the conduct. Three court records describe
+most of those tactics and bound the claim: in each, a processor had the
+information or ran the conduct (Supplement S12.9).
 
 \hypertarget{what-ai-models-conclude-from-the-two-traces}{%
 \subsection{What AI models conclude from the two
@@ -1022,12 +1027,15 @@ traces}\label{what-ai-models-conclude-from-the-two-traces}}
 Eight AI models from two vendors answered written versions of Traces A
 and B, 30 sessions per model and condition (Supplement S8). In 32
 comparisons planned in advance between records modeled on what providers
-already document (Section 2.4) and the C1 to C3 records, on coverage,
-channel state and learned time, counted errors were more frequent with
-current-practice records in 4, less frequent in 2, both on learned time,
-and not shown to differ in 26 after correction for multiple tests. The
-models are not investigators, and the cases do not show how often such
-errors occur (Supplement S12.14).
+already document (Section 2.4) and the C1 to C3 records, errors against
+a fixed answer key were more frequent with current-practice records in
+4, less frequent in 2 and not shown to differ in 26, after correction
+for multiple tests. The key is not a validated measure: both reversals
+are on a learned-time question that an earlier visible burst also
+answers, and two of the four favorable pairs count ``silence is weak
+evidence'' as an error where no reporting window is defined, an answer
+not shown to be wrong. The models are not investigators, and the cases
+do not show how often such errors occur (Supplement S12.14).
 
 \hypertarget{evaluating-the-specification}{%
 \section{Evaluating the
@@ -1098,11 +1106,8 @@ in-scope techniques have no retained mechanism; fourteen of them are
 covered only by candidates outside the signal map (Supplement S2.2)
 {[}\protect\hyperlink{ref-MITRE2026F3}{51}{]}. The prior-work comparison
 supports the specified distinctions, not priority for their individual
-components.
-
-Several of the closest precedents in Section 2 are 2026 preprints, and
-the specification does not depend on the estimators or bounds of the
-theoretical payment preprints (Supplement S12.15).
+components, and several of the closest precedents are 2026 preprints
+(Supplement S12.15).
 
 \textbf{Rigor.} Rules and checkers were frozen before the second and
 third adversarial rounds, and the second model run was fixed in advance.
@@ -1133,28 +1138,26 @@ failures and share counts only, with the kit of Supplement S7.1, and
 anyone can read a further court record under the protocol of Supplement
 S10.3. Results against the records are as useful as results for them.
 
+\hypertarget{use-of-generative-ai}{%
+\section*{Use of generative AI}\label{use-of-generative-ai}}
+\addcontentsline{toc}{section}{Use of generative AI}
+
+The author used Anthropic Claude and OpenAI ChatGPT/Codex in the
+research, as Section 3 describes, and for drafting and revision. The
+author takes responsibility for the content.
+
 \hypertarget{author-and-publication-declarations}{%
 \section*{Author and publication
 declarations}\label{author-and-publication-declarations}}
 \addcontentsline{toc}{section}{Author and publication declarations}
 
-\textbf{Use of generative AI.} The author used Anthropic Claude and
-OpenAI ChatGPT/Codex in the research, as Section 3 describes, and for
-drafting and revision. The author takes responsibility for the content.
-
 \textbf{Data and code availability.} The accompanying supplement
 provides the signal inventory, mappings, entity and interface records,
 source locators, schema pins and synthetic worked-example data. No
 private platform data, implementation of the proposed architecture or
-empirical system-evaluation code is supplied. External source texts
-remain with their publishers or authors.
+empirical system-evaluation code is supplied.
 
 \textbf{Funding.} This work received no funding.
-
-\textbf{License.} Creative Commons Attribution 4.0 International (CC BY
-4.0) applies to the author's text, figures and supplement tables. The
-Stripe schema-derived components of two supplement tables remain under
-the MIT License, as THIRD\_PARTY\_NOTICES.md states.
 
 \textbf{Ethics and confidentiality.} No human participants were
 involved. The paper uses only public sources, and no confidential

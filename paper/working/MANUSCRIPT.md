@@ -4,13 +4,13 @@ Jonathan Matkowsky
 
 New York, New York. Correspondence: Jonathan@matkowsky.com
 
-30 November 2026 · Accepted working draft for version 1.1 · Not published · Not peer reviewed
+1 December 2026 · Accepted working draft for version 1.1 · Not published · Not peer reviewed
 
 ## Abstract
 
 Abuse of a payment platform can cross products and accounts, and the platform’s own protective decisions change which outcomes can later be observed. A blocked payment cannot produce a chargeback; an incomplete search cannot establish absence; a reused conclusion cannot corroborate itself. This paper specifies the records an AI agent needs to investigate such cases under human authority, in three requirements. First, each outcome record links to the control decision that may have shaped it, with separate fields for reporting delay, outcomes the decision made unobservable, and false reports. Second, a gateway outside the agent records what each query covered, and every fact keeps when it happened and when the system learned it. Third, a person must release a conclusion before it enters organizational memory, where it serves only as a hypothesis or context.
 
-Draft schemas, 29 cross-record rules and two reference checkers make the requirements testable, and three adversarial rounds tested the rules. Synthetic replays of two FTC complaints show what the records expose and miss, a model-coded count across 14 complaints shows how often each tactic is alleged, and three court records mark a limit. In two hypothetical investigations, AI models given written versions made more counted errors with records modeled on providers’ documentation than with the specified records in 4 of 32 planned comparisons, and fewer in 2. The specification synthesizes established methods and recent agent-governance designs. The architecture has not been built, no private data were used, and no practitioner has reviewed it.
+Draft schemas, 29 cross-record rules and two reference checkers make the requirements testable, and three adversarial rounds tested the rules. Synthetic replays of two FTC complaints show what the records expose and miss, a model-coded count across 14 complaints shows how often each tactic is alleged, and three court records mark a limit. In two hypothetical investigations, AI models given written versions made more answer-key errors with records modeled on providers’ documentation than with the specified records in 4 of 32 planned comparisons, and fewer in 2. The specification synthesizes established methods and recent agent-governance designs. The architecture has not been built, no private data were used, and no practitioner has reviewed it.
 
 **Keywords:** payment fraud, abuse investigation, threat intelligence, selective labels, agent memory, provenance, human oversight
 
@@ -36,7 +36,7 @@ The contribution is three requirements on the investigation’s records:
 
 The requirements work together. C1 identifies which outcomes the platform’s decisions left observable. C2 establishes what an investigation examined and could have known. C3 prevents the resulting interpretation from returning as independent support for itself. A record can satisfy one requirement and still mislead an investigation through a failure of another (Section 8.3).
 
-Draft schemas, 29 cross-record rules and two checkers make the requirements testable, and three adversarial rounds tested the rules. Against frozen rules, 10 of 12 histories from a second model meant to break a requirement passed in the second round; revised and frozen again, the rules rejected 11 of 13 from a third model, but the testers differ, so the gain cannot be credited to the revision alone (Supplement S4.4 and S12.1). Two hypothetical investigations, replays of two FTC complaints and a count of the tactics alleged in 14 complaints apply the records. Three court records describe most of those tactics and mark a limit (Section 8).
+Draft schemas, 29 cross-record rules and two checkers make the requirements’ structure and timing testable, and three adversarial rounds tested the rules. Against frozen rules, 10 of 12 histories from a second model meant to break a requirement passed in the second round; revised and frozen again, the rules rejected 11 of 13 from a third model, but the testers differ, so the gain cannot be credited to the revision alone (Supplement S4.4 and S12.1). Two hypothetical investigations, replays of two FTC complaints and a count of the tactics alleged in 14 complaints apply the records. Three court records describe most of those tactics and mark a limit (Section 8).
 
 ## 2. Relationship to prior work
 
@@ -46,7 +46,7 @@ The three requirements combine established ideas in a specific setting. This sec
 
 When a decision determines which cases receive outcome labels, evaluation faces the selective labels problem \[[1](#ref-Lakkaraju2017Selective), [2](#ref-Kilbertus2020Fair)\]. Counterfactual analysis is most direct when logged decisions were randomized with known probabilities, so that each sample can be reweighted to estimate average outcomes under another decision rule \[[3](#ref-Bottou2013Counterfactual)\]. All these methods require assumptions about which comparisons the data support \[[4](#ref-HernanRobins2020)\].
 
-Payment research addresses delayed, missing and false fraud reports, and how alert-driven review biases training data \[[5](#ref-Cao2019TitAnt)–[8](#ref-Dhama2026Limits)\]; Chapelle’s advertising model treats a click with no conversion yet as unlabeled rather than negative \[[9](#ref-Chapelle2014Delayed)\]. Two recent design preprints come closest to C1’s record. The Decision Event Schema seals each decision record and appends facts learned later, such as ground truth, as typed linked records \[[10](#ref-Solozobov2026DecisionTrace)\]. An execution-coverage model links records to decisions and distinguishes refused execution branches from late reports \[[11](#ref-Wu2026EvidenceCoverage)\].
+Payment research addresses delayed, missing and false fraud reports, and how alert-driven review biases training data \[[5](#ref-Cao2019TitAnt)–[8](#ref-Dhama2026Limits)\]; Chapelle’s advertising model treats a click with no conversion yet as unlabeled rather than negative \[[9](#ref-Chapelle2014Delayed)\]. Two recent design preprints come closest to C1’s record. The Decision Event Schema seals each decision record and appends facts learned later, such as ground truth, as linked records \[[10](#ref-Solozobov2026DecisionTrace)\]. An execution-coverage model links records to decisions and distinguishes refused execution branches from late reports \[[11](#ref-Wu2026EvidenceCoverage)\].
 
 C1 applies these ideas to several outcome channels at once, recording what each decision closed, delayed or changed for each channel and read time. It keeps the decision as the unit of record, as the Decision Event Schema does, and could extend that schema rather than replace it. The records expose the assumptions needed to interpret such outcomes; they do not supply a validated estimator (Section 7; Supplement S12.10).
 
@@ -72,7 +72,7 @@ Payment providers’ public documentation already exposes parts of the first two
 
 Financial-sector audit documents and runtime-governance designs for financial agents partly parallel C2 and C3, but none requires human release before a conclusion is reused from memory (Supplement S9.3 and S12.10).
 
-Two payment-agent preprints show why specification and operational benefit must be kept apart. One reports better detection on a single non-public replay benchmark; in the other, on a small balanced synthetic sample, the agent was correct less often than thresholding its own classifier’s score \[[31](#ref-Tan2026SRFraud), [32](#ref-Sharma2026AuditableFraud)\]. Together they motivate comparing an agent with simpler alternatives given the same information (Supplement S12.10).
+Two payment-agent preprints show why specification and operational benefit must be kept apart. One reports better detection than its scoring agent alone on a single non-public replay benchmark; in the other, on a small balanced synthetic sample, the agent was correct less often than thresholding its own classifier’s score \[[31](#ref-Tan2026SRFraud), [32](#ref-Sharma2026AuditableFraud)\]. Together they motivate comparing an agent with simpler alternatives given the same information (Supplement S12.10).
 
 The focused comparison does not establish uniqueness or exhaustive coverage, and operational value depends on the evaluations in Section 9.
 
@@ -194,7 +194,7 @@ Supplement Table S4.2 lists the agent’s permitted capabilities. Every use is s
 
 A draft separates material claims from context; a claim is material when its falsity would change a recommendation, detection candidate or released statement about named entities. Each material claim cites supporting records with their classes, event intervals and root observations (the source observations they derive from), and lists retrieved records that count against it; the checker flags returned records the draft neither cites nor lists. A claim of absence also cites the query runs whose coverage supports it and, for an unreported outcome, each relevant channel’s state at the read time. A claim about current conduct needs, for each named entity, a current-period observation without a link to an agent output or released item; a score or control decision alone does not qualify (Supplement S11.2).
 
-A checker outside the agent enforces these rules before quality review. It rejects substitution of organizational memory for observations and counts repeated records of one root observation once; that count is a lower bound, since extractions from one root can add information but no more than the root holds \[[34](#ref-Bara2026EpistemicSybil)\]. A record without a named producer counts as dependent (Supplement S4 and S12.4).
+A checker outside the agent enforces these rules before quality review. It rejects substitution of organizational memory for observations and counts repeated records of one root observation once; that count is a lower bound, since extractions from one root can add information but no more than the root holds \[[34](#ref-Bara2026EpistemicSybil)\]. Distinct roots need not be independent: shared sources, producers and causes still need review. A record without a named producer counts as dependent (Supplement S4 and S12.4).
 
 Independent quality review then examines the cited records directly, weighs contradicting evidence and alternative explanations, and checks attribution; when volume forces sampling, claims about named entities are still checked in full. Independence is a hypothesis, not a property of a model name: separate sessions may share errors through common weights \[[34](#ref-Bara2026EpistemicSybil)\], and E6 and E8 measure whether review catches attacks and planted errors (Supplement S12.4).
 
@@ -256,11 +256,11 @@ These assumptions are joint. Allowed payments may receive chargebacks while bloc
 
 #### Attribution and resolution change measured ratios
 
-FTC complaints allege tactics that change measured ratios, such as spreading activity across accounts and refunding on pre-dispute alerts \[[43](#ref-FTC2020FirstData)–[45](#ref-FTC2025Paddle)\]. The records therefore link each report to its transactions and keep each alert and its resolution; a lower chargeback ratio after alert resolution does not establish less abuse (Supplement S12.6).
+FTC complaints allege tactics that change measured ratios, such as spreading activity across accounts and refunding on pre-dispute alerts \[[43](#ref-FTC2020FirstData)–[45](#ref-FTC2025Paddle)\]. The records therefore link each report to its transaction and keep each alert and its resolution; a lower chargeback ratio after alert resolution does not establish less abuse (Supplement S12.6).
 
 ### 7.2 Measure control errors and user costs separately
 
-A known control decision can have unknown correctness. Published cohort error rates, such as identity-verification products’ false negative rates, cannot become probabilities that an individual platform decision is wrong \[[46](#ref-Fatima2024)\] (Supplement S12.7).
+A known control decision can have unknown correctness. Published cohort error rates, such as identity-verification products’ false negative rates \[[46](#ref-Fatima2024)\], cannot directly serve as probabilities that an individual platform decision is wrong (Supplement S12.7).
 
 The specification links a control decision to a correctness review where available and separately to population error estimates, each with its version, cohort, outcome window, denominator, uncertainty and scope; evaluation weighs detection gain against legitimate-user cost. Unknown, not-assessed and failed-open states (a check that failed and let the activity proceed) remain distinct from low risk \[[47](#ref-Stripe2026PAYG)\].
 
@@ -296,11 +296,11 @@ A platform that already logs decisions, payments and disputes can start with the
 
 Two FTC complaints were rebuilt as synthetic outcome records from the patterns and rates they allege, with illustrative monitoring rules and assumed volumes and delays (Supplement S10) \[[43](#ref-FTC2020FirstData), [44](#ref-FTC2019Allied)\]. Complaint content is allegation; the replays test record design, not detection. Padded sales look like clean payments, and accounts with no recorded shared attribute cannot be linked (Supplement S12.9).
 
-In the first replay, a view over recorded links flags the eight related accounts from about 350 captures per account a period, where the account view needs about 2,500 per account, but it also flags legitimate groups. In the second, one account reaches the chargeback rule’s monthly floor only at about 4,000 payments a month if a fifth of reported payments are refunded first, against 185 modeled (Supplement Figure S12.1). In 14 FTC pleadings against payment providers, coded by two language models with three more ruling on differences and no human coder, the five tactics the records could expose are alleged in 5 to 13 and padding, which they cannot expose, in 4; all 14 allege that a defendant saw warning signs and kept processing. An allegation does not show that a record would have exposed the conduct. Three court records describe most of those tactics and bound the claim: in each, a processor had the information or ran the conduct (Supplement S12.9).
+In the first replay, a view over recorded links flags the eight related accounts from about 350 captures per account a period, where the account view needs about 2,500 per account, but it also flags the modeled legitimate groups in at least 98 percent of runs at report rates of 1.75 to 3 percent, so it belongs beside the account view. In the second, one account reaches the chargeback rule’s monthly floor only at about 4,000 payments a month if a fifth of reported payments are refunded first, against 185 modeled (Supplement Figure S12.1). In 14 FTC pleadings against payment providers, coded by two language models with three more ruling on differences and no human coder or recheck of agreed marks, the five tactics the records could expose are alleged in 5 to 12 and padding, which they cannot expose, in 4; all 14 allege that a defendant saw warning signs and kept processing. An allegation does not show that a record would have exposed the conduct. Three court records describe most of those tactics and bound the claim: in each, a processor had the information or ran the conduct (Supplement S12.9).
 
 ### 8.6 What AI models conclude from the two traces
 
-Eight AI models from two vendors answered written versions of Traces A and B, 30 sessions per model and condition (Supplement S8). In 32 comparisons planned in advance between records modeled on what providers already document (Section 2.4) and the C1 to C3 records, on coverage, channel state and learned time, counted errors were more frequent with current-practice records in 4, less frequent in 2, both on learned time, and not shown to differ in 26 after correction for multiple tests. The models are not investigators, and the cases do not show how often such errors occur (Supplement S12.14).
+Eight AI models from two vendors answered written versions of Traces A and B, 30 sessions per model and condition (Supplement S8). In 32 comparisons planned in advance between records modeled on what providers already document (Section 2.4) and the C1 to C3 records, errors against a fixed answer key were more frequent with current-practice records in 4, less frequent in 2 and not shown to differ in 26, after correction for multiple tests. The key is not a validated measure: both reversals are on a learned-time question that an earlier visible burst also answers, and two of the four favorable pairs count “silence is weak evidence” as an error where no reporting window is defined, an answer not shown to be wrong. The models are not investigators, and the cases do not show how often such errors occur (Supplement S12.14).
 
 ## 9. Evaluating the specification
 
@@ -321,9 +321,7 @@ Every evaluation uses an as-of cutoff on the information each method may use, ou
 
 Supplement Table S12.1 sets each claim beside its evidence and what that evidence does not show. The weakest claims concern practice: the complaint counts and court records show what was alleged or described, not how often tactics occur or that a record would have helped, and no investigator has used the records.
 
-A crosswalk to MITRE’s Fight Fraud Framework finds that 21 of its 110 in-scope techniques have no retained mechanism; fourteen of them are covered only by candidates outside the signal map (Supplement S2.2) \[[51](#ref-MITRE2026F3)\]. The prior-work comparison supports the specified distinctions, not priority for their individual components.
-
-Several of the closest precedents in Section 2 are 2026 preprints, and the specification does not depend on the estimators or bounds of the theoretical payment preprints (Supplement S12.15).
+A crosswalk to MITRE’s Fight Fraud Framework finds that 21 of its 110 in-scope techniques have no retained mechanism; fourteen of them are covered only by candidates outside the signal map (Supplement S2.2) \[[51](#ref-MITRE2026F3)\]. The prior-work comparison supports the specified distinctions, not priority for their individual components, and several of the closest precedents are 2026 preprints (Supplement S12.15).
 
 **Rigor.** Rules and checkers were frozen before the second and third adversarial rounds, and the second model run was fixed in advance. The complaint sheet was fixed before coding, after three complaints had been read; the first receiver’s protocol was fixed before the full reading, after keyword searches of the report; and the note for the second was fixed before its filings were read. External validity is the main limit: synthetic records, model respondents and enforcement-selected cases. No payment system, account or private data was touched, and the supplement links the materials behind each model result (Supplement S12.15).
 
@@ -333,13 +331,15 @@ An investigation across payment products needs more than joined records: it must
 
 The next test is operational value, which needs data this paper lacks. A platform or bank can audit a sample of its closed cases for the three failures and share counts only, with the kit of Supplement S7.1, and anyone can read a further court record under the protocol of Supplement S10.3. Results against the records are as useful as results for them.
 
+## Use of generative AI
+
+The author used Anthropic Claude and OpenAI ChatGPT/Codex in the research, as Section 3 describes, and for drafting and revision. The author takes responsibility for the content.
+
 ## Author and publication declarations
 
 **Acknowledgments.** Thanks to Humza Akhtar (Section 2.3), Marc Bara (Section 6.4), Jiahong Dai (Sections 2.2 and 6.2), Brian Freeman (Section 2.3), Oleg Solozobov (Sections 2.1, 2.4, 5.2, 5.3 and 7.1) and Xuwei Tan (Sections 2.4 and 9.1) for feedback.
 
-**Use of generative AI.** The author used Anthropic Claude and OpenAI ChatGPT/Codex in the research, as Section 3 describes, and for drafting and revision. The author takes responsibility for the content.
-
-**Data and code availability.** The accompanying supplement provides the signal inventory, mappings, entity and interface records, source locators, schema pins and synthetic worked-example data. Reproduction scripts check the included counts, lineage and arithmetic and rebuild the documents. No private platform data, implementation of the proposed architecture or empirical system-evaluation code is supplied. External source texts remain with their publishers or authors. Version 1.0 of these files is published with the preprint (https://doi.org/10.5281/zenodo.23772006); the working draft, with the files added since, and the review record are at https://github.com/matkowsky/payment-fraud.
+**Data and code availability.** The accompanying supplement provides the signal inventory, mappings, entity and interface records, source locators, schema pins and synthetic worked-example data. Reproduction scripts check the included counts, lineage and arithmetic and rebuild the documents. No private platform data, implementation of the proposed architecture or empirical system-evaluation code is supplied. Version 1.0 of these files is published with the preprint (https://doi.org/10.5281/zenodo.23772006); the working draft, with the files added since, and the review record are at https://github.com/matkowsky/payment-fraud.
 
 **Funding.** This work received no funding.
 
