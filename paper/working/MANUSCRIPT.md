@@ -459,7 +459,7 @@ The author used Anthropic Claude and OpenAI ChatGPT/Codex in the research, as Se
 
 <div id="ref-ODNI2015ICD203" class="csl-entry">
 
-\[18\] Office of the Director of National Intelligence. 2015. Intelligence Community Directive 203: Analytic Standards. Directive. As amended by technical amendments through 21 January 2022. <https://archive.dni.gov/files/documents/ICD/ICD-203.pdf>.
+\[18\] Office of the Director of National Intelligence. 2015. Intelligence Community Directive 203: Analytic Standards. Directive. As amended by technical amendments through 12 June 2023. <https://archive.dni.gov/files/documents/ICD/ICD-203.pdf>.
 
 </div>
 
