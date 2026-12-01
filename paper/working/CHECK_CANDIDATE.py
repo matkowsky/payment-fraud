@@ -59,6 +59,9 @@ assert public == {'partial': 32, 'na': 32, 'unlocated': 7}, public
 mkeys = set(re.findall(r'(?<!\w)@([\w]+)', body)); skeys = set(re.findall(r'(?<!\w)@([\w]+)', sbody)); refkeys = {x['id'] for x in r}
 keys = mkeys | skeys
 assert len(keys) == 135 and keys == refkeys, sorted(refkeys ^ keys)
+# The prose that states the count must follow it
+assert f'all {len(keys)} works are cited across the pair' in (B / 'REPRODUCE.md').read_text(encoding='utf-8')
+assert f'supported claim for each of the {len(keys)} cited works' in sbody
 if not SOURCES_ONLY:
     assert set(re.findall(r'<div id="ref-([^"]+)"', t)) == mkeys
     assert set(re.findall(r'<div id="ref-([^"]+)"', ts)) == skeys
