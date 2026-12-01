@@ -118,7 +118,7 @@ The audit says nothing about requirements C2 and C3.
 - `build_packet.py`: writes one packet per complaint (instructions, sheet, then the complaint text as a JSON list of pages between two markers) and the complaint's paragraph index.
 - `check_sheet.py`: the format check on each coder's sheet. It checks form, not meaning.
 - `compare_sheets.py`: agreement between the two sheets for each tactic, and the list of differences.
-- `adjudicate.py`: merges the two sheets with `sheets/adjudication/FINAL_RULINGS.json` and computes the counts, with `disputed` as its own category and with each count at its lowest and highest reading.
+- `adjudicate.py`: merges the two sheets with `sheets/adjudication/FINAL_RULINGS.json`, applies `sheets/CORRECTIONS.json` and computes the counts, with `disputed` as its own category and with each count at its lowest and highest reading.
 - `open_field.py`: checks `sheets/OPEN_FIELD.csv` against the two sheets and counts the open-field entries by kind.
 - `sheets/`: both coders' sheets as received, with their hashes (`sheets/README.md`); the three adjudicators' prompts and rulings as returned (`sheets/adjudication/`); the merged marks and counts (`ADJUDICATED.json`, `COUNTS.md`); and the open-field entries (`OPEN_FIELD.csv`).
 - `test_complaint_audit.py`: tests for the scripts and for the agreement of `CASES.csv` with `UNITS.csv`.

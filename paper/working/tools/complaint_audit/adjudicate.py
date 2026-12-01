@@ -1,6 +1,9 @@
 """Merge the two coder sheets with the adjudication, and compute the counts fixed in README.md.
 
-Usage: python3 adjudicate.py CLAUDE_SHEET CHATGPT_SHEET FINAL_RULINGS OUT_JSON
+Usage: python3 adjudicate.py CLAUDE_SHEET CHATGPT_SHEET FINAL_RULINGS OUT_JSON [CORRECTIONS]
+
+CORRECTIONS lists marks changed after adjudication, each with its reason. A
+corrected cell keeps its earlier mark and source.
 
 A cell the coders agree on keeps its mark, with both coders' paragraphs. A cell
 they differ on takes the adjudication: the ruling where all three adjudicators
@@ -102,6 +105,17 @@ def problems(adj):
     return errs
 
 
+def correct(adj, corrections):
+    by = {c['unit']: c for c in adj}
+    for k in corrections:
+        cell = by[k['unit']][k['field']]
+        if cell['mark'] != k['from']:
+            raise SystemExit(f"{k['unit']} {k['field']}: mark is {cell['mark']}, not {k['from']}")
+        by[k['unit']][k['field']] = {'mark': k['to'], 'paragraphs': [], 'quote': '', 'source': 'corrected',
+                                     'reason': k['reason'], 'before': cell}
+    return adj
+
+
 def tactic_counts(adj, units):
     cs = [c for c in adj if c['unit'] in units]
     return {t: {m: sum(c[t]['mark'] == m for c in cs) for m in MARKS} for t in TACTICS}
@@ -140,6 +154,8 @@ def report(adj):
 def main():
     a, b, r = (json.load(open(p, encoding='utf-8')) for p in sys.argv[1:4])
     adj = merge(a, b, r)
+    if len(sys.argv) > 5:
+        adj = correct(adj, json.load(open(sys.argv[5], encoding='utf-8')))
     rep = report(adj)
     json.dump({'complaints': adj, 'counts': rep}, open(sys.argv[4], 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     print(json.dumps(rep, indent=1))

@@ -414,6 +414,10 @@
     "learned_at": {
      "$ref": "#/$defs/timestamp"
     },
+    "written_at": {
+     "description": "When the producer wrote the record. Required when the record became available to queries after it was written; if absent, it was written when learned.",
+     "$ref": "#/$defs/timestamp"
+    },
     "root_ids": {
      "type": "array",
      "items": {

@@ -1811,6 +1811,28 @@
      "expires_at": "2026-08-17T11:00:00Z"
     }
    }
+  },
+  {
+   "case_id": "D61",
+   "rule": "IR-14",
+   "description": "A note written while the draft was open, and learned after it closed, carries no link to it.",
+   "set_fields": {
+    "O-5": {
+     "written_at": "2026-05-06T04:00:00Z",
+     "learned_at": "2026-05-06T06:00:00Z",
+     "agent_output_links": []
+    }
+   }
+  },
+  {
+   "case_id": "D62",
+   "rule": "IR-14",
+   "description": "A note is written after it was learned.",
+   "set_fields": {
+    "O-5": {
+     "written_at": "2026-05-06T04:30:00Z"
+    }
+   }
   }
  ]
 }

@@ -438,6 +438,114 @@
      }
     }
    }
+  },
+  {
+   "case_id": "C25",
+   "rule": "OR-02",
+   "description": "One dispute covering two payments is recorded as a second initial record of the same report on another payment. A report spanning several payments is not yet specified.",
+   "add_records": [
+    {
+     "record_type": "LabelEvent",
+     "record_id": "LE-9",
+     "report_id": "R-1",
+     "revision_kind": "initial",
+     "report_type": "dispute",
+     "source": "issuer through the card network (synthetic)",
+     "reason": "fraud",
+     "channel_id": "CH-CB-FRAUD",
+     "item": {
+      "item_type": "payment_attempt",
+      "item_id": "PA-7"
+     },
+     "attribution": {
+      "basis": "network transaction identifier",
+      "verified": true
+     },
+     "amount": {
+      "status": "known",
+      "value_minor": 4999,
+      "currency": "USD"
+     },
+     "occurred_at": {
+      "status": "exact",
+      "value": "2026-02-01T10:02:00Z"
+     },
+     "reported_at": {
+      "status": "exact",
+      "value": "2026-02-20T12:00:00Z"
+     },
+     "arrived_at": "2026-02-21T08:00:00Z",
+     "learned_at": "2026-02-21T08:05:00Z",
+     "status": "filed",
+     "adjudicated": "not_applicable",
+     "truth_assessment_ids": []
+    },
+    {
+     "record_type": "ItemAttribution",
+     "record_id": "IA-9",
+     "item": {
+      "item_type": "payment_attempt",
+      "item_id": "PA-7"
+     },
+     "merchant_account": "ACC-1",
+     "platform_account": "PLAT-1",
+     "acquirer": {
+      "status": "known",
+      "value": "AQ-1"
+     },
+     "descriptor_static": {
+      "status": "known",
+      "value": "SYNSHOP"
+     },
+     "basis": "platform ledger",
+     "verified": true,
+     "effective_from": "2026-02-01T10:02:01Z",
+     "learned_at": "2026-02-01T10:02:01Z"
+    }
+   ]
+  },
+  {
+   "case_id": "C26",
+   "rule": "OR-02",
+   "description": "One report has two initial records.",
+   "add_records": [
+    {
+     "record_type": "LabelEvent",
+     "record_id": "LE-9",
+     "report_id": "R-1",
+     "revision_kind": "initial",
+     "report_type": "dispute",
+     "source": "issuer through the card network (synthetic)",
+     "reason": "fraud",
+     "channel_id": "CH-CB-FRAUD",
+     "item": {
+      "item_type": "payment_attempt",
+      "item_id": "PA-2"
+     },
+     "attribution": {
+      "basis": "network transaction identifier",
+      "verified": true
+     },
+     "amount": {
+      "status": "known",
+      "value_minor": 4999,
+      "currency": "USD"
+     },
+     "occurred_at": {
+      "status": "exact",
+      "value": "2026-02-01T10:02:00Z"
+     },
+     "reported_at": {
+      "status": "exact",
+      "value": "2026-02-20T12:00:00Z"
+     },
+     "arrived_at": "2026-02-21T08:00:00Z",
+     "learned_at": "2026-02-21T08:05:00Z",
+     "status": "filed",
+     "adjudicated": "not_applicable",
+     "truth_assessment_ids": []
+    }
+   ]
   }
  ]
 }

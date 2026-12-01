@@ -372,6 +372,31 @@
      }
     }
    }
+  },
+  {
+   "case_id": "P05",
+   "description": "A note written while the draft was open, and learned after it closed, keeps its link.",
+   "set_fields": {
+    "O-5": {
+     "written_at": "2026-05-06T04:00:00Z",
+     "learned_at": "2026-05-06T06:00:00Z"
+    }
+   }
+  },
+  {
+   "case_id": "P06",
+   "description": "A note written before the draft was open to its writer, and learned while it was open, needs no link.",
+   "set_fields": {
+    "O-5": {
+     "event_interval": {
+      "from": "2026-05-06T02:30:00Z",
+      "to": "2026-05-06T02:30:00Z"
+     },
+     "written_at": "2026-05-06T02:30:00Z",
+     "learned_at": "2026-05-06T04:00:00Z",
+     "agent_output_links": []
+    }
+   }
   }
  ]
 }
