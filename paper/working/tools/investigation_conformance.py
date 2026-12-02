@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import outcome_conformance as oc  # noqa: E402
-from outcome_conformance import apply_patch, ts, validate  # noqa: E402
+from outcome_conformance import apply_patch, exact_instant, ts, validate  # noqa: E402
 
 HERE = Path(__file__).resolve().parent.parent / 'SUPPLEMENT' / 'S4_INVESTIGATION_RECORDS'
 SCHEMA = HERE / 'investigation_records.schema.json'
@@ -62,24 +62,6 @@ def within(inner, outer):
 
 def overlaps(a, b):
     return ts(a['from']) <= ts(b['to']) and ts(b['from']) <= ts(a['to'])
-
-
-def exact_instant(value):
-    """Equality key for validated aware timestamps; retain all fractional digits.
-
-    This does not replace the datetime ordering used by other rules.
-    """
-    match = re.search(r'\.(\d+)', value)
-    fraction = match.group(1).rstrip('0') if match else ''
-    whole = value[:match.start()] + value[match.end():] if match else value
-    parsed = datetime.fromisoformat(whole.replace('Z', '+00:00'))
-    offset = parsed.utcoffset()
-    if offset is None:
-        raise ValueError('timestamp must include a UTC offset')
-    seconds = ((parsed.toordinal() - 719163) * 86400
-               + parsed.hour * 3600 + parsed.minute * 60 + parsed.second
-               - (offset.days * 86400 + offset.seconds))
-    return seconds, fraction
 
 
 def same_interval(left, right):
