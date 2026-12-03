@@ -1149,7 +1149,7 @@ These channel properties come from card-network rules, and other rails differ. O
 | ACH return of an unauthorized debit, non-consumer account | Settlement date of the debit | Reaches the originating bank by the opening of business on the second banking day | None stated |
 | ACH warranty claim by the payer's bank, consumer account | Settlement date of each debit | Two years; the first 95 days after the first unauthorized debit are always covered | The originating bank may defend, including that the debit was authorized |
 | ACH warranty claim by the payer's bank, non-consumer account | Settlement date of each debit | One year | As above |
-| Regulation E: the consumer's bank liable for errors | Transmittal of the statement showing the first error | 60 days | The bank's liability to its customer, separate from the return deadline |
+| Regulation E: consumer notice of an alleged EFT error | Institution sends the first periodic statement or provides passbook documentation reflecting the alleged error | Generally 60 days for the institution to receive notice | Error-resolution procedure, separate from ACH return deadlines and consumer liability for unauthorized transfers ([12 CFR 1005.11(b)(1)(i)](https://www.consumerfinance.gov/rules-policy/regulations/1005/11/); [12 CFR 1005.6](https://www.consumerfinance.gov/rules-policy/regulations/1005/6/)) |
 | SEPA Core refund | Direct debit date | Eight weeks | No justification needed |
 | SEPA Core refund of an unauthorized debit | Direct debit date | 13 months | The collection does not match the signed mandate |
 | SEPA B2B | Debit date | Final after three business days | No refund of an authorized debit; the payer's bank may return it within the three days for specific reasons |
