@@ -314,15 +314,15 @@ def check(records, schema):
 
     for rd in by_type.get('ChannelStatusReading', []):
         at, item, ch = ts(rd['read_time']), key(rd['item']), rd['channel_id']
-        known = known_transitions(records, transitions, item, ch, at)
         exact_read = exact_instant(rd['read_time'])
-        known_for_state = known_transitions(records, transitions, item, ch, exact_read, exact_instant)
-        effects, ids = state_at(known_for_state, exact_read)
+        known = known_transitions(records, transitions, item, ch, exact_read, exact_instant)
+        effects, ids = state_at(known, exact_read)
         if len(effects) > 1:
             add('OR-10', rd['record_id'], 'ambiguous simultaneous transitions: ' + ', '.join(ids))
         elif rd['channel_state'] != (effects or ('unknown',))[0]:
             add('OR-10', rd['record_id'], f"state as of read time is {(effects or ('unknown',))[0]!r}")
-        arrived = any(key(le['item']) == item and le['channel_id'] == ch and ts(le['learned_at']) <= at
+        arrived = any(key(le['item']) == item and le['channel_id'] == ch
+                      and exact_instant(le['learned_at']) <= exact_read
                       for le in labels)
         presence = rd['report_presence']  # OR-11 report presence and query access
         if presence == 'unavailable' and rd['query_access'] not in ('denied', 'unavailable'):

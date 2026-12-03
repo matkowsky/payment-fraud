@@ -132,6 +132,15 @@ class SimultaneousTransitionsTests(unittest.TestCase):
                 self.assertEqual(reports, {(rid, 'ambiguous simultaneous transitions: ' + ids)
                                            for rid in ['LE-1', 'LE-2', 'LE-3']})
 
+    def test_one_cutoff_per_reading(self):
+        reading = self.record('RD-3')
+        after = reading['read_time'].replace('Z', '.0000001Z')
+        label = dict(next(copy.deepcopy(r) for r in self.valid if r['record_id'] == 'LE-1'),
+                     record_id='LE-AFTER', item=reading['item'], channel_id=reading['channel_id'],
+                     learned_at=after)
+        found = oc.check(self.valid + [label], self.schema)
+        self.assertFalse([f for f in found if f[0] == 'OR-11' and f[1] == 'RD-3'], found)
+
 
 if __name__ == '__main__':
     unittest.main()
