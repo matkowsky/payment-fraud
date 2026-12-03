@@ -104,11 +104,11 @@ def key(item):
     return (item['item_type'], item['item_id'])
 
 
-def known_transitions(records, transitions, item, channel, at):
+def known_transitions(records, transitions, item, channel, at, time_key=ts):
     """Return the item's channel transitions known at the reading, before later corrections."""
-    superseded = {r['corrects'] for r in records if 'corrects' in r and ts(r['learned_at']) <= at}
+    superseded = {r['corrects'] for r in records if 'corrects' in r and time_key(r['learned_at']) <= at}
     return [t for t in transitions if t['record_id'] not in superseded and key(t['item']) == item
-            and t['channel_id'] == channel and ts(t['learned_at']) <= at]
+            and t['channel_id'] == channel and time_key(t['learned_at']) <= at]
 
 
 def effective_window_end(start, days, transitions):
@@ -119,6 +119,33 @@ def effective_window_end(start, days, transitions):
             end = max(end, ts(t['effective_to']))
     return end
 
+
+
+def exact_instant(value):
+    """UTC sort key for validated aware timestamps; retain all fractional digits.
+
+    The normalized fractional digit string sorts in chronological order.
+    """
+    match = re.search(r'\.(\d+)', value)
+    fraction = match.group(1).rstrip('0') if match else ''
+    whole = value[:match.start()] + value[match.end():] if match else value
+    parsed = datetime.fromisoformat(whole.replace('Z', '+00:00'))
+    offset = parsed.utcoffset()
+    if offset is None:
+        raise ValueError('timestamp must include a UTC offset')
+    seconds = ((parsed.toordinal() - 719163) * 86400
+               + parsed.hour * 3600 + parsed.minute * 60 + parsed.second
+               - (offset.days * 86400 + offset.seconds))
+    return seconds, fraction
+
+
+def latest_effects(rows, effect):
+    if not rows:
+        return (), ()
+    timed = [(exact_instant(t['effective_from']), t) for t in rows]
+    newest = max(when for when, _ in timed)
+    group = [t for when, t in timed if when == newest]
+    return tuple(sorted({effect(t) for t in group})), tuple(sorted(t['record_id'] for t in group))
 
 def check(records, schema):
     """Return a sorted list of (rule, record_id, message) findings."""
@@ -219,16 +246,19 @@ def check(records, schema):
     for t in live:
         states.setdefault((key(t['item']), t['channel_id']), []).append(t)
     for le in labels:
-        a = ts(le['arrived_at'])
+        a = exact_instant(le['arrived_at'])
         first_arrival[le['report_id']] = min(a, first_arrival.get(le['report_id'], a))
     for le in labels:  # OR-08 no report arrives while a closure of its channel for that item is in force
         arr = first_arrival[le['report_id']]  # a revision is judged by when its report first arrived
-        prior = [t for t in states.get((key(le['item']), le['channel_id']), []) if ts(t['effective_from']) <= arr]
-        last = max(prior, key=lambda t: ts(t['effective_from'])) if prior else None
-        if (last and last['state'] == 'closed'
-                and not ('effective_to' in last and ts(last['effective_to']) <= arr)):
-            cause = last['cause'].get('decision_id', 'a closure without a decision')
-            add('OR-08', le['record_id'], f'channel closed for this item by {cause} before the report arrived; '
+        prior = [t for t in states.get((key(le['item']), le['channel_id']), []) if exact_instant(t['effective_from']) <= arr]
+        effects, ids = latest_effects(prior, lambda t: 'closed' if t['state'] == 'closed'
+                                     and ('effective_to' not in t or arr < exact_instant(t['effective_to'])) else 'not closed')
+        if len(effects) > 1:
+            add('OR-08', le['record_id'], 'ambiguous simultaneous transitions: ' + ', '.join(ids))
+        elif effects == ('closed',):
+            latest = [t for t in prior if t['record_id'] in ids]
+            causes = ', '.join(sorted({t['cause'].get('decision_id', 'a closure without a decision') for t in latest}))
+            add('OR-08', le['record_id'], f'channel closed for this item by {causes} before the report arrived; '
                 'correct the item link or the closure')
 
     pairs = set()
@@ -278,16 +308,21 @@ def check(records, schema):
                 add('OR-14', el['record_id'], 'a successor link starts from an account with a recorded closure')
 
     def state_at(ts_list, when):
-        active = [t for t in ts_list if ts(t['effective_from']) <= when
-                  and ('effective_to' not in t or when < ts(t['effective_to']))]
-        return max(active, key=lambda t: ts(t['effective_from']))['state'] if active else 'unknown'
+        active = [t for t in ts_list if exact_instant(t['effective_from']) <= when
+                  and ('effective_to' not in t or when < exact_instant(t['effective_to']))]
+        return latest_effects(active, lambda t: t['state'])
 
     for rd in by_type.get('ChannelStatusReading', []):
         at, item, ch = ts(rd['read_time']), key(rd['item']), rd['channel_id']
-        known = known_transitions(records, transitions, item, ch, at)
-        if rd['channel_state'] != state_at(known, at):  # OR-10 as-of reading
-            add('OR-10', rd['record_id'], f'state as of read time is {state_at(known, at)!r}')
-        arrived = any(key(le['item']) == item and le['channel_id'] == ch and ts(le['learned_at']) <= at
+        exact_read = exact_instant(rd['read_time'])
+        known = known_transitions(records, transitions, item, ch, exact_read, exact_instant)
+        effects, ids = state_at(known, exact_read)
+        if len(effects) > 1:
+            add('OR-10', rd['record_id'], 'ambiguous simultaneous transitions: ' + ', '.join(ids))
+        elif rd['channel_state'] != (effects or ('unknown',))[0]:
+            add('OR-10', rd['record_id'], f"state as of read time is {(effects or ('unknown',))[0]!r}")
+        arrived = any(key(le['item']) == item and le['channel_id'] == ch
+                      and exact_instant(le['learned_at']) <= exact_read
                       for le in labels)
         presence = rd['report_presence']  # OR-11 report presence and query access
         if presence == 'unavailable' and rd['query_access'] not in ('denied', 'unavailable'):
