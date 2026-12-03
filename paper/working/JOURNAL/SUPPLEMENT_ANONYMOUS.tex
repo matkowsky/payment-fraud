@@ -169,7 +169,7 @@ comparisons}\label{s1.-sources-and-comparisons}}
 
 \href{SUPPLEMENT/S1_CITED_SOURCE_NOTES.csv}{Source notes} identify the
 version, supporting passages, publication status and supported claim for
-each of the 134 cited works. The
+each of the 135 cited works. The
 \href{SUPPLEMENT/S1_REQUIREMENTS_MATRIX.csv}{requirements matrix}
 compares 50 sources against C1 to C3. It codes two parts of C1 and C2
 and three of C3: an outcome linked to its decision, and late,
@@ -1695,7 +1695,9 @@ Fourteen rules check records against each other:
   \mbox{OR-08}: no report can arrive through a channel while a closure
   of that channel for that item is in force; a revision counts from its
   report's first arrival. Such a report means the item link or the
-  closure is wrong.
+  closure is wrong. If the latest transitions start at the same time but
+  disagree on whether a closure was in force at arrival, flag the
+  conflict rather than choosing by record order.
 \item
   \mbox{OR-09}: a link's role fits the decision: a decision on the
   reported item, on an earlier related attempt, or on an account or
@@ -1703,6 +1705,9 @@ Fourteen rules check records against each other:
 \item
   \mbox{OR-10}: a reading's channel state is computed only from the
   transitions and corrections the system had learned by the read time.
+  If the latest active transitions start at the same time and give
+  different states, flag the conflict rather than choosing by record
+  order.
 \item
   \mbox{OR-11}: a reading's report presence matches the reports learned
   by the read time. Presence is unavailable only when query access was
@@ -5860,9 +5865,15 @@ unauthorized debit are always covered & The originating bank may defend,
 including that the debit was authorized \\
 ACH warranty claim by the payer's bank, non-consumer account &
 Settlement date of each debit & One year & As above \\
-Regulation E: the consumer's bank liable for errors & Transmittal of the
-statement showing the first error & 60 days & The bank's liability to
-its customer, separate from the return deadline \\
+Regulation E: consumer notice of an alleged EFT error & Institution
+sends the first periodic statement or provides passbook documentation
+reflecting the alleged error & Generally 60 days for the institution to
+receive notice & Error-resolution procedure, separate from ACH return
+deadlines and consumer liability for unauthorized transfers
+(\href{https://www.consumerfinance.gov/rules-policy/regulations/1005/11/}{12
+CFR 1005.11(b)(1)(i)};
+\href{https://www.consumerfinance.gov/rules-policy/regulations/1005/6/}{12
+CFR 1005.6}) \\
 SEPA Core refund & Direct debit date & Eight weeks & No justification
 needed \\
 SEPA Core refund of an unauthorized debit & Direct debit date & 13
@@ -7435,8 +7446,9 @@ of Information Security}, 24, Article 123.
 {[}89{]} Y. Wu, M. Velazco, A. Zhao, M. R. Meléndez Luján, S. Movva, Y.
 K. Roy, Q. Nguyen, R. Rodriguez, Q. Wu, M. Albada, J. Kiseleva, and A.
 Mudgerikar. 2026. ExCyTIn-Bench: Evaluating LLM agents on Cyber Threat
-Investigation. arXiv preprint 2507.14201v3. Accepted at ICML 2026; final
-proceedings pagination not established. Cited version: arXiv
+Investigation. arXiv preprint 2507.14201v3. Published in ICML 2026, PMLR
+306, pp. 136937--136980
+(https://proceedings.mlr.press/v306/wu26bd.html). Cited version: arXiv
 2507.14201v3 (1 May 2026). \url{https://arxiv.org/abs/2507.14201v3}.
 
 \leavevmode\vadjust pre{\hypertarget{ref-Tan2026SRFraud}{}}%
