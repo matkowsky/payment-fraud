@@ -1343,7 +1343,7 @@ Privacy and operating obligations constrain the specification; S4.1 states them 
 
 A payment log, risk score and fraud report may concern the same transaction but establish different facts. The log records activity, the score a model’s assessment, and the report what someone alleged. Copies of one report are not independent confirmations. The record’s class makes these limits explicit.
 
-### S12.14 Traces, their conclusions and model answers (manuscript Sections 8.1 to 8.3 and 8.6)
+### S12.14 Traces, their conclusions and model answers (manuscript Sections 8.1 to 8.3)
 
 Each row of Table S12.2 isolates one requirement. The first two cases of manuscript Section 1 are pairs of histories in which two requirements hold and only the third shows whether an absence is a negative (S4.4).
 
@@ -1381,7 +1381,7 @@ That context costs storage, query work, controlled cross-account access and inve
 | No two requirements replace the third                                                        | Two cross-requirement pairs (S4.4, S12.14)                                                             | That they cover every interaction                                                         |
 | Reference checkers apply the rules                                                           | Two checkers; 46 adversarial histories in three rounds (S4.4)                                          | Resistance to evasion: 10 of 12 attempts passed in round 2, and round 3’s tester differed |
 | Record costs on one synthetic file                                                           | Synthetic measurement (manuscript Section 8.4)                                                         | The cost of producing them on a platform                                                  |
-| Missing context changes conclusions                                                          | Two traces; eight AI models on written versions (manuscript Section 8.6; S6, S8, S12.14)               | How often; investigators’ conclusions; use of learned time                                |
+| Missing context changes conclusions                                                          | Two traces; eight AI models on written versions (S6, S8, S12.14)                                       | How often; investigators’ conclusions; use of learned time                                |
 | The records expose two alleged patterns                                                      | Synthetic replays and sweeps (manuscript Section 8.5; S10)                                             | Detection on real data                                                                    |
 | Each of the five tactics the records could expose is alleged in 5 to 12 of 14 FTC complaints | Count by two model coders and three model adjudicators (manuscript Section 8.5; S10.1)                 | How often the tactics occur; that a record would have exposed them; any human coding      |
 | Court records describe most tactics                                                          | One model’s reading; the three reports are not court findings (manuscript Section 8.5; S10.2 to S10.4) | Frequency; that a record would have helped                                                |
@@ -1425,7 +1425,7 @@ Four rules apply to every evaluation: an as-of cutoff on the information each me
 
 <div id="ref-MITRE2026F3" class="csl-entry">
 
-\[3\] MITRE Center for Threat-Informed Defense. 2026. Fight Fraud Framework (F3), version 1.3. GitHub. Released 18 November 2026. <https://github.com/center-for-threat-informed-defense/fight-fraud-framework/tree/d264474>. Accessed 20 November 2026.
+\[3\] MITRE Center for Threat-Informed Defense. 2026. Fight Fraud Framework (F3), version 1.3. GitHub. Working change log marked draft; release date 18 November 2026. <https://github.com/center-for-threat-informed-defense/fight-fraud-framework/tree/d264474>. Accessed 20 November 2026.
 
 </div>
 
