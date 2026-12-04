@@ -66,7 +66,7 @@ if not SOURCES_ONLY:
     assert set(re.findall(r'<div id="ref-([^"]+)"', t)) == mkeys
     assert set(re.findall(r'<div id="ref-([^"]+)"', ts)) == skeys
 assert {x['citation_key'] for x in rows('S1_CITED_SOURCE_NOTES.csv')} == refkeys
-assert not re.findall(r'\*\*Table (\d+)\.', body)  # the manuscript has no tables
+assert re.findall(r'\*\*Table (\d+)\.', body) == ['1', '2']  # manuscript Tables 1 and 2, in order
 assert set(re.findall(r'\*\*Figure (\d+)\.', body)) == set(map(str, range(1, 3)))
 for path in re.findall(r'!\[[^]]*\]\(([^)]+)\)', body):
     assert (B / 'SOURCE' / path).is_file(), path
