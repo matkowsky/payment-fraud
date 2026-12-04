@@ -44,7 +44,7 @@ The three requirements combine established ideas in a specific setting. Suppleme
 
 ### 2.1 Decisions shape the outcomes used to judge them
 
-When a decision determines which cases receive outcome labels, evaluation faces the selective labels problem \[[1](#ref-Lakkaraju2017Selective), [2](#ref-Kilbertus2020Fair)\]. Counterfactual analysis is most direct when logged decisions were randomized with known probabilities, so that each sample can be reweighted to estimate average outcomes under another decision rule \[[3](#ref-Bottou2013Counterfactual)\].
+When a decision determines which cases receive outcome labels, evaluation faces the selective labels problem \[[1](#ref-Lakkaraju2017Selective),[2](#ref-Kilbertus2020Fair)\]. Counterfactual analysis is most direct when logged decisions were randomized with known probabilities, so that each sample can be reweighted to estimate average outcomes under another decision rule \[[3](#ref-Bottou2013Counterfactual)\].
 
 Payment research addresses delayed, missing and false fraud reports, and how alert-driven review biases training data \[[4](#ref-Cao2019TitAnt)–[7](#ref-Dhama2026Limits)\]; Chapelle’s advertising model treats a click with no conversion yet as unlabeled rather than negative \[[8](#ref-Chapelle2014Delayed)\]. Two recent design preprints come closest to C1’s record. The Decision Event Schema seals each decision record and appends facts learned later, such as ground truth, as linked records \[[9](#ref-Solozobov2026DecisionTrace)\]. An execution-coverage model links records to decisions and distinguishes refused execution branches from late reports \[[10](#ref-Wu2026EvidenceCoverage)\].
 
@@ -52,7 +52,7 @@ C1 applies these ideas to several outcome channels at once, recording what each 
 
 ### 2.2 Evidence depends on coverage, time and origin
 
-Temporal databases distinguish when a fact held from when it was stored \[[11](#ref-Snodgrass1986Temporal)\], and agent-memory designs retain the same two kinds of time \[[12](#ref-Wang2026TOKI), [13](#ref-Dan2026Anamnesis)\]. Research on incomplete databases relates the completeness of a query answer to which data are known to be complete \[[14](#ref-Razniewski2011Completeness)\].
+Temporal databases distinguish when a fact held from when it was stored \[[11](#ref-Snodgrass1986Temporal)\], and agent-memory designs retain the same two kinds of time \[[12](#ref-Wang2026TOKI),[13](#ref-Dan2026Anamnesis)\]. Research on incomplete databases relates the completeness of a query answer to which data are known to be complete \[[14](#ref-Razniewski2011Completeness)\].
 
 C2 combines explicit query coverage with learned time, recorded by a gateway outside the agent (Supplement S12.10).
 
@@ -68,11 +68,11 @@ C3 adds human release before reuse, limits a released conclusion to context or a
 
 ### 2.4 What the combined specification contributes
 
-Payment providers’ public documentation already exposes parts of the first two requirements: one provider’s dashboard shows whether allowed transactions later drew a chargeback and lists blocked ones separately \[[25](#ref-Adyen2026RiskMonitoring)\], and Stripe warns that recent dispute rates can look low and records each scheduled query run’s data as-of time \[[26](#ref-Stripe2026DisputeAnalytics), [27](#ref-Stripe2026SigmaRun)\]. A governance synthesis for fraud risk decision systems specifies no outcome channels, query coverage record or release rule for reuse \[[28](#ref-Solozobov2026Synthesis)\] (Supplement S12.10).
+Payment providers’ public documentation already exposes parts of the first two requirements: one provider’s dashboard shows whether allowed transactions later drew a chargeback and lists blocked ones separately \[[25](#ref-Adyen2026RiskMonitoring)\], and Stripe warns that recent dispute rates can look low and records each scheduled query run’s data as-of time \[[26](#ref-Stripe2026DisputeAnalytics),[27](#ref-Stripe2026SigmaRun)\]. A governance synthesis for fraud risk decision systems specifies no outcome channels, query coverage record or release rule for reuse \[[28](#ref-Solozobov2026Synthesis)\] (Supplement S12.10).
 
 Financial-sector audit documents and runtime-governance designs for financial agents partly parallel C2 and C3, but none requires human release before a conclusion is reused from memory (Supplement S9.3 and S12.10).
 
-Two payment-agent preprints show why specification and operational benefit must be kept apart. One reports better detection than its scoring agent alone on a single non-public replay benchmark; in the other, on a small balanced synthetic sample, the agent was correct less often than thresholding its own classifier’s score \[[29](#ref-Tan2026SRFraud), [30](#ref-Sharma2026AuditableFraud)\]. Together they motivate comparing an agent with simpler alternatives given the same information (Supplement S12.10).
+Two payment-agent preprints show why specification and operational benefit must be kept apart. One reports better detection than its scoring agent alone on a single non-public replay benchmark; in the other, on a small balanced synthetic sample, the agent was correct less often than thresholding its own classifier’s score \[[29](#ref-Tan2026SRFraud),[30](#ref-Sharma2026AuditableFraud)\]. Together they motivate comparing an agent with simpler alternatives given the same information (Supplement S12.10).
 
 ## 3. Deriving the specification from public evidence
 
@@ -98,7 +98,7 @@ Three feedback loops connect this work: **investigative feedback** changes the n
 
 The architecture separates three logical layers, called planes. They need not use separate databases. The **evidence plane** holds observations with their source, time and entities. Scores and control decisions belong here as observations of what a model concluded or a control did. Derived features belong here too, as values recomputable from recorded inputs; one that depends on an agent output, released item or agent-proposed cluster links back to it and counts as dependent. The **structured threat-knowledge plane** holds revisable inferences, such as relationships between entities, groups of activity and conclusions with confidence and provenance. The **organizational-memory plane** holds released intelligence and tested lessons about procedure. These guide later work as hypotheses or context.
 
-**Figure 1. From product records to protective decisions.** Investigation produces drafts. In the normal path, shown here, independent quality review precedes human release. Under Section 6.4, an authorized human may also decide urgent containment before review, without releasing the draft into organizational memory. Each resulting control decision records what the platform did, not whether the suspected abuse occurred.
+**Figure 1. From product records to protective decisions.** Investigation produces drafts. In the normal path, shown here, independent quality review precedes human release. Under Section 6.4, an authorized human may also decide urgent containment before review, without releasing the draft into organizational memory. Each resulting control decision records what the platform did, not whether the suspected abuse occurred. Drawn with generative AI (Section 3).
 
 ![Figure 1: Product records, investigation, review, authorized decisions and feedback](FIGURES/FIG1_LOOP.svg)
 
@@ -182,7 +182,7 @@ A checker outside the agent enforces these rules before quality review. It rejec
 
 Independent quality review then examines the cited records directly, weighs contradicting evidence and alternative explanations, and checks attribution; when volume forces sampling, claims about named entities are still checked in full. Independence is a hypothesis, not a property of a model name: separate sessions may share errors through common weights \[[32](#ref-Bara2026EpistemicSybil)\], and E6 and E8 measure whether review catches attacks and planted errors (Supplement S12.4).
 
-Normal release follows quality review. The release decision records the person, the exact version, the claims with the confidence stated for each, scope, expiry and reviewer findings, and preserves the assessment’s uncertainty. Human release is itself exposed to automation bias and to the fall in detection when errors are rare \[[33](#ref-ParasuramanManzey2010), [34](#ref-Wolfe2005Rare)\] (Supplement S12.4).
+Normal release follows quality review. The release decision records the person, the exact version, the claims with the confidence stated for each, scope, expiry and reviewer findings, and preserves the assessment’s uncertainty. Human release is itself exposed to automation bias and to the fall in detection when errors are rare \[[33](#ref-ParasuramanManzey2010),[34](#ref-Wolfe2005Rare)\] (Supplement S12.4).
 
 Urgent containment has a narrower route. An authorized on-call human may approve a reversible action, such as a payout pause or API-key restriction, within minutes; quality review follows, and the draft does not enter organizational memory this way. Reversible actions can still interrupt service, so outage-class actions require notification and a restoration path (Supplement S11.2).
 
@@ -206,7 +206,7 @@ A control changes both activity and the evidence later available about it. The a
 
 C1 keeps three questions separate (Figure 2): **Could a report still arrive? Could this outcome occur under the decision taken? Is the report true?** Their answers can depend on one another. A report may be late and false, while a control may close one channel and leave another open.
 
-**Figure 2. How decisions shape later evidence.** Delay concerns report arrival; unobservability concerns outcomes a decision prevents; false reports concern truth. Separate fields preserve these distinctions, while evaluation must justify their joint assumptions. Corrected intelligence and tested lessons return through review and release.
+**Figure 2. How decisions shape later evidence.** Delay concerns report arrival; unobservability concerns outcomes a decision prevents; false reports concern truth. Separate fields preserve these distinctions, while evaluation must justify their joint assumptions. Corrected intelligence and tested lessons return through review and release. Drawn with generative AI (Section 3).
 
 ![Figure 2: Decisions, delayed reports, outcomes made unobservable by controls and false reports](FIGURES/FIG2_FEEDBACK.svg)
 
@@ -216,11 +216,11 @@ The records preserve arrival time, channel clocks and the evaluation’s maturit
 
 **Observability: the decision changed the possible outcome.** A payment permanently declined before completion cannot generate a chargeback on that attempt. It may still produce a complaint or incident finding. A payout hold changes when funds move, not when a dispute can arrive.
 
-Network and bank rules set each channel’s window, its clock-start event and whether it adjudicates a report’s truth; on bank-debit rails, a dispute inside the no-questions window is honored without adjudication \[[37](#ref-Stripe2026SEPADebit), [38](#ref-Stripe2026ACHTerms)\]. Each channel record therefore names its rail, its clock-start event and whether it adjudicates truth, and records the decision’s effect on it: closed, delayed, changed in meaning, none or unknown (Supplement S11.4 and S12.6).
+Network and bank rules set each channel’s window, its clock-start event and whether it adjudicates a report’s truth; on bank-debit rails, a dispute inside the no-questions window is honored without adjudication \[[37](#ref-Stripe2026SEPADebit),[38](#ref-Stripe2026ACHTerms)\]. Each channel record therefore names its rail, its clock-start event and whether it adjudicates truth, and records the decision’s effect on it: closed, delayed, changed in meaning, none or unknown (Supplement S11.4 and S12.6).
 
-**Truth: the report may be wrong.** Bad-faith disputes and fabricated refund evidence can make the adversary a source of outcome labels \[[6](#ref-Dhama2026Causal), [39](#ref-Zhang2026Refund)\], and business-reported decisions that train a provider’s models may carry that business’s errors \[[40](#ref-Stripe2026CAE)\]. Report type and source therefore stay attached to the label, and any judgment that it is false is a separate assessment with its own provenance (Supplement S12.6).
+**Truth: the report may be wrong.** Bad-faith disputes and fabricated refund evidence can make the adversary a source of outcome labels \[[6](#ref-Dhama2026Causal),[39](#ref-Zhang2026Refund)\], and business-reported decisions that train a provider’s models may carry that business’s errors \[[40](#ref-Stripe2026CAE)\]. Report type and source therefore stay attached to the label, and any judgment that it is false is a separate assessment with its own provenance (Supplement S12.6).
 
-**What the records permit an evaluation to estimate.** An observational evaluation must define its target population, the decisions it compares and the outcome, then justify consistency, conditional exchangeability, overlap and no interference \[[41](#ref-HernanRobins2020)\]. The records support examining these assumptions; they do not validate an estimator or the bounds in theoretical payment models \[[6](#ref-Dhama2026Causal), [7](#ref-Dhama2026Limits)\] (Supplement S7).
+**What the records permit an evaluation to estimate.** An observational evaluation must define its target population, the decisions it compares and the outcome, then justify consistency, conditional exchangeability, overlap and no interference \[[41](#ref-HernanRobins2020)\]. The records support examining these assumptions; they do not validate an estimator or the bounds in theoretical payment models \[[6](#ref-Dhama2026Causal),[7](#ref-Dhama2026Limits)\] (Supplement S7).
 
 Outcomes hidden by deterministic blocks support ranges, not a recovered comparison. With true resolved labels and no interference, if *m* of *n* attempts were blocked, and *k* allowed attempts are known fraud and *u* are unresolved, the share of these *n* that would be fraud if allowed lies between *k*/*n* and (*k* + *m* + *u*)/*n*.
 
@@ -238,7 +238,7 @@ Controls need retesting as adversaries adapt \[[47](#ref-Meltzer2025)\], and tes
 
 ### 7.3 Correct conclusions and test lessons before reuse
 
-New evidence may require correcting or retracting released intelligence; the correction links to the original and repeats review and release. A reusable procedure becomes a proposed lesson that is tested against counterexamples, reviewed and released for a defined scope, and monitored; lessons that exonerate expire and are re-tested. Because planted or mistaken entries can steer later work \[[48](#ref-Dash2026), [49](#ref-Xiong2026MemoryManagement)\], a validated lesson guides procedure and is never evidence that the suspected activity occurred in the current case (Supplement S12.7).
+New evidence may require correcting or retracting released intelligence; the correction links to the original and repeats review and release. A reusable procedure becomes a proposed lesson that is tested against counterexamples, reviewed and released for a defined scope, and monitored; lessons that exonerate expire and are re-tested. Because planted or mistaken entries can steer later work \[[48](#ref-Dash2026),[49](#ref-Xiong2026MemoryManagement)\], a validated lesson guides procedure and is never evidence that the suspected activity occurred in the current case (Supplement S12.7).
 
 ## 8. Hypothetical investigations and public cases
 
@@ -282,7 +282,7 @@ A platform that already logs decisions, payments and disputes can start with the
 
 ### 8.5 Public cases: two replays, 14 complaints and three court records
 
-Two FTC complaints were rebuilt as synthetic outcome records from the patterns and rates they allege, with illustrative monitoring rules and assumed volumes and delays (Supplement S10) \[[42](#ref-FTC2020FirstData), [43](#ref-FTC2019Allied)\]. Complaint content is allegation; the replays test record design, not detection. Padded sales look like clean payments, and accounts with no recorded shared attribute cannot be linked (Supplement S12.9).
+Two FTC complaints were rebuilt as synthetic outcome records from the patterns and rates they allege, with illustrative monitoring rules and assumed volumes and delays (Supplement S10) \[[42](#ref-FTC2020FirstData),[43](#ref-FTC2019Allied)\]. Complaint content is allegation; the replays test record design, not detection. Padded sales look like clean payments, and accounts with no recorded shared attribute cannot be linked (Supplement S12.9).
 
 In the first replay, a view over recorded links flags the eight related accounts from about 350 captures per account a period, where the account view needs about 2,500 per account, but it also flags the modeled legitimate groups in at least 98 percent of runs at report rates of 1.75 to 3 percent, so it belongs beside the account view. In the second, one account reaches the chargeback rule’s monthly floor only at about 4,000 payments a month if a fifth of reported payments are refunded first, against 185 modeled. The fraud-report rule flags that account in at least 98.8 percent of runs at every modeled volume, but also flags an account at an assumed legitimate 0.3 percent report rate in 39 to 54 percent of runs at 25 to 185 payments a month. These results follow from the chosen rules, rates and volumes (Supplement Figure S12.1). In 14 FTC pleadings against payment providers, coded by two language models (pooled kappa 0.60; 0.12 to 1.00 by tactic) with three more ruling on differences and no human coder or recheck of agreed marks, the five tactics the records could expose are alleged in 5 to 12 and padding, which they cannot expose, in 4; all 14 allege that a defendant saw warning signs and kept processing. An allegation does not show that a record would have exposed the conduct. Three court records describe most of those tactics and bound the claim: in each, a processor had the information or ran the conduct (Supplement S12.9).
 
@@ -337,305 +337,305 @@ During the preparation of this work the author used Anthropic Claude and OpenAI 
 
 ## References
 
-<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="1">
+<div id="refs" class="references csl-bib-body">
 
 <div id="ref-Lakkaraju2017Selective" class="csl-entry">
 
-\[1\] H. Lakkaraju, J. Kleinberg, J. Leskovec, J. Ludwig, and S. Mullainathan. 2017. The Selective Labels Problem: Evaluating Algorithmic Predictions in the Presence of Unobservables. *Proceedings of the 23rd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*, pp. 275–284. <https://doi.org/10.1145/3097983.3098066>.
+<span class="csl-left-margin">\[1\] </span><span class="csl-right-inline">H. Lakkaraju, J. Kleinberg, J. Leskovec, J. Ludwig, S. Mullainathan, The Selective Labels Problem: Evaluating Algorithmic Predictions in the Presence of Unobservables, in: Proceedings of the 23rd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, ACM, 2017: pp. 275–284. https://doi.org/[10.1145/3097983.3098066](https://doi.org/10.1145/3097983.3098066).</span>
 
 </div>
 
 <div id="ref-Kilbertus2020Fair" class="csl-entry">
 
-\[2\] N. Kilbertus, M. Gomez-Rodriguez, B. Schölkopf, K. Muandet, and I. Valera. 2020. Fair Decisions Despite Imperfect Predictions. *Proceedings of the Twenty Third International Conference on Artificial Intelligence and Statistics*, 108, pp. 277–287. <https://proceedings.mlr.press/v108/kilbertus20a.html>.
+<span class="csl-left-margin">\[2\] </span><span class="csl-right-inline">N. Kilbertus, M. Gomez-Rodriguez, B. Schölkopf, K. Muandet, I. Valera, Fair Decisions Despite Imperfect Predictions, in: Proceedings of the Twenty Third International Conference on Artificial Intelligence and Statistics, PMLR, 2020: pp. 277–287. <https://proceedings.mlr.press/v108/kilbertus20a.html> (accessed October 21, 2026).</span>
 
 </div>
 
 <div id="ref-Bottou2013Counterfactual" class="csl-entry">
 
-\[3\] L. Bottou, J. Peters, J. Quiñonero-Candela, D. X. Charles, D. M. Chickering, E. Portugaly, D. Ray, P. Simard, and E. Snelson. 2013. Counterfactual Reasoning and Learning Systems: The Example of Computational Advertising. *Journal of Machine Learning Research*, 14(101), pp. 3207–3260. <https://jmlr.org/papers/v14/bottou13a.html>.
+<span class="csl-left-margin">\[3\] </span><span class="csl-right-inline">L. Bottou, J. Peters, J. Quiñonero-Candela, D.X. Charles, D.M. Chickering, E. Portugaly, D. Ray, P. Simard, E. Snelson, Counterfactual Reasoning and Learning Systems: The Example of Computational Advertising, J. Mach. Learn. Res. 14 (2013) 3207–3260. <https://jmlr.org/papers/v14/bottou13a.html> (accessed October 19, 2026).</span>
 
 </div>
 
 <div id="ref-Cao2019TitAnt" class="csl-entry">
 
-\[4\] S. Cao, X. Yang, C. Chen, J. Zhou, X. Li, and Y. Qi. 2019. TitAnt: Online Real-time Transaction Fraud Detection in Ant Financial. *Proceedings of the VLDB Endowment*, 12(12), pp. 2082–2093. <https://doi.org/10.14778/3352063.3352126>.
+<span class="csl-left-margin">\[4\] </span><span class="csl-right-inline">S. Cao, X. Yang, C. Chen, J. Zhou, X. Li, Y. Qi, TitAnt: Online Real-time Transaction Fraud Detection in Ant Financial, Proc. VLDB Endow. 12 (2019) 2082–2093. https://doi.org/[10.14778/3352063.3352126](https://doi.org/10.14778/3352063.3352126).</span>
 
 </div>
 
 <div id="ref-DalPozzolo2017Fraud" class="csl-entry">
 
-\[5\] A. Dal Pozzolo, G. Boracchi, O. Caelen, C. Alippi, and G. Bontempi. 2018. Credit Card Fraud Detection: A Realistic Modeling and a Novel Learning Strategy. *IEEE Transactions on Neural Networks and Learning Systems*, 29(8), pp. 3784–3797. <https://doi.org/10.1109/TNNLS.2017.2736643>.
+<span class="csl-left-margin">\[5\] </span><span class="csl-right-inline">A. Dal Pozzolo, G. Boracchi, O. Caelen, C. Alippi, G. Bontempi, Credit Card Fraud Detection: A Realistic Modeling and a Novel Learning Strategy, IEEE Trans. Neural Netw. Learn. Syst. 29 (2018) 3784–3797. https://doi.org/[10.1109/TNNLS.2017.2736643](https://doi.org/10.1109/TNNLS.2017.2736643).</span>
 
 </div>
 
 <div id="ref-Dhama2026Causal" class="csl-entry">
 
-\[6\] G. Dhama. 2026. Causal Label Recovery in Payment Networks. arXiv preprint 2605.29272v1. <https://arxiv.org/abs/2605.29272v1>.
+<span class="csl-left-margin">\[6\] </span><span class="csl-right-inline">G. Dhama, Causal Label Recovery in Payment Networks, arXiv preprint 2605.29272v1 (2026). https://doi.org/[10.48550/arXiv.2605.29272](https://doi.org/10.48550/arXiv.2605.29272).</span>
 
 </div>
 
 <div id="ref-Dhama2026Limits" class="csl-entry">
 
-\[7\] G. Dhama. 2026. The Fundamental Limits of Fraud Detection in Card Payment Networks: An Information-Theoretic Theory of Delayed, Censored, Corrupted, and Counterfactual Feedback. arXiv preprint 2605.27557v2. <https://arxiv.org/abs/2605.27557v2>.
+<span class="csl-left-margin">\[7\] </span><span class="csl-right-inline">G. Dhama, The Fundamental Limits of Fraud Detection in Card Payment Networks: An Information-Theoretic Theory of Delayed, Censored, Corrupted, and Counterfactual Feedback, arXiv preprint 2605.27557v2 (2026). https://doi.org/[10.48550/arXiv.2605.27557](https://doi.org/10.48550/arXiv.2605.27557).</span>
 
 </div>
 
 <div id="ref-Chapelle2014Delayed" class="csl-entry">
 
-\[8\] O. Chapelle. 2014. Modeling Delayed Feedback in Display Advertising. *Proceedings of the 20th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*, pp. 1097–1105. <https://doi.org/10.1145/2623330.2623634>.
+<span class="csl-left-margin">\[8\] </span><span class="csl-right-inline">O. Chapelle, Modeling Delayed Feedback in Display Advertising, in: Proceedings of the 20th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 2014: pp. 1097–1105. https://doi.org/[10.1145/2623330.2623634](https://doi.org/10.1145/2623330.2623634).</span>
 
 </div>
 
 <div id="ref-Solozobov2026DecisionTrace" class="csl-entry">
 
-\[9\] O. Solozobov. 2026. Decision Trace Schema for Governance Evidence in Real-Time Risk Systems. arXiv preprint 2604.09296v1. <https://arxiv.org/abs/2604.09296v1>.
+<span class="csl-left-margin">\[9\] </span><span class="csl-right-inline">O. Solozobov, Decision Trace Schema for Governance Evidence in Real-Time Risk Systems, arXiv preprint 2604.09296v1 (2026). https://doi.org/[10.48550/arXiv.2604.09296](https://doi.org/10.48550/arXiv.2604.09296).</span>
 
 </div>
 
 <div id="ref-Wu2026EvidenceCoverage" class="csl-entry">
 
-\[10\] M. Wu, L. Wang, Y. Zhang, and J. Deng. 2026. Evidence Coverage for Intent-Bound Execution: Scope, Obligations, and Cutoff Reasoning. arXiv preprint 2610.01386v1. <https://arxiv.org/abs/2610.01386v1>.
+<span class="csl-left-margin">\[10\] </span><span class="csl-right-inline">M. Wu, L. Wang, Y. Zhang, J. Deng, Evidence Coverage for Intent-Bound Execution: Scope, Obligations, and Cutoff Reasoning, arXiv preprint 2610.01386v1 (2026). https://doi.org/[10.48550/arXiv.2610.01386](https://doi.org/10.48550/arXiv.2610.01386).</span>
 
 </div>
 
 <div id="ref-Snodgrass1986Temporal" class="csl-entry">
 
-\[11\] R. Snodgrass and I. Ahn. 1986. Temporal Databases. *Computer*, 19(9), pp. 35–42. <https://doi.org/10.1109/MC.1986.1663327>.
+<span class="csl-left-margin">\[11\] </span><span class="csl-right-inline">R. Snodgrass, I. Ahn, Temporal Databases, Computer 19 (1986) 35–42. https://doi.org/[10.1109/MC.1986.1663327](https://doi.org/10.1109/MC.1986.1663327).</span>
 
 </div>
 
 <div id="ref-Wang2026TOKI" class="csl-entry">
 
-\[12\] Z. Wang. 2026. TOKI: A Bitemporal Operator Algebra for Contradiction Resolution in LLM-Agent Persistent Memory. arXiv preprint 2606.06240v1. <https://arxiv.org/abs/2606.06240v1>.
+<span class="csl-left-margin">\[12\] </span><span class="csl-right-inline">Z. Wang, TOKI: A Bitemporal Operator Algebra for Contradiction Resolution in LLM-Agent Persistent Memory, arXiv preprint 2606.06240v1 (2026). https://doi.org/[10.48550/arXiv.2606.06240](https://doi.org/10.48550/arXiv.2606.06240).</span>
 
 </div>
 
 <div id="ref-Dan2026Anamnesis" class="csl-entry">
 
-\[13\] A. Dan. 2026. Anamnesis: An Authority-Preserving Runtime Contract for Persistent AI Memory. Zenodo preprint, Version 1.0, 16 August 2026. <https://zenodo.org/records/22118090>.
+<span class="csl-left-margin">\[13\] </span><span class="csl-right-inline">A. Dan, Anamnesis: An Authority-Preserving Runtime Contract for Persistent AI Memory, Zenodo preprint (2026). https://doi.org/[10.5281/zenodo.22118090](https://doi.org/10.5281/zenodo.22118090).</span>
 
 </div>
 
 <div id="ref-Razniewski2011Completeness" class="csl-entry">
 
-\[14\] S. Razniewski and W. Nutt. 2011. Completeness of Queries over Incomplete Databases. *Proceedings of the VLDB Endowment*, 4(11), pp. 749–760. <https://doi.org/10.14778/3402707.3402715>.
+<span class="csl-left-margin">\[14\] </span><span class="csl-right-inline">S. Razniewski, W. Nutt, Completeness of Queries over Incomplete Databases, Proc. VLDB Endow. 4 (2011) 749–760. https://doi.org/[10.14778/3402707.3402715](https://doi.org/10.14778/3402707.3402715).</span>
 
 </div>
 
 <div id="ref-W3C2013PROVDM" class="csl-entry">
 
-\[15\] World Wide Web Consortium. 2013. PROV-DM: The PROV data model. W3C Recommendation. <https://www.w3.org/TR/2013/REC-prov-dm-20130430/>.
+<span class="csl-left-margin">\[15\] </span><span class="csl-right-inline">L. Moreau, P. Missier, eds., PROV-DM: The PROV data model, World Wide Web Consortium, 2013. <https://www.w3.org/TR/2013/REC-prov-dm-20130430/> (accessed October 19, 2026).</span>
 
 </div>
 
 <div id="ref-OASIS2021STIX" class="csl-entry">
 
-\[16\] OASIS. 2021. STIX Version 2.1. OASIS Standard. <https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html>.
+<span class="csl-left-margin">\[16\] </span><span class="csl-right-inline">B. Jordan, R. Piazza, T. Darley, eds., STIX Version 2.1, OASIS, 2021. <https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html> (accessed October 19, 2026).</span>
 
 </div>
 
 <div id="ref-ODNI2015ICD203" class="csl-entry">
 
-\[17\] Office of the Director of National Intelligence. 2015. Intelligence Community Directive 203: Analytic Standards. Directive. As amended by technical amendments through 12 June 2023. <https://archive.dni.gov/files/documents/ICD/ICD-203.pdf>.
+<span class="csl-left-margin">\[17\] </span><span class="csl-right-inline">Intelligence Community Directive 203: Analytic Standards, Office of the Director of National Intelligence, 2015. <https://archive.dni.gov/files/documents/ICD/ICD-203.pdf> (accessed October 19, 2026).</span>
 
 </div>
 
 <div id="ref-Dai2026Hearsay" class="csl-entry">
 
-\[18\] J. Dai, Z. Yang, P. Shao, K. Ng, Z. Liu, C. Ju, Y. He, and B. Hu. 2026. Hearsay: Can an Auditor Trust the Record a Deployed Agent Harness Writes? arXiv preprint 2609.32495v1. <https://arxiv.org/abs/2609.32495v1>.
+<span class="csl-left-margin">\[18\] </span><span class="csl-right-inline">J. Dai, Z. Yang, P. Shao, K. Ng, Z. Liu, C. Ju, Y. He, B. Hu, Hearsay: Can an Auditor Trust the Record a Deployed Agent Harness Writes?, arXiv preprint 2609.32495v1 (2026). https://doi.org/[10.48550/arXiv.2609.32495](https://doi.org/10.48550/arXiv.2609.32495).</span>
 
 </div>
 
 <div id="ref-Doyle1979TMS" class="csl-entry">
 
-\[19\] J. Doyle. 1979. A Truth Maintenance System. *Artificial Intelligence*, 12(3), pp. 231–272. <https://doi.org/10.1016/0004-3702(79)90008-0>.
+<span class="csl-left-margin">\[19\] </span><span class="csl-right-inline">J. Doyle, A Truth Maintenance System, Artif. Intell. 12 (1979) 231–272. https://doi.org/[10.1016/0004-3702(79)90008-0](https://doi.org/10.1016/0004-3702(79)90008-0).</span>
 
 </div>
 
 <div id="ref-Sumers2024CoALA" class="csl-entry">
 
-\[20\] T. R. Sumers, S. Yao, K. Narasimhan, and T. L. Griffiths. 2024. Cognitive Architectures for Language Agents. *Transactions on Machine Learning Research*. <https://arxiv.org/abs/2309.02427v3>.
+<span class="csl-left-margin">\[20\] </span><span class="csl-right-inline">T.R. Sumers, S. Yao, K. Narasimhan, T.L. Griffiths, Cognitive Architectures for Language Agents, Trans. Mach. Learn. Res. (2024). <https://arxiv.org/abs/2309.02427v3> (accessed October 21, 2026).</span>
 
 </div>
 
 <div id="ref-Wang2026AgentTraces" class="csl-entry">
 
-\[21\] Y. Wang, J. Zhang, Z. Wu, T. Cai, Z. Liu, Z. Sun, M. Dong, M. Zheng, Y. Duan, X. Yin, and Y. Zhu. 2026. From Agent Traces to Trust: A Survey of Evidence Tracing and Execution Provenance in LLM Agents. arXiv preprint 2606.04990v5. <https://arxiv.org/abs/2606.04990v5>.
+<span class="csl-left-margin">\[21\] </span><span class="csl-right-inline">Y. Wang, J. Zhang, Z. Wu, T. Cai, Z. Liu, Z. Sun, M. Dong, M. Zheng, Y. Duan, X. Yin, Y. Zhu, From Agent Traces to Trust: A Survey of Evidence Tracing and Execution Provenance in LLM Agents, arXiv preprint 2606.04990v5 (2026). https://doi.org/[10.48550/arXiv.2606.04990](https://doi.org/10.48550/arXiv.2606.04990).</span>
 
 </div>
 
 <div id="ref-Qi2026GovMem" class="csl-entry">
 
-\[22\] Y. Qi, X. Xu, and Y. Li. 2026. When Not to Write Memory: Governing False Promotion from Correlated Agent Traces. *2026 6th International Conference on Machine Learning and Intelligent Systems Engineering (MLISE)*, pp. 228–234. <https://doi.org/10.1109/MLISE70044.2026.11607557>.
+<span class="csl-left-margin">\[22\] </span><span class="csl-right-inline">Y. Qi, X. Xu, Y. Li, When Not to Write Memory: Governing False Promotion from Correlated Agent Traces, in: 2026 6th International Conference on Machine Learning and Intelligent Systems Engineering (MLISE), 2026: pp. 228–234. https://doi.org/[10.1109/MLISE70044.2026.11607557](https://doi.org/10.1109/MLISE70044.2026.11607557).</span>
 
 </div>
 
 <div id="ref-Brown2026Quipu" class="csl-entry">
 
-\[23\] S. Brown. 2026. Quipu: A Governed Bitemporal Knowledge Graph Store. arXiv preprint 2608.16813v1. <https://arxiv.org/abs/2608.16813v1>.
+<span class="csl-left-margin">\[23\] </span><span class="csl-right-inline">S. Brown, Quipu: A Governed Bitemporal Knowledge Graph Store, arXiv preprint 2608.16813v1 (2026). https://doi.org/[10.48550/arXiv.2608.16813](https://doi.org/10.48550/arXiv.2608.16813).</span>
 
 </div>
 
 <div id="ref-Akhtar2026Contestable" class="csl-entry">
 
-\[24\] H. Akhtar and B. Freeman. 2026. Contestable Agents for Data Governance: Recording Human Stewardship of AI-Generated Metadata Across Structured and Unstructured Systems. arXiv preprint 2610.31553v1. <https://arxiv.org/abs/2610.31553v1>.
+<span class="csl-left-margin">\[24\] </span><span class="csl-right-inline">H. Akhtar, B. Freeman, Contestable Agents for Data Governance: Recording Human Stewardship of AI-Generated Metadata Across Structured and Unstructured Systems, arXiv preprint 2610.31553v1 (2026). https://doi.org/[10.48550/arXiv.2610.31553](https://doi.org/10.48550/arXiv.2610.31553).</span>
 
 </div>
 
 <div id="ref-Adyen2026RiskMonitoring" class="csl-entry">
 
-\[25\] Adyen. 2026. Monitor risk performance. Adyen documentation. <https://docs.adyen.com/risk-management/dispute-and-fraud-monitoring>. Accessed 26 October 2026.
+<span class="csl-left-margin">\[25\] </span><span class="csl-right-inline">Adyen, Monitor risk performance, Adyen documentation, 2026. <https://docs.adyen.com/risk-management/dispute-and-fraud-monitoring> (accessed October 26, 2026).</span>
 
 </div>
 
 <div id="ref-Stripe2026DisputeAnalytics" class="csl-entry">
 
-\[26\] Stripe. 2026. Disputes analytics. Stripe documentation. <https://docs.stripe.com/payments/analytics/disputes>. Accessed 26 October 2026.
+<span class="csl-left-margin">\[26\] </span><span class="csl-right-inline">Stripe, Disputes analytics, Stripe documentation, 2026. <https://docs.stripe.com/payments/analytics/disputes> (accessed October 26, 2026).</span>
 
 </div>
 
 <div id="ref-Stripe2026SigmaRun" class="csl-entry">
 
-\[27\] Stripe. 2026. The Scheduled Query object. Stripe documentation. <https://docs.stripe.com/api/sigma/scheduled_queries/object>. Accessed 26 October 2026.
+<span class="csl-left-margin">\[27\] </span><span class="csl-right-inline">Stripe, The Scheduled Query object, Stripe documentation, 2026. <https://docs.stripe.com/api/sigma/scheduled_queries/object> (accessed October 26, 2026).</span>
 
 </div>
 
 <div id="ref-Solozobov2026Synthesis" class="csl-entry">
 
-\[28\] O. Solozobov. 2026. Governed Auditable Decisioning Under Uncertainty: Synthesis and Agentic Extension. arXiv preprint 2604.19112v2. Cited version: arXiv 2604.19112v2 (2026). <https://arxiv.org/abs/2604.19112v2>.
+<span class="csl-left-margin">\[28\] </span><span class="csl-right-inline">O. Solozobov, Governed Auditable Decisioning Under Uncertainty: Synthesis and Agentic Extension, arXiv preprint 2604.19112v2 (2026). https://doi.org/[10.48550/arXiv.2604.19112](https://doi.org/10.48550/arXiv.2604.19112).</span>
 
 </div>
 
 <div id="ref-Tan2026SRFraud" class="csl-entry">
 
-\[29\] X. Tan, Y. Ma, and X. Zhang. 2026. SR-Fraud: An Outcome-Supervised Reflective LLM Agent Framework for Non-Stationary Payment Fraud Detection. arXiv preprint 2609.27287v1. <https://arxiv.org/abs/2609.27287v1>.
+<span class="csl-left-margin">\[29\] </span><span class="csl-right-inline">X. Tan, Y. Ma, X. Zhang, SR-Fraud: An Outcome-Supervised Reflective LLM Agent Framework for Non-Stationary Payment Fraud Detection, arXiv preprint 2609.27287v1 (2026). https://doi.org/[10.48550/arXiv.2609.27287](https://doi.org/10.48550/arXiv.2609.27287).</span>
 
 </div>
 
 <div id="ref-Sharma2026AuditableFraud" class="csl-entry">
 
-\[30\] R. Sharma. 2026. Toward Auditable Fraud Detection: Combining Graph Features, Model Explanations, and Agentic Case Investigation. arXiv preprint 2607.19266v1. <https://arxiv.org/abs/2607.19266v1>.
+<span class="csl-left-margin">\[30\] </span><span class="csl-right-inline">R. Sharma, Toward Auditable Fraud Detection: Combining Graph Features, Model Explanations, and Agentic Case Investigation, arXiv preprint 2607.19266v1 (2026). https://doi.org/[10.48550/arXiv.2607.19266](https://doi.org/10.48550/arXiv.2607.19266).</span>
 
 </div>
 
 <div id="ref-Liu2018GEM" class="csl-entry">
 
-\[31\] Z. Liu, C. Chen, X. Yang, J. Zhou, X. Li, and L. Song. 2018. Heterogeneous Graph Neural Networks for Malicious Account Detection. *Proceedings of the 27th ACM International Conference on Information and Knowledge Management*, pp. 2077–2085. <https://doi.org/10.1145/3269206.3272010>.
+<span class="csl-left-margin">\[31\] </span><span class="csl-right-inline">Z. Liu, C. Chen, X. Yang, J. Zhou, X. Li, L. Song, Heterogeneous Graph Neural Networks for Malicious Account Detection, in: Proceedings of the 27th ACM International Conference on Information and Knowledge Management, 2018: pp. 2077–2085. https://doi.org/[10.1145/3269206.3272010](https://doi.org/10.1145/3269206.3272010).</span>
 
 </div>
 
 <div id="ref-Bara2026EpistemicSybil" class="csl-entry">
 
-\[32\] M. Bara. 2026. Epistemic Sybil Resistance: Multiplying AI Agents Without Multiplying Evidence. arXiv preprint 2609.01873v1. <https://arxiv.org/abs/2609.01873v1>.
+<span class="csl-left-margin">\[32\] </span><span class="csl-right-inline">M. Bara, Epistemic Sybil Resistance: Multiplying AI Agents Without Multiplying Evidence, arXiv preprint 2609.01873v1 (2026). https://doi.org/[10.48550/arXiv.2609.01873](https://doi.org/10.48550/arXiv.2609.01873).</span>
 
 </div>
 
 <div id="ref-ParasuramanManzey2010" class="csl-entry">
 
-\[33\] R. Parasuraman and D. H. Manzey. 2010. Complacency and Bias in Human Use of Automation: An Attentional Integration. *Human Factors*, 52(3), pp. 381–410. <https://doi.org/10.1177/0018720810376055>.
+<span class="csl-left-margin">\[33\] </span><span class="csl-right-inline">R. Parasuraman, D.H. Manzey, Complacency and Bias in Human Use of Automation: An Attentional Integration, Hum. Factors 52 (2010) 381–410. https://doi.org/[10.1177/0018720810376055](https://doi.org/10.1177/0018720810376055).</span>
 
 </div>
 
 <div id="ref-Wolfe2005Rare" class="csl-entry">
 
-\[34\] J. M. Wolfe, T. S. Horowitz, and N. M. Kenner. 2005. Rare Items Often Missed in Visual Searches. *Nature*, 435, pp. 439–440. <https://doi.org/10.1038/435439a>.
+<span class="csl-left-margin">\[34\] </span><span class="csl-right-inline">J.M. Wolfe, T.S. Horowitz, N.M. Kenner, Rare Items Often Missed in Visual Searches, Nature 435 (2005) 439–440. https://doi.org/[10.1038/435439a](https://doi.org/10.1038/435439a).</span>
 
 </div>
 
 <div id="ref-Greshake2023" class="csl-entry">
 
-\[35\] K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, and M. Fritz. 2023. Not What You’ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. *Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security*, pp. 79–90. Cited version: arXiv 2302.12173v2 (5 May 2023). <https://doi.org/10.1145/3605764.3623985>.
+<span class="csl-left-margin">\[35\] </span><span class="csl-right-inline">K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, M. Fritz, Not What You’ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection, in: Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security, 2023: pp. 79–90. https://doi.org/[10.1145/3605764.3623985](https://doi.org/10.1145/3605764.3623985).</span>
 
 </div>
 
 <div id="ref-Drapeau2026ScalingRadar" class="csl-entry">
 
-\[36\] R. Drapeau and S. Samant. 2026. Scaling Radar: Fighting fraud with agent-assisted machine learning. Stripe developer blog. <https://stripe.dev/blog/scaling-radar-fighting-fraud-with-agent-assisted-machine-learning>. Accessed 26 October 2026.
+<span class="csl-left-margin">\[36\] </span><span class="csl-right-inline">R. Drapeau, S. Samant, Scaling Radar: Fighting fraud with agent-assisted machine learning, Stripe developer blog, 2026. <https://stripe.dev/blog/scaling-radar-fighting-fraud-with-agent-assisted-machine-learning> (accessed October 26, 2026).</span>
 
 </div>
 
 <div id="ref-Stripe2026SEPADebit" class="csl-entry">
 
-\[37\] Stripe. 2026. SEPA Direct Debit payments. Stripe documentation. <https://docs.stripe.com/payments/sepa-debit>. Accessed 25 October 2026.
+<span class="csl-left-margin">\[37\] </span><span class="csl-right-inline">Stripe, SEPA Direct Debit payments, Stripe documentation, 2026. <https://docs.stripe.com/payments/sepa-debit> (accessed October 25, 2026).</span>
 
 </div>
 
 <div id="ref-Stripe2026ACHTerms" class="csl-entry">
 
-\[38\] Stripe. 2026. ACH Payment Terms. Stripe Legal. <https://stripe.com/legal/ACH>. Accessed 25 October 2026.
+<span class="csl-left-margin">\[38\] </span><span class="csl-right-inline">Stripe, ACH Payment Terms, Stripe Legal, 2026. <https://stripe.com/legal/ACH> (accessed October 25, 2026).</span>
 
 </div>
 
 <div id="ref-Zhang2026Refund" class="csl-entry">
 
-\[39\] S. Zhang, E. He, X. Zhan, S. He, R. Xiao, X. Yi, and H. Li. 2026. Generative AI-Enabled Refund Fraud in Chinese E-Commerce: Investigation on Merchants and Platform Workers. arXiv preprint 2606.03215v1. <https://arxiv.org/abs/2606.03215v1>.
+<span class="csl-left-margin">\[39\] </span><span class="csl-right-inline">S. Zhang, E. He, X. Zhan, S. He, R. Xiao, X. Yi, H. Li, Generative AI-Enabled Refund Fraud in Chinese E-Commerce: Investigation on Merchants and Platform Workers, arXiv preprint 2606.03215v1 (2026). https://doi.org/[10.48550/arXiv.2606.03215](https://doi.org/10.48550/arXiv.2606.03215).</span>
 
 </div>
 
 <div id="ref-Stripe2026CAE" class="csl-entry">
 
-\[40\] Stripe. 2026. Customer account evaluations. Stripe documentation. <https://docs.stripe.com/radar/customer-account-evaluations>. Accessed 19 October 2026.
+<span class="csl-left-margin">\[40\] </span><span class="csl-right-inline">Stripe, Customer account evaluations, Stripe documentation, 2026. <https://docs.stripe.com/radar/customer-account-evaluations> (accessed October 19, 2026).</span>
 
 </div>
 
 <div id="ref-HernanRobins2020" class="csl-entry">
 
-\[41\] M. A. Hernán and J. M. Robins. 2020. Causal Inference: What If. Boca Raton, Chapman & Hall/CRC. Chapters cited: 1, 2, 3, 7 and 19. Cited version: author-hosted revision (19 August 2026). <https://miguelhernan.org/whatifbook>.
+<span class="csl-left-margin">\[41\] </span><span class="csl-right-inline">M.A. Hernán, J.M. Robins, Causal Inference: What If, Chapman & Hall/CRC, Boca Raton, 2020. <https://miguelhernan.org/whatifbook> (accessed October 22, 2026).</span>
 
 </div>
 
 <div id="ref-FTC2020FirstData" class="csl-entry">
 
-\[42\] Federal Trade Commission. 2020. FTC v. First Data Merchant Services LLC, No. 1:20-cv-03867 (S.D.N.Y.), Complaint, ECF 1. US District Court, Southern District of New York. Filed complaint; related stipulated order and nonadmission terms identified in S1. <https://www.ftc.gov/system/files/documents/cases/first_data_filed_complaint.pdf>. Accessed 22 October 2026.
+<span class="csl-left-margin">\[42\] </span><span class="csl-right-inline">Federal Trade Commission, FTC v. First Data Merchant Services LLC, No. 1:20-cv-03867 (S.D.N.Y.), Complaint, ECF 1, US District Court, Southern District of New York, 2020. <https://www.ftc.gov/system/files/documents/cases/first_data_filed_complaint.pdf> (accessed October 22, 2026).</span>
 
 </div>
 
 <div id="ref-FTC2019Allied" class="csl-entry">
 
-\[43\] Federal Trade Commission. 2019. FTC v. AlliedWallet, Inc., No. 2:19-cv-04355 (C.D. Cal.), Complaint, ECF 24. US District Court, Central District of California. Filed complaint; related stipulated order and nonadmission terms identified in S1. <https://www.ftc.gov/system/files/documents/cases/alliedwallet_complaint_7-3-19.pdf>. Accessed 21 October 2026.
+<span class="csl-left-margin">\[43\] </span><span class="csl-right-inline">Federal Trade Commission, FTC v. AlliedWallet, Inc., No. 2:19-cv-04355 (C.D. Cal.), Complaint, ECF 24, US District Court, Central District of California, 2019. <https://www.ftc.gov/system/files/documents/cases/alliedwallet_complaint_7-3-19.pdf> (accessed October 21, 2026).</span>
 
 </div>
 
 <div id="ref-FTC2025Paddle" class="csl-entry">
 
-\[44\] Federal Trade Commission. 2025. FTC v. Paddle.com Market Limited, No. 1:25-cv-01886 (D.D.C.), Complaint, ECF 1. US District Court, District of Columbia. Filed complaint; related stipulated order and nonadmission terms identified in S1. <https://www.ftc.gov/system/files/ftc_gov/pdf/PaddleComplaintForPermanentInjunction,MonetaryJudgment,andOtherRelief.pdf>. Accessed 21 October 2026.
+<span class="csl-left-margin">\[44\] </span><span class="csl-right-inline">Federal Trade Commission, FTC v. Paddle.com Market Limited, No. 1:25-cv-01886 (D.D.C.), Complaint, ECF 1, US District Court, District of Columbia, 2025. <https://www.ftc.gov/system/files/ftc_gov/pdf/PaddleComplaintForPermanentInjunction,MonetaryJudgment,andOtherRelief.pdf> (accessed October 21, 2026).</span>
 
 </div>
 
 <div id="ref-Fatima2024" class="csl-entry">
 
-\[45\] K. Fatima, M. Schuckers, G. Cruz-Ortiz, D. Hou, S. Purnapatra, T. Andrews, A. Neupane, B. Marshall, and S. Schuckers. 2024. A Large-Scale Study of Performance and Equity of Commercial Remote Identity Verification Technologies Across Demographics. *2024 IEEE International Joint Conference on Biometrics*, pp. 1–8. <https://doi.org/10.1109/IJCB62174.2024.10744432>.
+<span class="csl-left-margin">\[45\] </span><span class="csl-right-inline">K. Fatima, M. Schuckers, G. Cruz-Ortiz, D. Hou, S. Purnapatra, T. Andrews, A. Neupane, B. Marshall, S. Schuckers, A Large-Scale Study of Performance and Equity of Commercial Remote Identity Verification Technologies Across Demographics, in: 2024 IEEE International Joint Conference on Biometrics, 2024: pp. 1–8. https://doi.org/[10.1109/IJCB62174.2024.10744432](https://doi.org/10.1109/IJCB62174.2024.10744432).</span>
 
 </div>
 
 <div id="ref-Stripe2026PAYG" class="csl-entry">
 
-\[46\] Stripe. 2026. Pay-as-you-go abuse evaluation. Stripe documentation. <https://docs.stripe.com/radar/pay-as-you-go-abuse>. Accessed 19 October 2026.
+<span class="csl-left-margin">\[46\] </span><span class="csl-right-inline">Stripe, Pay-as-you-go abuse evaluation, Stripe documentation, 2026. <https://docs.stripe.com/radar/pay-as-you-go-abuse> (accessed October 19, 2026).</span>
 
 </div>
 
 <div id="ref-Meltzer2025" class="csl-entry">
 
-\[47\] J. Meltzer and V. Chadalapaka. 2025. How Stripe Radar responded to a new wave of card testing. Stripe blog. <https://stripe.com/blog/how-stripe-radar-responded-to-a-new-wave-of-card-testing>. Accessed 21 October 2026.
+<span class="csl-left-margin">\[47\] </span><span class="csl-right-inline">J. Meltzer, V. Chadalapaka, How Stripe Radar responded to a new wave of card testing, Stripe blog, 2025. <https://stripe.com/blog/how-stripe-radar-responded-to-a-new-wave-of-card-testing> (accessed October 21, 2026).</span>
 
 </div>
 
 <div id="ref-Dash2026" class="csl-entry">
 
-\[48\] P. Dash, T. Ge, A. Jain, T. Shah, and Z. Shang. 2026. From Untrusted Input to Trusted Memory: A Systematic Study of Memory Poisoning Attacks in LLM Agents. arXiv preprint 2606.04329v2. <https://arxiv.org/abs/2606.04329v2>.
+<span class="csl-left-margin">\[48\] </span><span class="csl-right-inline">P. Dash, T. Ge, A. Jain, T. Shah, Z. Shang, From Untrusted Input to Trusted Memory: A Systematic Study of Memory Poisoning Attacks in LLM Agents, arXiv preprint 2606.04329v2 (2026). https://doi.org/[10.48550/arXiv.2606.04329](https://doi.org/10.48550/arXiv.2606.04329).</span>
 
 </div>
 
 <div id="ref-Xiong2026MemoryManagement" class="csl-entry">
 
-\[49\] Z. Xiong, Y. Lin, W. Xie, P. He, Z. Liu, J. Tang, H. Lakkaraju, and Z. Xiang. 2026. How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior. *Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pp. 623–645. <https://doi.org/10.18653/v1/2026.acl-long.27>.
+<span class="csl-left-margin">\[49\] </span><span class="csl-right-inline">Z. Xiong, Y. Lin, W. Xie, P. He, Z. Liu, J. Tang, H. Lakkaraju, Z. Xiang, How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior, in: Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), Association for Computational Linguistics, 2026: pp. 623–645. https://doi.org/[10.18653/v1/2026.acl-long.27](https://doi.org/10.18653/v1/2026.acl-long.27).</span>
 
 </div>
 
 <div id="ref-MITRE2026F3" class="csl-entry">
 
-\[50\] MITRE Center for Threat-Informed Defense. 2026. Fight Fraud Framework (F3), version 1.3. GitHub. Working change log marked draft; release date 18 November 2026. <https://github.com/center-for-threat-informed-defense/fight-fraud-framework/tree/d264474>. Accessed 20 November 2026.
+<span class="csl-left-margin">\[50\] </span><span class="csl-right-inline">MITRE Center for Threat-Informed Defense, Fight Fraud Framework (F3), version 1.3, GitHub, 2026. <https://github.com/center-for-threat-informed-defense/fight-fraud-framework/tree/d264474> (accessed November 20, 2026).</span>
 
 </div>
 

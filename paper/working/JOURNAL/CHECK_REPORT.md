@@ -11,7 +11,7 @@ For anonymous review, use `MANUSCRIPT_ACM_ANONYMOUS.pdf`. Follow the venue’s i
 - Citation keys in the text: 50.
 - Supplied by the template, not the source: the country "USA" in the author block (ACM requires a country), and ACM's own labels, such as "Additional Key Words and Phrases" for the keywords line.
 - PDF check: pass. 198 of 198 text fragments found in the PDF; all citations resolved.
-- Pages: 17.
+- Pages: 18.
 
 ## Anonymous copy
 
@@ -36,5 +36,5 @@ For anonymous review, use `MANUSCRIPT_ACM_ANONYMOUS.pdf`. Follow the venue’s i
 - Removed: the byline and the status line. The author property is not set.
 - TeX check: pass. The anonymous TeX equals the supplement's except for those 4 lines; the surname and the preprint's DOIs are not in its source.
 - The author's surname and the preprint's DOIs appear nowhere in the PDF text or document properties.
-- Pages: 97.
+- Pages: 96.
 
