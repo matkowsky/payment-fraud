@@ -98,7 +98,7 @@ Three feedback loops connect this work: **investigative feedback** changes the n
 
 The architecture separates three logical layers, called planes. They need not use separate databases. The **evidence plane** holds observations with their source, time and entities. Scores and control decisions belong here as observations of what a model concluded or a control did. Derived features belong here too, as values recomputable from recorded inputs; one that depends on an agent output, released item or agent-proposed cluster links back to it and counts as dependent. The **structured threat-knowledge plane** holds revisable inferences, such as relationships between entities, groups of activity and conclusions with confidence and provenance. The **organizational-memory plane** holds released intelligence and tested lessons about procedure. These guide later work as hypotheses or context.
 
-**Figure 1. From product records to protective decisions.** Investigation produces drafts. In the normal path, shown here, independent quality review precedes human release. Under Section 6.4, an authorized human may also decide urgent containment before review, without releasing the draft into organizational memory. Each resulting control decision records what the platform did, not whether the suspected abuse occurred.
+**Figure 1. From product records to protective decisions.** Investigation produces drafts. In the normal path, shown here, independent quality review precedes human release. Under Section 6.4, an authorized human may also decide urgent containment before review, without releasing the draft into organizational memory. Each resulting control decision records what the platform did, not whether the suspected abuse occurred. Drawn with generative AI (Section 3).
 
 ![Figure 1: Product records, investigation, review, authorized decisions and feedback](../FIGURES/FIG1_LOOP.svg)
 
@@ -206,7 +206,7 @@ A control changes both activity and the evidence later available about it. The a
 
 C1 keeps three questions separate (Figure 2): **Could a report still arrive? Could this outcome occur under the decision taken? Is the report true?** Their answers can depend on one another. A report may be late and false, while a control may close one channel and leave another open.
 
-**Figure 2. How decisions shape later evidence.** Delay concerns report arrival; unobservability concerns outcomes a decision prevents; false reports concern truth. Separate fields preserve these distinctions, while evaluation must justify their joint assumptions. Corrected intelligence and tested lessons return through review and release.
+**Figure 2. How decisions shape later evidence.** Delay concerns report arrival; unobservability concerns outcomes a decision prevents; false reports concern truth. Separate fields preserve these distinctions, while evaluation must justify their joint assumptions. Corrected intelligence and tested lessons return through review and release. Drawn with generative AI (Section 3).
 
 ![Figure 2: Decisions, delayed reports, outcomes made unobservable by controls and false reports](../FIGURES/FIG2_FEEDBACK.svg)
 
