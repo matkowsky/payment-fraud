@@ -6,20 +6,20 @@ For anonymous review, use `MANUSCRIPT_ACM_ANONYMOUS.pdf`. Follow the venue’s i
 
 ## Preprint copy
 
-- Text check: pass. 177 headings, paragraphs, list items, captions, table cells and images compared with the source, in order.
-- Numbering check: pass. 10 sections, 27 subsections, 0 tables and 2 figures print the numbers typed in the source.
-- Citation keys in the text: 51.
+- Text check: pass. 195 headings, paragraphs, list items, captions, table cells and images compared with the source, in order.
+- Numbering check: pass. 10 sections, 27 subsections, 2 tables and 2 figures print the numbers typed in the source.
+- Citation keys in the text: 50.
 - Supplied by the template, not the source: the country "USA" in the author block (ACM requires a country), and ACM's own labels, such as "Additional Key Words and Phrases" for the keywords line.
-- PDF check: pass. 211 of 211 text fragments found in the PDF; all citations resolved.
+- PDF check: pass. 198 of 198 text fragments found in the PDF; all citations resolved.
 - Pages: 17.
 
 ## Anonymous copy
 
-- Text check: pass. 172 headings, paragraphs, list items, captions, table cells and images compared with the source, in order.
-- Numbering check: pass. 10 sections, 27 subsections, 0 tables and 2 figures print the numbers typed in the source.
-- Citation keys in the text: 51.
+- Text check: pass. 190 headings, paragraphs, list items, captions, table cells and images compared with the source, in order.
+- Numbering check: pass. 10 sections, 27 subsections, 2 tables and 2 figures print the numbers typed in the source.
+- Citation keys in the text: 50.
 - Removed for anonymous review (7 entries in `SOURCE/anonymize.txt`, each matched once):
-  - status: 3 December 2026 · Accepted working draft for version 1.1 · Not published · Not peer reviewed
+  - status: 4 December 2026 · Accepted working draft for version 1.1 · Not published · Not peer reviewed
   - block: Acknowledgments. Thanks to Humza Akhtar (Section 2.3), Marc Bara (Section 6.4), Jiahong Dai (Sections 2.2 and 6.2), Brian Freeman (Section 2.3), Oleg Solozobov …
   - text: Version 1.0 of these files is published with the preprint (https://doi.org/10.5281/zenodo.23772006); the working draft, with the files added since, and the revi…
   - block: Competing interests. The author previously worked for Microsoft and is seeking employment in security, fraud prevention, and trust and safety. The author has no…
@@ -27,7 +27,7 @@ For anonymous review, use `MANUSCRIPT_ACM_ANONYMOUS.pdf`. Follow the venue’s i
   - block: Release status. This is the working draft for version 1.1. It is not a published version and has not been peer reviewed. Version 1.0 is dated 29 October 2026.
   - text: Reproduction scripts check the included counts, lineage and arithmetic and rebuild the documents.
 - Supplied by the template, not the source: the country "USA" in the author block (ACM requires a country), and ACM's own labels, such as "Additional Key Words and Phrases" for the keywords line.
-- PDF check: pass. 206 of 206 text fragments found in the PDF; all citations resolved.
+- PDF check: pass. 193 of 193 text fragments found in the PDF; all citations resolved.
 - The author's surname and the preprint's DOIs appear nowhere in the TeX, the PDF text or the document properties.
 - Pages: 17.
 
