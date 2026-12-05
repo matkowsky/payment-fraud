@@ -66,8 +66,8 @@ if not SOURCES_ONLY:
     assert set(re.findall(r'<div id="ref-([^"]+)"', t)) == mkeys
     assert set(re.findall(r'<div id="ref-([^"]+)"', ts)) == skeys
 assert {x['citation_key'] for x in rows('S1_CITED_SOURCE_NOTES.csv')} == refkeys
-assert re.findall(r'\*\*Table (\d+)\.', body) == ['1', '2']  # manuscript Tables 1 and 2, in order
-assert set(re.findall(r'\*\*Figure (\d+)\.', body)) == set(map(str, range(1, 3)))
+assert re.findall(r'\*\*Table (\d+)\.', body) == ['1', '2', '3']  # manuscript Tables 1 to 3, in order
+assert set(re.findall(r'\*\*Figure (\d+)\.', body)) == {'1'}
 for path in re.findall(r'!\[[^]]*\]\(([^)]+)\)', body):
     assert (B / 'SOURCE' / path).is_file(), path
     for ext in ('.pdf', '.png'): assert (B / 'SOURCE' / path).with_suffix(ext).is_file(), (path, ext)
@@ -363,7 +363,7 @@ assert 'seven are new failures of the rules, one does not break a requirement, a
 assert 'the round 1 rules had rejected three of 13' in sbody and 'the two agreed on seven' in sbody
 assert ('10 of its next 12 histories meant to break a requirement passed, seven through new gaps. Revised again and frozen, '
         'the rules rejected 11 of 13 such histories from a third model') in sbody  # Supplement S12.1
-assert 'three adversarial rounds tested the rules' in body  # abstract and Section 1; counts in Tables S12.1 and S4.4
+assert 'three adversarial rounds give the rules weak support' in body  # abstract and Section 1; counts in Tables S12.1 and S4.4
 assert ('46 adversarial histories in three rounds (S4.4) | Resistance to evasion: 10 of 12 attempts passed in round 2, and '
         "round 3's tester differed") in sbody and len(outside) + len(held) + len(third) == 46
 # Docket check (Supplement S10.3): all 14 dockets of the count were searched; one holds a counted document.
@@ -454,7 +454,7 @@ assert '21 of its 110 in-scope techniques have no retained mechanism' in body
 result = {'signals': 71, 'families': 12, 'pairs': 163, 'explicit_inference_pairs': 9, 'lineage': 'valid and acyclic',
           'source_directory': 61, 'source_join_rows': 126, 'allocation': dict(counts),
           'posting_priority': {'candidates': 24, 'tier1': 26, 'tier1_with_posting_topic': 23, 'their_links': 65}, 'functions': 24,
-          'public_counterparts': dict(public), 'cited_works': 135, 'cited_in_manuscript': len(mkeys), 'cited_in_supplement': len(skeys), 'tables': 0, 'figures': 2,
+          'public_counterparts': dict(public), 'cited_works': 135, 'cited_in_manuscript': len(mkeys), 'cited_in_supplement': len(skeys), 'tables': 3, 'figures': 1,
           'synthetic': {'transactions': 400, 'chargebacks': 8, 'alerts': 14, 'overlap': 2, 'union': 20,
                         'chargeback_ratio': .02, 'broader_report_ratio': .05, 'undeduplicated_sum_rejected': .055,
                         'D_by_recording_account': by_recording['D'], 'D_by_transaction_attribution': by_attribution['D'],

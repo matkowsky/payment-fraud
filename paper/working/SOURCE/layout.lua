@@ -40,6 +40,7 @@ function Table(t)
  elseif n==4 and s:match('^Family') then widths={.47,.11,.23,.19}
  elseif n==4 then widths={.05,.30,.23,.42}
  elseif n==3 and s:match('^Requirement') then widths={.15,.53,.32}
+ elseif n==3 and s:match('^Evaluation') then widths={.20,.13,.67} -- manuscript Table 3
  elseif n==3 and s:match('^Question and observations') then widths={.42,.25,.33} -- manuscript Table 2
  elseif n==3 then widths={.30,.34,.36}
  elseif n==2 and s:match('^Disposition') then widths={.20,.80}
