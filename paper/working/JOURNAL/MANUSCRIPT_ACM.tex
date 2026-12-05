@@ -59,18 +59,18 @@ conclusion before it enters organizational memory, where it serves only
 as a hypothesis or context.
 
 Draft schemas, 29 cross-record rules and two reference checkers make the
-requirements testable, and three adversarial rounds tested the rules.
-Synthetic replays of two FTC complaints show what the records expose and
-miss, a model-coded count shows which tactics 14 complaints allege, and
-three court records mark a limit. The specification synthesizes
-established methods and recent agent-governance designs. The
+requirements testable; three adversarial rounds give the rules weak
+support. Synthetic replays of two FTC complaints show what the records
+expose and miss, a model-coded count shows which tactics 14 complaints
+allege, and three court records mark a limit. The specification
+synthesizes established methods and recent agent-governance designs. The
 architecture has not been built, no private data were used, and no
 practitioner has reviewed it.
 \end{abstract}
 \keywords{payment fraud, abuse investigation, threat intelligence,
 selective labels, agent memory, provenance, human oversight}
 \maketitle
-4 December 2026 · Accepted working draft for version 1.1 · Not published
+5 December 2026 · Accepted working draft for version 1.1 · Not published
 · Not peer reviewed
 
 \hypertarget{introduction}{%
@@ -173,11 +173,11 @@ not a sample. Revised on round 1's 15, the frozen rules let 10 of round
 2's 12 through, no better than before revision. Revised again, they
 rejected 11 of 13 in round 3; one got through under a stated limit, and
 one exposed a checker fault, since fixed. The testers differ, so the
-gain cannot be credited to the revision alone (Supplement S4.4 and
-S12.1). Two hypothetical investigations, replays of two FTC complaints
-and a count of the tactics alleged in 14 complaints apply the records.
-Three court records describe most of those tactics and mark a limit
-(Section 8).
+gain cannot be credited to the revision alone, and the rounds give the
+rules weak support (Supplement S4.4 and S12.1). Two hypothetical
+investigations, replays of two FTC complaints and a count of the tactics
+alleged in 14 complaints apply the records. Three court records describe
+most of those tactics and mark a limit (Section 8).
 
 \hypertarget{relationship-to-prior-work}{%
 \section{Relationship to prior work}\label{relationship-to-prior-work}}
@@ -215,9 +215,8 @@ refused execution branches from late reports
 C1 applies these ideas to several outcome channels at once, recording
 what each decision closed, delayed or changed for each channel and read
 time. It keeps the decision as the unit of record, as the Decision Event
-Schema does, and could extend that schema rather than replace it. The
-records expose the assumptions needed to interpret such outcomes; they
-do not supply a validated estimator (Section 7; Supplement S12.10).
+Schema does, and could extend that schema rather than replace it.
+(Supplement S12.10).
 
 \hypertarget{evidence-depends-on-coverage-time-and-origin}{%
 \subsection{Evidence depends on coverage, time and
@@ -292,11 +291,6 @@ query run's data as-of time
 A governance synthesis for fraud risk decision systems specifies no
 outcome channels, query coverage record or release rule for reuse
 {[}\protect\hyperlink{ref-Solozobov2026Synthesis}{28}{]} (Supplement
-S12.10).
-
-Financial-sector audit documents and runtime-governance designs for
-financial agents partly parallel C2 and C3, but none requires human
-release before a conclusion is reused from memory (Supplement S9.3 and
 S12.10).
 
 Two payment-agent preprints show why specification and operational
@@ -537,10 +531,10 @@ its source, its strength and plausible alternative explanations
 \subsection{What public schemas
 reveal}\label{what-public-schemas-reveal}}
 
-Most signals for which the comparison applies have at least a partial
-counterpart in three published schemas of the platform's application
-programming interface (API), and a keyword search found none for the
-rest (Supplement S3, S5 and S12.13). These findings describe the
+Of the 39 signals for which the comparison applies, 32 have at least a
+partial counterpart in three published schemas of the platform's
+application programming interface (API), and a keyword search found none
+for 7 (Supplement S3, S5 and S12.13). These findings describe the
 inspected schemas, not Stripe's private telemetry.
 
 \hypertarget{privacy-and-operating-constraints}{%
@@ -726,23 +720,10 @@ A control changes both activity and the evidence later available about
 it. The absence of a later outcome therefore cannot be interpreted
 without the decision that shaped its channel.
 
-C1 keeps three questions separate (Figure 2): \textbf{Could a report
-still arrive? Could this outcome occur under the decision taken? Is the
-report true?} Their answers can depend on one another. A report may be
-late and false, while a control may close one channel and leave another
-open.
-
-\begin{figure}
-\centering
-\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{FIGURES/FIG2_FEEDBACK.pdf}
-\Description{Figure 2: Decisions, delayed reports, outcomes made unobservable by controls and false reports}
-\caption{\textbf{How decisions shape later evidence.} Delay concerns report
-arrival; unobservability concerns outcomes a decision prevents; false
-reports concern truth. Separate fields preserve these distinctions,
-while evaluation must justify their joint assumptions. Corrected
-intelligence and tested lessons return through review and release. Drawn
-with generative AI (Section 3).}
-\end{figure}
+C1 keeps three questions separate: \textbf{Could a report still arrive?
+Could this outcome occur under the decision taken? Is the report true?}
+Their answers can depend on one another. A report may be late and false,
+while a control may close one channel and leave another open.
 
 \textbf{Delay: a report has not arrived yet.} A deployed payment-fraud
 system trains on user fraud reports that arrive after the transaction
@@ -770,10 +751,11 @@ Network and bank rules set each channel's window, its clock-start event
 and whether it adjudicates a report's truth; on bank-debit rails, a
 dispute inside the no-questions window is honored without adjudication
 {[}\protect\hyperlink{ref-Stripe2026SEPADebit}{37},\protect\hyperlink{ref-Stripe2026ACHTerms}{38}{]}.
-Each channel record therefore names its rail, its clock-start event and
-whether it adjudicates truth, and records the decision's effect on it:
-closed, delayed, changed in meaning, none or unknown (Supplement S11.4
-and S12.6).
+These rules were read from Stripe's guides, not from the networks' own
+documents. Each channel record therefore names its rail, its clock-start
+event and whether it adjudicates truth, and records the decision's
+effect on it: closed, delayed, changed in meaning, none or unknown
+(Supplement S11.4 and S12.6).
 
 \textbf{Truth: the report may be wrong.} Bad-faith disputes and
 fabricated refund evidence can make the adversary a source of outcome
@@ -802,10 +784,9 @@ known fraud and \emph{u} are unresolved, the share of these \emph{n}
 that would be fraud if allowed lies between \emph{k}/\emph{n} and
 (\emph{k} + \emph{m} + \emph{u})/\emph{n}.
 
-These assumptions are joint. Allowed payments may receive chargebacks
-while blocked items receive investigator labels or complaints, with
-different delays and clocks. Separate fields make these differences
-visible; they do not make the observation processes independent.
+These assumptions are joint: allowed payments may receive chargebacks
+while blocked items receive investigator labels or complaints, and
+separate fields make the different delays visible, not independent.
 
 \textbf{Attribution and resolution change measured ratios.} FTC
 complaints allege tactics that change measured ratios, such as spreading
@@ -848,8 +829,7 @@ New evidence may require correcting or retracting released intelligence;
 the correction links to the original and repeats review and release. A
 reusable procedure becomes a proposed lesson that is tested against
 counterexamples, reviewed and released for a defined scope, and
-monitored; lessons that exonerate expire and are re-tested. Because
-planted or mistaken entries can steer later work
+monitored. Because planted or mistaken entries can steer later work
 {[}\protect\hyperlink{ref-Dash2026}{48},\protect\hyperlink{ref-Xiong2026MemoryManagement}{49}{]},
 a validated lesson guides procedure and is never evidence that the
 suspected activity occurred in the current case (Supplement S12.7).
@@ -1012,17 +992,13 @@ itself. & It is context and adds no root observation (C3). \\
 That context costs storage, query work, controlled cross-account access
 and investigator time.
 
-\hypertarget{where-to-start-and-what-it-costs}{%
-\subsection{Where to start and what it
-costs}\label{where-to-start-and-what-it-costs}}
+\hypertarget{where-to-start}{%
+\subsection{Where to start}\label{where-to-start}}
 
 A platform that already logs decisions, payments and disputes can start
-with the records behind Table 2 (Supplement S12.8). On one million
-synthetic payments with two outcome channels each, C1's records took 1.7
-GB as JSON, and reading one payment's fraud-chargeback state took a
-median of 17 microseconds; a query run's coverage record took about 900
-bytes (Supplement S4.3, S4.4 and S12.8). These tests ran on one machine
-and do not estimate a platform's costs. Reviewer time is not measured.
+with the records behind Table 2. Storage and query costs were measured
+only on synthetic data on one machine and do not estimate a platform's
+costs; reviewer time is not measured (Supplement S4.3, S4.4 and S12.8).
 
 \hypertarget{public-cases-two-replays-14-complaints-and-three-court-records}{%
 \subsection{Public cases: two replays, 14 complaints and three court
@@ -1036,27 +1012,56 @@ Complaint content is allegation; the replays test record design, not
 detection. Padded sales look like clean payments, and accounts with no
 recorded shared attribute cannot be linked (Supplement S12.9).
 
-In the first replay, a view over recorded links flags the eight related
-accounts from about 350 captures per account a period, where the account
-view needs about 2,500 per account, but it also flags the modeled
-legitimate groups in at least 98 percent of runs at report rates of 1.75
-to 3 percent, so it belongs beside the account view. In the second, one
-account reaches the chargeback rule's monthly floor only at about 4,000
-payments a month if a fifth of reported payments are refunded first,
-against 185 modeled. The fraud-report rule flags that account in at
-least 98.8 percent of runs at every modeled volume, but also flags an
-account at an assumed legitimate 0.3 percent report rate in 39 to 54
-percent of runs at 25 to 185 payments a month. These results follow from
-the chosen rules, rates and volumes (Supplement Figure S12.1). In 14 FTC
-pleadings against payment providers, coded by two language models
-(pooled kappa 0.60; 0.12 to 1.00 by tactic) with three more ruling on
-differences and no human coder or recheck of agreed marks, the five
-tactics the records could expose are alleged in 5 to 12 and padding,
-which they cannot expose, in 4; all 14 allege that a defendant saw
-warning signs and kept processing. An allegation does not show that a
-record would have exposed the conduct. Three court records describe most
-of those tactics and bound the claim: in each, a processor had the
-information or ran the conduct (Supplement S12.9).
+In the first replay, at the alleged 4 percent report rate, a view over
+recorded links flags the eight related accounts from about 350 captures
+per account a period, where the account view needs about 2,500. The
+linked view tracks group size more than abuse: at a 1.75 percent rate it
+flags 40 merchants assumed legitimate, at 300 captures each, in 98.4
+percent of runs, but at 3 percent it flags the eight related accounts in
+2.2 percent. It belongs beside the account view, not in place of it. In
+the second, one account reaches the chargeback rule's monthly floor only
+at about 4,000 payments a month if a fifth of reported payments are
+refunded first, against 185 modeled. The fraud-report rule flags that
+account in at least 98.8 percent of runs at every modeled volume, but
+also flags an account at an assumed legitimate 0.3 percent report rate
+in 39 to 54 percent of runs at 25 to 185 payments a month. These results
+follow from the chosen rules, rates and volumes (Supplement Figure
+S12.1). In 14 FTC pleadings against payment providers, filed from 2019
+to 2026 and found by full searches of two archives, coded by two
+language models (pooled kappa 0.60; 0.12 to 1.00 by tactic, undefined
+for one) with three more ruling on differences, no human coder, and
+agreed marks unchecked but one later corrected, the five tactics the
+records could expose if the needed data were recorded (split volume,
+front accounts, pooled accounts, outcome suppression and changed
+identity) are alleged in 5 to 12 and padding, which they cannot expose,
+in 4; all 14 allege that a defendant saw warning signs and kept
+processing. An allegation does not show that a record would have exposed
+the conduct. Three court records, an appeals opinion and two receivers'
+reports
+{[}\protect\hyperlink{ref-EleventhCir2017Universal}{50}--\protect\hyperlink{ref-MaderaReceiver2020Report}{52}{]},
+describe most of those tactics and bound the claim: in each, a processor
+had the information or ran the conduct. The reports are not court
+findings, and one model read each record once (Supplement S12.9).
+
+\hypertarget{what-ai-models-conclude-from-the-two-traces}{%
+\subsection{What AI models conclude from the two
+traces}\label{what-ai-models-conclude-from-the-two-traces}}
+
+Eight AI models from two vendors whose models also helped write this
+paper answered written versions of the traces, 30 sessions per model and
+condition (Supplement S8). The comparison records, modeled on what
+providers already document (Section 2.4), were written after the answer
+key and the first run's results had been read. Over 32 comparisons
+planned in advance (Fisher exact tests, Holm correction), errors were
+more frequent with these records than with the C1 to C3 records in 4 and
+less frequent in 2; 11 had errors but no shown difference, and 15 had no
+error in either condition, so they test nothing. One model's 13 unusable
+replies are excluded. Correcting over only the 17 pairs with errors
+would add a fifth favorable pair (adjusted p 0.021, not 0.0503). The key
+is not validated: both reversals concern a question an earlier visible
+burst also answers, and two favorable pairs score ``silence is weak
+evidence'' as an error where no reporting window exists. The models are
+not investigators (Supplement S12.14).
 
 \hypertarget{evaluating-the-specification}{%
 \section{Evaluating the
@@ -1069,43 +1074,66 @@ criteria}\label{questions-comparisons-and-failure-criteria}}
 The specification is worthwhile only if its added records and safeguards
 improve investigation enough to justify their cost. The plan separates
 the records from the agent: E3 and E9 test records without it, and E5
-tests its benefit. Supplement S7.1 gives each hypothesis, design,
-primary measure and proposed failure criteria. E1, E3, E8 and E9 are
-confirmatory; the others are exploratory, and no confirmatory test
-isolates the field for false reports (Supplement S12.15).
+tests its benefit (Table 3). E1, E3, E8 and E9 are confirmatory; the
+others are exploratory, and no confirmatory test isolates the field for
+false reports; E3 can pass on clustering alone, and no evaluation tests
+the urgent-containment route (Supplement S12.15).
 
-\begin{itemize}
-\tightlist
-\item
-  \textbf{E1, coverage and learned time} (confirmatory): do these
-  records reduce unsupported conclusions without losing correct ones?
-\item
-  \textbf{E3, report linkage and cluster monitoring} (confirmatory):
-  does the network's monthly rule applied to linked clusters flag
-  evasion earlier than account-level monitoring?
-\item
-  \textbf{E5, agent benefit:} with the same information, does the agent
-  with human review match or improve on well-equipped investigators'
-  confirmed findings per reviewer hour, without materially more errors?
-\item
-  \textbf{E8, release gate} (confirmatory): does it catch planted wrong
-  drafts, including drafts resting only on released items, at realistic
-  volume and error prevalence, with reviewers unaware which are planted,
-  and at what reviewer time? If the true rate is 0.1 percent, showing a
-  rate below 1 percent with 93 percent power needs 628 planted false
-  exonerations: at 5 percent of drafts, 12,560 drafts, or 628 days at 20
-  drafts a day.
-\item
-  \textbf{E9, channel states} (confirmatory): do they reduce the
-  absolute error of evaluation results against a mature holdout
-  reference, compared with the best reading without them (each rail's
-  standard window, blocked attempts excluded)?
-\item
-  \textbf{E2, E4, E6 and E7} (exploratory) cover the assumptions needed
-  for unobserved outcomes, harm to legitimate users, safeguards against
-  adaptive attackers, and lesson reuse, negative transfer and poisoning
-  (Supplement S12.15).
-\end{itemize}
+\begingroup\footnotesize
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3400}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3600}}@{}}
+\caption{\textbf{Planned evaluations.} Supplement S7.1 gives each
+hypothesis, design, primary measure and proposed failure
+criteria.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Evaluation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Question
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Evaluation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Question
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+E1, coverage and learned time & Confirmatory & Do these records reduce
+unsupported conclusions without losing correct ones? \\
+E3, report linkage and cluster monitoring & Confirmatory & Does the
+network's monthly rule applied to linked clusters flag evasion earlier
+than account-level monitoring? \\
+E5, agent benefit & Exploratory & With the same information, does the
+agent with human review match or improve on well-equipped investigators'
+confirmed findings per reviewer hour, without materially more errors? \\
+E8, release gate & Confirmatory & Does it catch planted wrong drafts,
+including drafts resting only on released items, at realistic volume and
+error prevalence, with reviewers unaware which are planted, and at what
+reviewer time? If the true rate is 0.1 percent, showing a rate below 1
+percent with 93 percent power needs 628 planted false exonerations: at 5
+percent of drafts, 12,560 drafts, or 628 days at 20 drafts a day. \\
+E9, channel states & Confirmatory & Do they reduce the absolute error of
+evaluation results against a mature holdout reference, compared with the
+best reading without them (each rail's standard window, blocked attempts
+excluded)? \\
+E2, E4, E6 and E7 & Exploratory & The assumptions needed for unobserved
+outcomes, harm to legitimate users, safeguards against adaptive
+attackers, and lesson reuse, negative transfer and poisoning. \\
+\end{longtable}
+
+\endgroup
 
 Every evaluation uses an as-of cutoff on the information each method may
 use, outcomes decided blind under rules set in advance, a stated
@@ -1119,29 +1147,27 @@ ethics and privacy review before it starts (Supplement S7 and S12.15).
 \subsection{What the evidence can
 support}\label{what-the-evidence-can-support}}
 
-The weakest claims concern practice: the complaint counts and court
-records show what was alleged or described, not how often tactics occur
-or that a record would have helped, and no investigator has used the
+The weakest claims concern practice: the public cases show what was
+alleged or described, not how often, and no investigator has used the
 records.
 
 A crosswalk to MITRE's Fight Fraud Framework, version 1.3, whose working
 change log is marked draft, finds that 21 of its 110 in-scope techniques
 have no retained mechanism; fourteen of them are covered only by
 candidates outside the signal map (Supplement S2.2)
-{[}\protect\hyperlink{ref-MITRE2026F3}{50}{]}. The prior-work comparison
+{[}\protect\hyperlink{ref-MITRE2026F3}{53}{]}. The prior-work comparison
 supports the specified distinctions, not priority for their individual
 components, and several of the closest precedents are 2026 preprints
 (Supplement S12.15).
 
 \textbf{Rigor.} Rules and checkers were frozen before the second and
-third adversarial rounds. The complaint sheet was fixed before coding,
-after three complaints had been read; the first receiver's protocol was
-fixed before the full reading, after keyword searches of the report; and
-the note for the second was fixed before its filings were read. External
-validity is the main limit: synthetic records, model-written tests,
-model coding and enforcement-selected cases. No payment system, account
-or private data was touched, and the supplement links the materials
-behind each model result (Supplement S12.15).
+third adversarial rounds. The complaint sheet was fixed before coding
+but after three complaints had been read, the first receiver's protocol
+before the full reading but after keyword searches, and the note for the
+second before its filings were read. External validity is the main
+limit: synthetic records, model-written tests, model coding and
+enforcement-selected cases. No payment system, account or private data
+was touched (Supplement S12.15).
 
 \hypertarget{conclusion}{%
 \section{Conclusion}\label{conclusion}}
@@ -1168,10 +1194,10 @@ process}\label{declaration-of-generative-ai-and-ai-assisted-technologies-in-the-
 AI-assisted technologies in the manuscript preparation process}
 
 During the preparation of this work the author used Anthropic Claude and
-OpenAI ChatGPT/Codex in the research, as Section 3 describes, and for
-drafting and revision. After using these tools, the author reviewed and
-edited the content as needed and takes full responsibility for the
-content of the published article.
+OpenAI ChatGPT/Codex in the research and for the figures, as Section 3
+describes, and for drafting and revision. After using these tools, the
+author reviewed and edited the content as needed and takes full
+responsibility for the content of the published article.
 
 \hypertarget{author-and-publication-declarations}{%
 \section*{Author and publication
@@ -1574,8 +1600,34 @@ Empirical Study of Experience-Following Behavior, in: Proceedings of the
 2026: pp. 623--645.
 https://doi.org/\href{https://doi.org/10.18653/v1/2026.acl-long.27}{10.18653/v1/2026.acl-long.27}.}
 
-\leavevmode\vadjust pre{\hypertarget{ref-MITRE2026F3}{}}%
+\leavevmode\vadjust pre{\hypertarget{ref-EleventhCir2017Universal}{}}%
 \CSLLeftMargin{{[}50{]} }%
+\CSLRightInline{US Court of Appeals for the Eleventh Circuit, FTC v. WV
+Universal Management, LLC, No. 16-17727, 877 F.3d 1234 (11th Cir.),
+2017.
+\url{https://www.courtlistener.com/opinion/4450999/federal-trade-commissioner-v-universal-processing-services-of-wisconsin/}
+(accessed November 22, 2026).}
+
+\leavevmode\vadjust pre{\hypertarget{ref-ApexReceiver2018Report}{}}%
+\CSLLeftMargin{{[}51{]} }%
+\CSLRightInline{Temporary Receiver for Apex Capital Group, LLC,
+Preliminary report of temporary receiver. ECF 31, FTC v. Apex Capital
+Group, LLC, No. 2:18-cv-09573 (C.D. Cal.), US District Court, Central
+District of California, 2018.
+\url{https://www.courtlistener.com/docket/8438203/31/federal-trade-commission-v-apex-capital-group-llc/}
+(accessed November 22, 2026).}
+
+\leavevmode\vadjust pre{\hypertarget{ref-MaderaReceiver2020Report}{}}%
+\CSLLeftMargin{{[}52{]} }%
+\CSLRightInline{Temporary Receiver for Madera Merchant Services, LLC and
+B \& P Enterprises, LLC, Receiver's interim report. ECF 34, FTC and
+State of Ohio v. Madera Merchant Services, LLC, No. 3:19-cv-00195 (W.D.
+Tex.), US District Court, Western District of Texas, 2020.
+\url{https://www.courtlistener.com/docket/15975614/federal-trade-commission-v-madera-merchant-services-llc/}
+(accessed November 22, 2026).}
+
+\leavevmode\vadjust pre{\hypertarget{ref-MITRE2026F3}{}}%
+\CSLLeftMargin{{[}53{]} }%
 \CSLRightInline{MITRE Center for Threat-Informed Defense, Fight Fraud
 Framework (F3), version 1.3, GitHub, 2026.
 \url{https://github.com/center-for-threat-informed-defense/fight-fraud-framework/tree/d264474}
