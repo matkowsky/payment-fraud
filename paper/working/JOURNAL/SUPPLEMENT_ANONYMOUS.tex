@@ -3277,11 +3277,14 @@ count and any minimum value, applied to each account as reports are
 recorded, with the same rule applied to each cluster after linking
 reports to transactions. In S7.1, each mention of the network's ratio
 for E3 means this complete rule, including its minimum count and any
-minimum value. When every account has captured payments in the
-denominator period, a pooled ratio cannot exceed the highest account
-ratio, so a lead from clustering can come only from a condition on
-totals, such as the minimum count or, where the network sets one, a
-minimum value. An account with no captured payments in the rule's
+minimum value. To isolate pooling, compare the linked cluster with its
+linked accounts, using the same eligible reports, outcome definition and
+denominator period. If every account has a positive denominator, the
+pooled ratio cannot exceed the highest linked-account ratio. With a
+common ratio cutoff, pooling alone can produce a new flag only through a
+condition on totals, such as a minimum report count or value. This bound
+does not compare linked clusters with account ratios computed before
+reports are linked. An account with no captured payments in the rule's
 denominator period has no defined ratio when it receives reports, and
 the cluster ratio can then exceed every defined account ratio. Report
 separately any cluster flag that depends on reports received by an
