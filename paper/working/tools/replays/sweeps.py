@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SEEDS = range(1, 501)
 RULE = 'SYN-MON-1'   # First Data: the previous period's captures as denominator, as in S10's main figures
 
-# First Data, scenario A: eight related accounts at the alleged 4 percent, splitting a volume.
+# First Data, scenario A: eight related accounts at an assumed 4 percent (half the alleged 8 percent combined chargeback-and-refund rate), splitting a volume.
 SPLIT_VOLUMES = [100, 150, 200, 250, 300, 350, 400, 500, 700, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 5000]
 # First Data: the linked view at one report rate, for the eight related accounts and the forty merchants
 # assumed legitimate that share a call center (scenario L2).
