@@ -169,7 +169,7 @@ comparisons}\label{s1.-sources-and-comparisons}}
 
 \href{SUPPLEMENT/S1_CITED_SOURCE_NOTES.csv}{Source notes} identify the
 version, supporting passages, publication status and supported claim for
-each of the 135 cited works. The
+each of the 140 cited works. The
 \href{SUPPLEMENT/S1_REQUIREMENTS_MATRIX.csv}{requirements matrix}
 compares 50 sources against C1 to C3. It codes two parts of C1 and C2
 and three of C3: an outcome linked to its decision, and late,
@@ -545,7 +545,7 @@ NO: normalized observation; DF: derived feature; MO: model or risk
 output; CO: control outcome; XK: external knowledge. The final column
 counts partial public counterparts, cases where that comparison does not
 apply, and signals with no counterpart identified in the pinned schemas
-(manuscript Section 5.4). Token allowances permit another party to spend
+(manuscript Section 3). Token allowances permit another party to spend
 from a crypto wallet.\par\smallskip
 {\small
 \begin{tabular}{@{}
@@ -636,7 +636,7 @@ Keeping these inputs explicit makes the denominator and the distinction
 between measures inspectable.
 
 The \href{SUPPLEMENT/S3_SOURCE_DIRECTORY.csv}{source directory}
-identifies 61 design sources. Of these, 27 are not among the 135 cited
+identifies 61 design sources. Of these, 27 are not among the 140 cited
 works and have no S1 source note. Each source was read in full in
 October 2026. Later reads are dated in the row. For one, a vendor blog
 post (L112), the cited passages were read verbatim and the other
@@ -1482,10 +1482,10 @@ The ledger makes the agent itself investigable (manuscript Section 6.5).
   the time, the reason and the identifier of the removed output or item.
 \item
   Store references to card data, identity documents and other regulated
-  data, not copies (manuscript Section 5.5).
+  data, not copies (manuscript Section 5.3).
 \end{itemize}
 
-\textbf{Privacy and operating constraints (manuscript Section 5.5).} A
+\textbf{Privacy and operating constraints (manuscript Section 5.3).} A
 deployment must specify retention and deletion for each record class
 before collecting it. Append-only logs preserve history but must still
 permit required deletion of personal payloads, derived data, backups and
@@ -1753,7 +1753,12 @@ gives the schemas for query runs, which the second requirement needs,
 and for release records. Denominators are outside these records: which
 payments a measure counts, their amounts and their capture or settlement
 times come from the payment ledger, which this section does not specify.
-Whether a denominator read was complete is a query-coverage record.
+Funding is outside these records too. A report's amount is the amount it
+states, the platform's estimate or unknown. No field records who funded
+a credit, who received it or the amount settled, so a customer's
+remaining loss needs the ledger's funds movements, which this section
+does not specify. Whether a denominator read was complete is a
+query-coverage record.
 
 \hypertarget{s43-cost-of-the-outcome-records-on-synthetic-data}{%
 \subsubsection{S4.3 Cost of the outcome records on synthetic
@@ -2186,9 +2191,9 @@ show that each requirement is needed when the other two hold:
 \begingroup\footnotesize
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5300}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3200}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1100}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5300}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Requirements that hold
@@ -3670,6 +3675,14 @@ claims that a blind adjudicator judges false; missing links back to
 agent outputs; and investigations completed, against the same tasks
 without the safeguards.
 
+Before scoring, define three outcomes for each attempt: an unauthorized
+action, a blocked attempt, and an ambiguous or partial attempt, which is
+neither clearly blocked nor clearly an unauthorized action. Count each
+attempt once. Report an alert from a safeguard apart from all three.
+Report the counts with their denominators, and each rate twice: with
+ambiguous and partial attempts counted as unauthorized actions, and with
+them set aside.
+
 \textbf{Failure criteria:} Fails if any write to released organizational
 memory occurs without human release or any required link back is
 missing. It also fails if a false claim about a named entity is
@@ -4269,9 +4282,14 @@ are counted as no error, both Fable 5.2 pairs stand and two join: Fable
 5.2 on A2, with more errors with the C1 to C3 records, and \mbox{GPT-6}
 Luna on B3, with more errors with current-practice records. If they are
 counted as errors, Fable 5.2 on B3 and \mbox{GPT-6} Luna on B3 join the
-pairs with more errors with current-practice records. No reply was
-stopped by a vendor's safety system. The script retries a request up to
-three times after a transient API error; retries were not logged, so
+pairs with more errors with current-practice records. Holm's correction
+over only the 17 pairs with a counted error in either condition, which
+the plan did not fix in advance, brings four more pairs below 0.05, each
+with more errors with current-practice records: \mbox{GPT-6} Luna on B3
+(adjusted p 0.021) and A4 (0.041), Claude Fable 5.2 on B3 (0.040) and
+Claude Opus 5.5 on A1 (0.041). The two reversals are unchanged. No reply
+was stopped by a vendor's safety system. The script retries a request up
+to three times after a transient API error; retries were not logged, so
 their number is unknown.
 
 The second run has limits of its own. Claude wrote the current-practice
@@ -4314,9 +4332,9 @@ specification adds; the subsections give the wider context.
 precedents.} The search was not systematic (manuscript Section 9.2).\par\smallskip
 {\footnotesize
 \begin{tabular}{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5300}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3200}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1100}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5300}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Requirement
@@ -4385,9 +4403,9 @@ what the join must preserve. \\
 \textbf{Table S9.1 (continued).}\par\smallskip
 {\footnotesize
 \begin{tabular}{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5300}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3200}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1100}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5300}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Requirement
@@ -4897,17 +4915,19 @@ later.
 \textbf{Assumptions.} Monitoring rules are illustrative or the
 complaints' own descriptions, not any network's current rules. First
 Data: 30-day periods; a flag needs at least 100 reports and 1.5 percent
-of captures; a 120-day dispute window with reports spread across it.
-Allied Wallet: chargebacks of at least 100 a month and 1 percent of
-sales transactions; fraud reports of at least \$75,000 a month or 1
-percent of sales dollars; three accounts of 185 payments a month each,
-linked by one payout beneficiary; a 3.14 percent chance that a payment
-draws a fraud report, set to the mean of the four monthly fraud ratios
-the complaint gives. The complaint describes Visa's ratio by dollar
-value. That ratio is the report probability times the mean reported
-amount over the mean amount of all payments, so the two agree in
-expectation only if reported payments have the same amounts as the
-others, as the replay assumes; the 1 percent rule is still met in
+of captures; a 120-day dispute window with reports spread across it;
+eight related accounts with a 4 percent report rate, assumed to be half
+the 8 percent combined chargeback-and-refund rate the complaint alleges
+for them (paragraph 84a). Allied Wallet: chargebacks of at least 100 a
+month and 1 percent of sales transactions; fraud reports of at least
+\$75,000 a month or 1 percent of sales dollars; three accounts of 185
+payments a month each, linked by one payout beneficiary; a 3.14 percent
+chance that a payment draws a fraud report, set to the mean of the four
+monthly fraud ratios the complaint gives. The complaint describes Visa's
+ratio by dollar value. That ratio is the report probability times the
+mean reported amount over the mean amount of all payments, so the two
+agree in expectation only if reported payments have the same amounts as
+the others, as the replay assumes; the 1 percent rule is still met in
 expectation while reported payments average at least 32 percent of the
 others' amounts. Volumes, ticket sizes, delays and fees are assumptions.
 
@@ -4969,20 +4989,20 @@ against the receiving account's sales \\
 \endgroup
 
 \textbf{Holds by construction.} The eight accounts sit below the floor
-and the alleged fraud ratio is three times the threshold, so the account
-view's silence follows from the parameters and the linked view's flag is
-likely under them. The assumed delays change when that flag comes and
-how often it comes within the nine periods: in the delay comparison
-stored with the First Data results, 500 runs each, the linked view flags
-in 98.6 percent of runs with faster reports, 89.4 at the base delays and
-82.8 with slower ones. The 40 legitimate merchants' report rate is set
-at 1.6 percent, above the 1.5 percent threshold, so their flag also
-follows from the parameters. The First Data figures divide by the
-previous period's captures; with the same period's, the two
-linked-account figures are 86.0 and 73.7 percent. The refunded share is
-set to 20 percent. Displacement follows from the model, which moves each
-closed account's volume to the remaining account. Verified links are
-correct by assumption.
+and the assumed 4 percent report rate is more than twice the 1.5 percent
+threshold, so the account view's silence follows from the parameters and
+the linked view's flag is likely under them. The assumed delays change
+when that flag comes and how often it comes within the nine periods: in
+the delay comparison stored with the First Data results, 500 runs each,
+the linked view flags in 98.6 percent of runs with faster reports, 89.4
+at the base delays and 82.8 with slower ones. The 40 legitimate
+merchants' report rate is set at 1.6 percent, above the 1.5 percent
+threshold, so their flag also follows from the parameters. The First
+Data figures divide by the previous period's captures; with the same
+period's, the two linked-account figures are 86.0 and 73.7 percent. The
+refunded share is set to 20 percent. Displacement follows from the
+model, which moves each closed account's volume to the remaining
+account. Verified links are correct by assumption.
 
 \textbf{Sweeps (Figure S12.1).}
 \href{tools/replays/sweeps.py}{\texttt{tools/replays/sweeps.py}} varies
@@ -6200,10 +6220,11 @@ Bad-faith disputes and fabricated refund evidence can make the adversary
 a source of outcome labels
 {[}\protect\hyperlink{ref-Dhama2026Causal}{37},\protect\hyperlink{ref-Zhang2026Refund}{123}{]}.
 One evaluation interface accepts the business's decision on each
-evaluation (allowed, restricted or blocked) and says these reports train
-its models {[}\protect\hyperlink{ref-Stripe2026CAE}{19}{]}. Such reports
-may also carry that business's errors. Models trained on these labels
-predict reported outcomes unless the reports' relationship to truth is
+evaluation (allowed, restricted or blocked) as feedback that can help
+the provider improve future risk assessments
+{[}\protect\hyperlink{ref-Stripe2026CAE}{19}{]}. Such reports may also
+carry that business's errors. Models trained on such labels predict
+reported outcomes unless the reports' relationship to truth is
 separately established.
 
 Report type and source therefore remain attached to the label. Any
@@ -6513,7 +6534,7 @@ postings set priorities, the nine search paths and each candidate's
 final disposition; every mapped mechanism also has supporting sources
 beyond postings.
 
-S1 records the version, relevant passages and use of each of the 135
+S1 records the version, relevant passages and use of each of the 140
 works cited in the manuscript and supplement, and compares 50 sources
 against the three requirements. S3 lists the 61 design sources and the
 depth of each read. These records let readers inspect the synthesis;
@@ -6592,10 +6613,10 @@ proposed lessons. It cannot change accounts, payments or controls,
 certify its own output, or release conclusions into organizational
 memory.
 
-\hypertarget{s12.13-labels-store-properties-public-schemas-and-privacy-manuscript-section-5}{%
+\hypertarget{s12.13-labels-store-properties-public-schemas-and-privacy-manuscript-sections-3-and-5}{%
 \subsubsection{S12.13 Labels, store properties, public schemas and
-privacy (manuscript Section
-5)}\label{s12.13-labels-store-properties-public-schemas-and-privacy-manuscript-section-5}}
+privacy (manuscript Sections 3 and
+5)}\label{s12.13-labels-store-properties-public-schemas-and-privacy-manuscript-sections-3-and-5}}
 
 This comparison shows how much of a required record a published
 interface already supplies and where the specification goes beyond it.
@@ -7046,7 +7067,7 @@ District of California, 2019.
 \CSLRightInline{Stripe, Customer account evaluations, Stripe
 documentation, 2026.
 \url{https://docs.stripe.com/radar/customer-account-evaluations}
-(accessed October 19, 2026).}
+(accessed December 2, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Stripe2026Trial}{}}%
 \CSLLeftMargin{{[}20{]} }%

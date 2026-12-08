@@ -70,7 +70,7 @@ practitioner has reviewed it.
 \keywords{payment fraud, abuse investigation, threat intelligence,
 selective labels, agent memory, provenance, human oversight}
 \maketitle
-7 December 2026 · Accepted working draft for version 1.1 · Not published
+8 December 2026 · Accepted working draft for version 1.1 · Not published
 · Not peer reviewed
 
 \hypertarget{introduction}{%
@@ -93,12 +93,6 @@ the attempt, so no chargeback could arrive. Without the query's coverage
 history the report feed was loaded only to 20 May. Without the release
 decision (C3), an earlier conclusion in memory seems reusable; in the
 other history no person released it.
-
-Each possibility calls for a different conclusion and next step. The
-case rests on a short list of records: the control decision on the
-attempt, its chargeback channel's state and a dated reading of that
-channel (C1); the query run with its coverage (C2); and the draft, the
-release decision and the released item (C3).
 
 Connecting more data is not enough: the connections must preserve what
 each record can establish. A payment log records activity, a risk score
@@ -168,23 +162,25 @@ through a failure of another (Section 8.3).
 
 Draft schemas, 29 cross-record rules and two checkers make the
 requirements' structure and timing testable. In three rounds, language
-models wrote histories meant to break a requirement; the histories are
-not a sample. Revised on round 1's 15, the frozen rules let 10 of round
-2's 12 through, no better than before revision. Revised again, they
-rejected 11 of 13 in round 3; one got through under a stated limit, and
-one exposed a checker fault, since fixed. The testers differ, so the
-gain cannot be credited to the revision alone, and the rounds give the
-rules weak support (Supplement S4.4 and S12.1). Two hypothetical
-investigations, replays of two FTC complaints and a count of the tactics
-alleged in 14 complaints apply the records. Three court records describe
-most of those tactics and mark a limit (Section 8).
+models wrote histories meant to break a requirement; they are not a
+sample. Revised on round 1's 15, the frozen rules let 10 of round 2's 12
+through, seven through new gaps, and rejected two legitimate histories;
+revised again, they rejected 11 of 13 in round 3, two by outcome rules
+that round did not test, one passing under a stated limit and one
+exposing a checker fault, since fixed. The testers differ, so the gain
+cannot be credited to revision alone, and the rounds give the rules weak
+support (Supplement S4.4). Two hypothetical investigations, replays of
+two FTC complaints and a count of tactics alleged in 14 complaints apply
+the records. Three court records describe most of those tactics and mark
+a limit (Section 8). Supplement S12 gives further detail for each
+section, under headings that name it.
 
 \hypertarget{relationship-to-prior-work}{%
 \section{Relationship to prior work}\label{relationship-to-prior-work}}
 
 The three requirements combine established ideas in a specific setting.
-Supplement S9 and its Table S9.1 give the extended comparison; S1 gives
-source passages, publication status and a 50-source requirements matrix.
+Supplement S9 gives the extended comparison, and S1 source passages,
+publication status and a 50-source requirements matrix.
 
 \hypertarget{decisions-shape-the-outcomes-used-to-judge-them}{%
 \subsection{Decisions shape the outcomes used to judge
@@ -203,46 +199,49 @@ how alert-driven review biases training data
 {[}\protect\hyperlink{ref-Cao2019TitAnt}{4}--\protect\hyperlink{ref-Dhama2026Limits}{7}{]};
 Chapelle's advertising model treats a click with no conversion yet as
 unlabeled rather than negative
-{[}\protect\hyperlink{ref-Chapelle2014Delayed}{8}{]}. Two recent design
+{[}\protect\hyperlink{ref-Chapelle2014Delayed}{8}{]}. Decision-support
+research on financial fraud mostly builds classifiers
+{[}\protect\hyperlink{ref-Ngai2011Fraud}{9}{]}, noting for example that
+labels arrive late from offline checks and customers while high-scoring
+transactions are aborted
+{[}\protect\hyperlink{ref-VanVlasselaer2015APATE}{10}{]}; C1 records
+such properties for each decision and channel. Two recent design
 preprints come closest to C1's record. The Decision Event Schema seals
 each decision record and appends facts learned later, such as ground
 truth, as linked records
-{[}\protect\hyperlink{ref-Solozobov2026DecisionTrace}{9}{]}. An
+{[}\protect\hyperlink{ref-Solozobov2026DecisionTrace}{11}{]}. An
 execution-coverage model links records to decisions and distinguishes
 refused execution branches from late reports
-{[}\protect\hyperlink{ref-Wu2026EvidenceCoverage}{10}{]}.
-
-C1 applies these ideas to several outcome channels at once, recording
-what each decision closed, delayed or changed for each channel and read
-time. It keeps the decision as the unit of record, as the Decision Event
-Schema does, and could extend that schema rather than replace it.
-(Supplement S12.10).
+{[}\protect\hyperlink{ref-Wu2026EvidenceCoverage}{12}{]}. C1 applies
+these ideas to several outcome channels at once, recording what each
+decision closed, delayed or changed for each channel and read time; it
+keeps the decision as the unit of record and could extend the Decision
+Event Schema rather than replace it.
 
 \hypertarget{evidence-depends-on-coverage-time-and-origin}{%
 \subsection{Evidence depends on coverage, time and
 origin}\label{evidence-depends-on-coverage-time-and-origin}}
 
 Temporal databases distinguish when a fact held from when it was stored
-{[}\protect\hyperlink{ref-Snodgrass1986Temporal}{11}{]}, and
+{[}\protect\hyperlink{ref-Snodgrass1986Temporal}{13}{]}, and
 agent-memory designs retain the same two kinds of time
-{[}\protect\hyperlink{ref-Wang2026TOKI}{12},\protect\hyperlink{ref-Dan2026Anamnesis}{13}{]}.
+{[}\protect\hyperlink{ref-Wang2026TOKI}{14},\protect\hyperlink{ref-Dan2026Anamnesis}{15}{]}.
 Research on incomplete databases relates the completeness of a query
 answer to which data are known to be complete
-{[}\protect\hyperlink{ref-Razniewski2011Completeness}{14}{]}.
-
-C2 combines explicit query coverage with learned time, recorded by a
-gateway outside the agent (Supplement S12.10).
+{[}\protect\hyperlink{ref-Razniewski2011Completeness}{16}{]}. C2
+combines explicit query coverage with learned time, recorded by a
+gateway outside the agent.
 
 The W3C PROV data model expresses the derivation of one entity from
-another {[}\protect\hyperlink{ref-W3C2013PROVDM}{15}{]}. STIX separates
+another {[}\protect\hyperlink{ref-W3C2013PROVDM}{17}{]}. STIX separates
 observed data from intelligence assertions and opinions
-{[}\protect\hyperlink{ref-OASIS2021STIX}{16}{]}, and US intelligence
+{[}\protect\hyperlink{ref-OASIS2021STIX}{18}{]}, and US intelligence
 analytic standards ask analytic products to distinguish underlying
 information from assumptions and judgments
-{[}\protect\hyperlink{ref-ODNI2015ICD203}{17}{]}. The agent's own
+{[}\protect\hyperlink{ref-ODNI2015ICD203}{19}{]}. The agent's own
 account of its work cannot establish what its tools actually examined;
 independently written run records are the relevant precedent
-{[}\protect\hyperlink{ref-Dai2026Hearsay}{18}{]}.
+{[}\protect\hyperlink{ref-Dai2026Hearsay}{20}{]}.
 
 \hypertarget{released-conclusions-remain-conclusions}{%
 \subsection{Released conclusions remain
@@ -250,32 +249,30 @@ conclusions}\label{released-conclusions-remain-conclusions}}
 
 Truth-maintenance research records the support for conclusions and
 revises them when that support changes
-{[}\protect\hyperlink{ref-Doyle1979TMS}{19}{]}. A conceptual framework
+{[}\protect\hyperlink{ref-Doyle1979TMS}{21}{]}. A conceptual framework
 for language agents separates working, episodic, semantic and procedural
-memory {[}\protect\hyperlink{ref-Sumers2024CoALA}{20}{]}, and a survey
+memory {[}\protect\hyperlink{ref-Sumers2024CoALA}{22}{]}, and a survey
 argues that agent memory should keep raw observations, extracted facts
 and inferred items apart, with derivation links
-{[}\protect\hyperlink{ref-Wang2026AgentTraces}{21}{]}. Together these
+{[}\protect\hyperlink{ref-Wang2026AgentTraces}{23}{]}. Together these
 establish substantial precedent for C3.
 
 The closest designs differ in who authorizes reuse and what a reused
 item can establish. Anamnesis needs a separately recorded grant, not
 necessarily from a human, before a model-derived claim gains authority
-{[}\protect\hyperlink{ref-Dan2026Anamnesis}{13}{]}; GovMem permits
+{[}\protect\hyperlink{ref-Dan2026Anamnesis}{15}{]}; GovMem permits
 automatic promotion or human review
-{[}\protect\hyperlink{ref-Qi2026GovMem}{22}{]}; and Quipu's write gate
+{[}\protect\hyperlink{ref-Qi2026GovMem}{24}{]}; and Quipu's write gate
 requires human approval only under some policies
-{[}\protect\hyperlink{ref-Brown2026Quipu}{23}{]}. A data-governance
+{[}\protect\hyperlink{ref-Brown2026Quipu}{25}{]}. A data-governance
 preprint commits no agent-proposed metadata decision before a steward
 reviews it and admits only verified records as precedent, but does not
 say who authorizes promotion or what a retrieved precedent may establish
-{[}\protect\hyperlink{ref-Akhtar2026Contestable}{24}{]}. (Supplement
-S9.4 and S12.10).
-
-C3 adds human release before reuse, limits a released conclusion to
-context or a hypothesis, and keeps dependence links. This design choice
-requires testing (E5 and E8, Section 9.1), and human approval does not
-guarantee truth (Supplement S12.10).
+{[}\protect\hyperlink{ref-Akhtar2026Contestable}{26}{]}. (Supplement
+S9.4). C3 adds human release before reuse, limits a released conclusion
+to context or a hypothesis, and keeps dependence links. This design
+choice requires testing (E5 and E8, Section 9.1), and human approval
+does not guarantee truth.
 
 \hypertarget{what-the-combined-specification-contributes}{%
 \subsection{What the combined specification
@@ -284,35 +281,48 @@ contributes}\label{what-the-combined-specification-contributes}}
 Payment providers' public documentation already exposes parts of the
 first two requirements: one provider's dashboard shows whether allowed
 transactions later drew a chargeback and lists blocked ones separately
-{[}\protect\hyperlink{ref-Adyen2026RiskMonitoring}{25}{]}, and Stripe
+{[}\protect\hyperlink{ref-Adyen2026RiskMonitoring}{27}{]}, and Stripe
 warns that recent dispute rates can look low and records each scheduled
 query run's data as-of time
-{[}\protect\hyperlink{ref-Stripe2026DisputeAnalytics}{26},\protect\hyperlink{ref-Stripe2026SigmaRun}{27}{]}.
+{[}\protect\hyperlink{ref-Stripe2026DisputeAnalytics}{28},\protect\hyperlink{ref-Stripe2026SigmaRun}{29}{]}.
 A governance synthesis for fraud risk decision systems specifies no
 outcome channels, query coverage record or release rule for reuse
-{[}\protect\hyperlink{ref-Solozobov2026Synthesis}{28}{]} (Supplement
-S12.10).
+{[}\protect\hyperlink{ref-Solozobov2026Synthesis}{30}{]}.
 
-Two payment-agent preprints show why specification and operational
-benefit must be kept apart. One reports better detection than its
-scoring agent alone on a single non-public replay benchmark; in the
-other, on a small balanced synthetic sample, the agent was correct less
-often than thresholding its own classifier's score
-{[}\protect\hyperlink{ref-Tan2026SRFraud}{29},\protect\hyperlink{ref-Sharma2026AuditableFraud}{30}{]}.
-Together they motivate comparing an agent with simpler alternatives
-given the same information (Supplement S12.10).
+Two payment-agent preprints show why an agent must be compared with
+simpler alternatives given the same information: one reports better
+detection than its scoring agent alone on a single non-public replay
+benchmark; in the other, on a small balanced synthetic sample, the agent
+was correct less often than thresholding its own classifier's score
+{[}\protect\hyperlink{ref-Tan2026SRFraud}{31},\protect\hyperlink{ref-Sharma2026AuditableFraud}{32}{]}.
 
 \hypertarget{deriving-the-specification-from-public-evidence}{%
 \section{Deriving the specification from public
 evidence}\label{deriving-the-specification-from-public-evidence}}
 
+This is design-science research, which builds and evaluates artifacts
+for an identified problem
+{[}\protect\hyperlink{ref-Hevner2004Design}{33}{]}. The artifact is a
+specification: record classes and requirements (constructs), record
+schemas (a model), 29 cross-record rules (methods) and two reference
+checkers (a partial instantiation). In Peffers et al.'s process
+{[}\protect\hyperlink{ref-Peffers2007DSRM}{34}{]}, the work starts from
+objectives for a solution (C1 to C3); Section 8 demonstrates use on
+problem instances and Section 9 plans evaluation. In FEDS terms
+{[}\protect\hyperlink{ref-Venable2016FEDS}{35}{]}, evaluation so far is
+artificial and formative. The main remaining risk, whether investigators
+benefit, calls for naturalistic evaluation with real people, systems and
+settings, the step Section 10 names.
+
 The design starts from documented product capabilities and asks how an
 adversary could misuse each one. For each abuse mechanism, a way abuse
 can occur, it then identifies the records needed to distinguish the
 malicious explanation from plausible alternatives. Stripe's public
-product catalog, roadmap and documentation define the illustrative
-scope; research, engineering accounts, incident reports and guidance
-supply the design premises.
+catalog, roadmap and documentation define the illustrative scope, an
+instance rather than a sample: sources on other payment systems report
+the properties behind the three failures (Sections 2.1 and 2.4), but fit
+to other platforms is untested. Research, engineering accounts, incident
+reports and guidance supply the design premises.
 
 The scope, read on 27 September 2026, contains 88 product and feature
 entries. A retained mechanism must target a documented capability, serve
@@ -320,8 +330,12 @@ a plausible adversary goal and have supporting public evidence. The
 resulting inventory links 71 signals in 12 families to 61 of the 99
 candidate mechanisms, and 20 low-priority candidates were not reviewed;
 Supplement S2 records every candidate's disposition and how Stripe's
-public job postings set priorities, and S3 the signals (Supplement
-S12.11).
+public job postings set priorities, and S3 the signals. Of the 39
+signals for which the comparison applies, 32 have at least a partial
+counterpart in three published schemas of Stripe's application
+programming interface (API), and a keyword search found none for 7
+(Supplement S3 and S5); this describes the schemas, not Stripe's private
+telemetry.
 
 The synthesis distinguishes sourced findings, design choices and
 hypotheses (Supplement S2.1). One author, assisted by AI models, made
@@ -332,7 +346,7 @@ links and 70 that the paper lacks, so the links are a sourced subset,
 not a complete map (Supplement S3; Section 9.2).
 
 The author used Anthropic Claude and OpenAI ChatGPT/Codex in the
-research. Where a result rests on models' answers, the supplement names
+research; where a result rests on models' answers, the supplement names
 each model and its session conditions (S3, S4.4, S8 and S10.1). The
 models searched for and read the sources, proposed the mappings and
 comparison codes, ran the prior-work search, wrote the scripts,
@@ -342,8 +356,9 @@ S1 records the version and passages for each and names the few parts not
 read, such as reference pages. The author read each cited work to the
 same depth, and the manuscript and supplement in full, more than once
 before this version was released. A check script recomputes the counts,
-lineage and arithmetic on every proposed change. The author decided what
-entered the paper. Model review is not independent human peer review.
+lineage and arithmetic on every proposed change, the author decided what
+entered the paper, and model review is not independent human peer
+review.
 
 \hypertarget{from-product-activity-to-protective-decisions}{%
 \section{From product activity to protective
@@ -357,8 +372,7 @@ The proposed payment platform serves businesses, which serve end
 customers, through platform accounts or connected accounts under another
 business. People act for businesses through operator accounts, and
 software agents may hold delegated credentials; an end customer's action
-is not automatically an action by the business or its operator
-(Supplement S12.12).
+is not automatically an action by the business or its operator.
 
 \hypertarget{the-path-from-records-to-action}{%
 \subsection{The path from records to
@@ -379,18 +393,18 @@ later cases as context, and \textbf{protective feedback} changes the
 platform through an authorized decision. Each needs different authority
 and supports different inferences.
 
-The architecture separates three logical layers, called planes. They
+The architecture separates three logical layers, called planes, which
 need not use separate databases. The \textbf{evidence plane} holds
 observations with their source, time and entities. Scores and control
 decisions belong here as observations of what a model concluded or a
-control did. Derived features belong here too, as values recomputable
-from recorded inputs; one that depends on an agent output, released item
-or agent-proposed cluster links back to it and counts as dependent. The
+control did, and derived features as values recomputable from recorded
+inputs; one that depends on an agent output, released item or
+agent-proposed cluster links back to it and counts as dependent. The
 \textbf{structured threat-knowledge plane} holds revisable inferences,
 such as relationships between entities, groups of activity and
 conclusions with confidence and provenance. The
 \textbf{organizational-memory plane} holds released intelligence and
-tested lessons about procedure. These guide later work as hypotheses or
+tested lessons about procedure, which guide later work as hypotheses or
 context.
 
 \begin{figure}
@@ -398,12 +412,12 @@ context.
 \includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{FIGURES/FIG1_LOOP.pdf}
 \Description{Figure 1: Product records, investigation, review, authorized decisions and feedback}
 \caption{\textbf{From product records to protective decisions.} Investigation
-produces drafts. In the normal path, shown here, independent quality
-review precedes human release. Under Section 6.4, an authorized human
-may also decide urgent containment before review, without releasing the
-draft into organizational memory. Each resulting control decision
-records what the platform did, not whether the suspected abuse occurred.
-Drawn with generative AI (Section 3).}
+produces drafts. In the normal path shown, independent quality review
+precedes human release; an authorized human may also decide urgent
+containment before review (Section 6.4), without releasing the draft
+into organizational memory. Each control decision records what the
+platform did, not whether the suspected abuse occurred. Drawn with
+generative AI (Section 3).}
 \end{figure}
 
 Dependence must also survive indirect reuse. The interfaces that write
@@ -411,18 +425,12 @@ labels, assessments, control decisions, detections and threat-knowledge
 items automatically link every agent output and released item open in
 the writer's case or session; only a person with release authority may
 remove a link, and removal is logged. Intelligence that returns through
-an external feed links to the released item it came from (Supplement
-S12.12).
-
-These records cannot independently corroborate the agent's findings. The
-links capture only exposure the interfaces observe, so a missing link
-does not establish independence; detections that rely on agent-dependent
-labels are validated on external outcome channels or on cases worked
-without agent outputs (Supplement S12.12).
-
-\hypertarget{responsibilities-and-authority}{%
-\subsection{Responsibilities and
-authority}\label{responsibilities-and-authority}}
+an external feed links to the released item it came from. These records
+cannot independently corroborate the agent's findings. The links capture
+only exposure the interfaces observe, so a missing link does not
+establish independence; detections that rely on agent-dependent labels
+are validated on external outcome channels or on cases worked without
+agent outputs.
 
 Supplement S4 defines 24 responsibilities, which are functions, not
 teams. The systems that produce C1's decision records sit outside them,
@@ -430,7 +438,7 @@ and people keep tasking and release. The investigating agent may query
 permitted records and prepare intelligence, detection candidates,
 recommendations and proposed lessons, but cannot change accounts,
 payments or controls, certify its own output or release conclusions into
-organizational memory (Supplement S12.12).
+organizational memory.
 
 \hypertarget{records-an-investigator-can-reason-from}{%
 \section{Records an investigator can reason
@@ -455,7 +463,7 @@ for reuse.
 A class describes meaning, not reliability. External knowledge, such as
 an exposed API key, is identified separately by source and type. Each
 normalized observation keeps its source and identifiers, lineage, event
-and learned times, environment and tenant scope (Supplement S12.2).
+and learned times, environment and tenant scope.
 
 \hypertarget{records-for-outcome-labels}{%
 \subsection{Records for outcome
@@ -476,11 +484,9 @@ event; the evaluation records separately its maturity period, how long
 it waits before reading a missing report as a negative. Every decision
 that may have shaped the report stays linked with its role, and each
 later status is a new record, so what the platform believed at each time
-can be reconstructed (Supplement S11.1).
-
-An estimate that a report is false is a separate assessment, linked to
-the report with its producer and version; a report may be both late and
-false (Supplement S12.13).
+can be reconstructed (Supplement S11.1). An estimate that a report is
+false is a separate assessment, linked to the report with its producer
+and version; a report may be both late and false.
 
 \hypertarget{preserve-meaning-across-stores-time-and-relationships}{%
 \subsection{Preserve meaning across stores, time and
@@ -494,8 +500,7 @@ S4.1 lists the properties each store must preserve.
 to the evidence plane. Correlation software and the agent may only
 propose threat-knowledge items, which a person or accountable process
 accepts, and only a person releasing a reviewed draft or a tested,
-reviewed lesson changes a claim in organizational memory (Supplement
-S12.13).
+reviewed lesson changes a claim in organizational memory.
 
 \textbf{Event time and learned time answer different questions.} A
 relationship added today with an earlier effective date was unavailable
@@ -524,29 +529,14 @@ channel state (Supplement S11.1).
 \textbf{An entity link is not a claim of common control.} A shared
 payout destination is observed; common control is inferred, and
 attribution to a particular actor needs further support. Each link keeps
-its source, its strength and plausible alternative explanations
-(Supplement S12.3).
+its source, its strength and plausible alternative explanations.
 
-\hypertarget{what-public-schemas-reveal}{%
-\subsection{What public schemas
-reveal}\label{what-public-schemas-reveal}}
-
-Of the 39 signals for which the comparison applies, 32 have at least a
-partial counterpart in three published schemas of the platform's
-application programming interface (API), and a keyword search found none
-for 7 (Supplement S3, S5 and S12.13). These findings describe the
-inspected schemas, not Stripe's private telemetry.
-
-\hypertarget{privacy-and-operating-constraints}{%
-\subsection{Privacy and operating
-constraints}\label{privacy-and-operating-constraints}}
-
-Privacy and operating obligations constrain the specification: retention
-and deletion are set for each record class before collection, the
-agent-and-approval ledger holds references to regulated data rather than
-copies, and cross-business linking needs a stated purpose and
+\textbf{Privacy and operating obligations constrain the specification.}
+Retention and deletion are set for each record class before collection,
+the agent-and-approval ledger holds references to regulated data rather
+than copies, and cross-business linking needs a stated purpose and
 authorization; the legal basis in a deployment is not determined here
-(Supplement S4.1 and S12.13).
+(Supplement S4.1).
 
 \hypertarget{how-the-agent-investigates}{%
 \section{How the agent investigates}\label{how-the-agent-investigates}}
@@ -572,10 +562,9 @@ ran}\label{test-explanations-and-interpret-the-query-that-ran}}
 An investigation asks which observation would distinguish plausible
 explanations. The agent converts that question into a permitted query,
 such as reconstructing a timeline or following an entity link, after
-establishing what the available schemas and services mean.
-
-The loop is \textbf{context → hypothesis → permitted test → observation
-→ interpretation → revised hypothesis or conclusion}. It may stop at an
+establishing what the available schemas and services mean. The loop is
+\textbf{context → hypothesis → permitted test → observation →
+interpretation → revised hypothesis or conclusion}. It may stop at an
 inconclusive assessment when the observations cannot separate the
 remaining explanations.
 
@@ -597,13 +586,11 @@ reached (Supplement S11.2).
 
 Fixed rules derive complete, partial, truncated, denied or unavailable
 status from that record; several statuses may apply. The agent can
-interpret results but cannot alter coverage fields. An unrecorded gap
-can still make a result appear complete, so recorded completeness is not
-knowledge of every possible loss.
-
-The rule checker (Section 6.4) and the quality reviewer read the full
-coverage record; the agent sees only what its scope allows, and the
-checker restricts absence claims accordingly (Supplement S12.4).
+interpret results but cannot alter coverage fields; the rule checker
+(Section 6.4) and quality reviewer read the full record, the agent only
+what its scope allows, and the checker restricts absence claims
+accordingly. An unrecorded gap can still make a result appear complete,
+so recorded completeness is not knowledge of every possible loss.
 
 \hypertarget{capabilities-and-their-boundaries}{%
 \subsection{Capabilities and their
@@ -613,12 +600,9 @@ Supplement Table S4.2 lists the agent's permitted capabilities. Every
 use is scoped, limited and logged; none grants operational authority.
 The agent retrieves each cluster's membership rule and version and tests
 benign explanations, including shared proxies
-{[}\protect\hyperlink{ref-Liu2018GEM}{31}{]}. Likewise, an absence of
-chargebacks is interpreted only after the decision gates, report times
-and transaction links are examined (Section 7.1; Supplement S12.4). A
-detection candidate states the behavior to detect, its inputs and an
-evaluation plan. That plan covers label provenance and how an adversary
-might adapt.
+{[}\protect\hyperlink{ref-Liu2018GEM}{36}{]}. A detection candidate
+states the behavior to detect, its inputs and an evaluation plan. That
+plan covers label provenance and how an adversary might adapt.
 
 \hypertarget{check-the-claims-then-authorize-their-use}{%
 \subsection{Check the claims, then authorize their
@@ -641,27 +625,29 @@ A checker outside the agent enforces these rules before quality review.
 It rejects substitution of organizational memory for observations and
 counts each root observation once. Further extractions can reveal more
 of the information in that root without adding another root
-{[}\protect\hyperlink{ref-Bara2026EpistemicSybil}{32}{]}. Distinct roots
+{[}\protect\hyperlink{ref-Bara2026EpistemicSybil}{37}{]}. Distinct roots
 need not be independent: shared sources, producers and causes still need
 review. A record without a named producer counts as dependent
-(Supplement S4 and S12.4).
+(Supplement S4).
 
 Independent quality review then examines the cited records directly,
 weighs contradicting evidence and alternative explanations, and checks
 attribution; when volume forces sampling, claims about named entities
 are still checked in full. Independence is a hypothesis, not a property
 of a model name: separate sessions may share errors through common
-weights {[}\protect\hyperlink{ref-Bara2026EpistemicSybil}{32}{]}, and E6
-and E8 measure whether review catches attacks and planted errors
-(Supplement S12.4).
+weights {[}\protect\hyperlink{ref-Bara2026EpistemicSybil}{37}{]}, and E6
+and E8 measure whether review catches attacks and planted errors.
 
 Normal release follows quality review. The release decision records the
 person, the exact version, the claims with the confidence stated for
 each, scope, expiry and reviewer findings, and preserves the
 assessment's uncertainty. Human release is itself exposed to automation
 bias and to the fall in detection when errors are rare
-{[}\protect\hyperlink{ref-ParasuramanManzey2010}{33},\protect\hyperlink{ref-Wolfe2005Rare}{34}{]}
-(Supplement S12.4).
+{[}\protect\hyperlink{ref-ParasuramanManzey2010}{38},\protect\hyperlink{ref-Wolfe2005Rare}{39}{]}.
+Review also limits capacity: at an assumed 30 minutes per draft, 20
+drafts a day need 10 hours of review; expired drafts are discarded, not
+released automatically, and E5 measures whether the agent's contribution
+justifies this work.
 
 Urgent containment has a narrower route. An authorized on-call human may
 approve a reversible action, such as a payout pause or API-key
@@ -670,31 +656,28 @@ not enter organizational memory this way. Reversible actions can still
 interrupt service, so outage-class actions require notification and a
 restoration path (Supplement S11.2).
 
-Human review also creates a capacity limit: at an assumed 30 minutes per
-draft, 20 drafts a day need 10 hours of review. Expired drafts are
-discarded, not released automatically, and E5 measures whether the
-agent's contribution justifies this work (Supplement S12.4).
-
 \hypertarget{protect-the-investigation-from-its-inputs}{%
 \subsection{Protect the investigation from its
 inputs}\label{protect-the-investigation-from-its-inputs}}
 
 Content the agent reads, such as storefront pages, refund evidence,
 retrieved documents and tool results, can carry injected instructions
-{[}\protect\hyperlink{ref-Greshake2023}{35}{]}. The architecture treats
+{[}\protect\hyperlink{ref-Greshake2023}{40}{]}. The architecture treats
 it as data with no authority: the gateway enforces task and tenant
 scope, least privilege, the allowed tools, query limits and
 outbound-traffic restrictions, which constrain action even if hostile
-input influences reasoning (Supplement S12.5).
+input influences reasoning.
 
 Approvals bind to the exact operation reviewed and proposed lessons stay
 outside organizational memory until tested and released (Supplement
-S11.3). The threat model has four attacker positions, up to an insider
-with release authority, whose false release or removal of a dependence
-link can be detected and limited but not prevented. A record rewritten
-in place passes every rule, so the store must prevent edits. One
-consequential attack produces a plausible but false benign explanation,
-which human release alone does not defeat (Supplement S12.5).
+S11.3). The threat model has four attacker positions: an external abuser
+who controls retrieved content, a merchant who also supplies decisions
+and refund evidence, a compromised operator, and an insider with
+approval or release authority, whose false release or removal of a
+dependence link can be detected and limited but not prevented. A record
+rewritten in place passes every rule, so the store must prevent edits.
+One consequential attack produces a plausible but false benign
+explanation, which human release alone does not defeat.
 
 Released benign assessments and exonerating lessons therefore expire on
 a fixed date, or earlier when their evidence or cluster membership
@@ -708,22 +691,20 @@ revisited after expiry or retraction.
 decisions}\label{interpreting-feedback-after-protective-decisions}}
 
 This section addresses RQ3 for the two feedback loops of Section 4.2
-that leave the case: protective feedback, which changes the platform and
-so the evidence available afterwards (Sections 7.1 and 7.2), and
-organizational-learning feedback (Section 7.3).
+that leave the case: protective feedback (Sections 7.1 and 7.2) and
+organizational learning (Section 7.3).
 
 \hypertarget{separate-delay-observability-and-report-truth}{%
 \subsection{Separate delay, observability and report
 truth}\label{separate-delay-observability-and-report-truth}}
 
 A control changes both activity and the evidence later available about
-it. The absence of a later outcome therefore cannot be interpreted
-without the decision that shaped its channel.
-
-C1 keeps three questions separate: \textbf{Could a report still arrive?
-Could this outcome occur under the decision taken? Is the report true?}
-Their answers can depend on one another. A report may be late and false,
-while a control may close one channel and leave another open.
+it, so the absence of a later outcome cannot be interpreted without the
+decision that shaped its channel. C1 keeps three questions separate:
+\textbf{Could a report still arrive? Could this outcome occur under the
+decision taken? Is the report true?} Their answers can depend on one
+another. A report may be late and false, while a control may close one
+channel and leave another open.
 
 \textbf{Delay: a report has not arrived yet.} A deployed payment-fraud
 system trains on user fraud reports that arrive after the transaction
@@ -733,8 +714,7 @@ separate a pending outcome from a negative after enough time
 negatives as final can reverse a comparison: Stripe's engineers rolled
 back a fraud model whose measured performance fell below the earlier
 model's as more fraud reports arrived
-{[}\protect\hyperlink{ref-Drapeau2026ScalingRadar}{36}{]} (Supplement
-S12.6).
+{[}\protect\hyperlink{ref-Drapeau2026ScalingRadar}{41}{]}.
 
 The records preserve arrival time, channel clocks and the evaluation's
 maturity choice. A late report may evaluate an earlier fixed prediction.
@@ -750,28 +730,27 @@ arrive.
 Network and bank rules set each channel's window, its clock-start event
 and whether it adjudicates a report's truth; on bank-debit rails, a
 dispute inside the no-questions window is honored without adjudication
-{[}\protect\hyperlink{ref-Stripe2026SEPADebit}{37},\protect\hyperlink{ref-Stripe2026ACHTerms}{38}{]}.
-These rules were read from Stripe's guides, not from the networks' own
-documents. Each channel record therefore names its rail, its clock-start
-event and whether it adjudicates truth, and records the decision's
-effect on it: closed, delayed, changed in meaning, none or unknown
-(Supplement S11.4 and S12.6).
+{[}\protect\hyperlink{ref-Stripe2026SEPADebit}{42},\protect\hyperlink{ref-Stripe2026ACHTerms}{43}{]}.
+These rules were read from Stripe's guides, not the networks' own
+documents, so each channel record names them and the decision's effect
+on the channel: closed, delayed, changed in meaning, none or unknown
+(Supplement S11.4).
 
 \textbf{Truth: the report may be wrong.} Bad-faith disputes and
 fabricated refund evidence can make the adversary a source of outcome
 labels
-{[}\protect\hyperlink{ref-Dhama2026Causal}{6},\protect\hyperlink{ref-Zhang2026Refund}{39}{]},
-and business-reported decisions that train a provider's models may carry
-that business's errors {[}\protect\hyperlink{ref-Stripe2026CAE}{40}{]}.
-Report type and source therefore stay attached to the label, and any
-judgment that it is false is a separate assessment with its own
-provenance (Supplement S12.6).
+{[}\protect\hyperlink{ref-Dhama2026Causal}{6},\protect\hyperlink{ref-Zhang2026Refund}{44}{]},
+and decisions a business reports back to a provider as feedback for its
+future risk assessments {[}\protect\hyperlink{ref-Stripe2026CAE}{45}{]}
+may carry that business's errors. Report type and source therefore stay
+attached to the label, and any judgment that it is false is a separate
+assessment with its own provenance.
 
 \textbf{What the records permit an evaluation to estimate.} An
 observational evaluation must define its target population, the
 decisions it compares and the outcome, then justify consistency,
 conditional exchangeability, overlap and no interference
-{[}\protect\hyperlink{ref-HernanRobins2020}{41}{]}. The records support
+{[}\protect\hyperlink{ref-HernanRobins2020}{46}{]}. The records support
 examining these assumptions; they do not validate an estimator or the
 bounds in theoretical payment models
 {[}\protect\hyperlink{ref-Dhama2026Causal}{6},\protect\hyperlink{ref-Dhama2026Limits}{7}{]}
@@ -782,19 +761,18 @@ comparison. With true resolved labels and no interference, if \emph{m}
 of \emph{n} attempts were blocked, and \emph{k} allowed attempts are
 known fraud and \emph{u} are unresolved, the share of these \emph{n}
 that would be fraud if allowed lies between \emph{k}/\emph{n} and
-(\emph{k} + \emph{m} + \emph{u})/\emph{n}.
-
-These assumptions are joint: allowed payments may receive chargebacks
-while blocked items receive investigator labels or complaints, and
-separate fields make the different delays visible, not independent.
+(\emph{k} + \emph{m} + \emph{u})/\emph{n}. These assumptions are joint:
+allowed payments may receive chargebacks while blocked items receive
+investigator labels or complaints, and separate fields make the
+different delays visible, not independent.
 
 \textbf{Attribution and resolution change measured ratios.} FTC
 complaints allege tactics that change measured ratios, such as spreading
 activity across accounts and refunding on pre-dispute alerts
-{[}\protect\hyperlink{ref-FTC2020FirstData}{42}--\protect\hyperlink{ref-FTC2025Paddle}{44}{]}.
+{[}\protect\hyperlink{ref-FTC2020FirstData}{47}--\protect\hyperlink{ref-FTC2025Paddle}{49}{]}.
 The records therefore link each report to its transaction and keep each
 alert and its resolution; a lower chargeback ratio after alert
-resolution does not establish less abuse (Supplement S12.6).
+resolution does not establish less abuse.
 
 \hypertarget{measure-control-errors-and-user-costs-separately}{%
 \subsection{Measure control errors and user costs
@@ -805,7 +783,7 @@ error rates cannot directly serve as probabilities that an individual
 platform decision is wrong. One study's false negative rates for
 identity-verification products are the share of genuine participants'
 attempts rejected, and it reports no fraud-detection result
-{[}\protect\hyperlink{ref-Fatima2024}{45}{]} (Supplement S12.7).
+{[}\protect\hyperlink{ref-Fatima2024}{50}{]}.
 
 The specification links a control decision to a correctness review where
 available and separately to population error estimates, each with its
@@ -813,13 +791,12 @@ version, cohort, outcome window, denominator, uncertainty and scope;
 evaluation weighs detection gain against legitimate-user cost. Unknown,
 not-assessed and failed-open states (a check that failed and let the
 activity proceed) remain distinct from low risk
-{[}\protect\hyperlink{ref-Stripe2026PAYG}{46}{]}.
+{[}\protect\hyperlink{ref-Stripe2026PAYG}{51}{]}.
 
 Controls need retesting as adversaries adapt
-{[}\protect\hyperlink{ref-Meltzer2025}{47}{]}, and test, replay and
+{[}\protect\hyperlink{ref-Meltzer2025}{52}{]}, and test, replay and
 emulation records are marked when created and kept out of production
-labels, intelligence and lessons unless authorized for evaluation
-(Supplement S12.7).
+labels, intelligence and lessons unless authorized for evaluation.
 
 \hypertarget{correct-conclusions-and-test-lessons-before-reuse}{%
 \subsection{Correct conclusions and test lessons before
@@ -830,17 +807,19 @@ the correction links to the original and repeats review and release. A
 reusable procedure becomes a proposed lesson that is tested against
 counterexamples, reviewed and released for a defined scope, and
 monitored. Because planted or mistaken entries can steer later work
-{[}\protect\hyperlink{ref-Dash2026}{48},\protect\hyperlink{ref-Xiong2026MemoryManagement}{49}{]},
+{[}\protect\hyperlink{ref-Dash2026}{53},\protect\hyperlink{ref-Xiong2026MemoryManagement}{54}{]},
 a validated lesson guides procedure and is never evidence that the
-suspected activity occurred in the current case (Supplement S12.7).
+suspected activity occurred in the current case.
 
 \hypertarget{hypothetical-investigations-and-public-cases}{%
 \section{Hypothetical investigations and public
 cases}\label{hypothetical-investigations-and-public-cases}}
 
 Two traces apply the specification to fixed hypothetical observations.
-Table 1 shows the records each requirement adds and their values in the
-traces; Supplement S6 gives each trace's reasoning and arithmetic.
+Table 1 shows the records each requirement adds and summarizes the 29
+cross-record rules: OR rules govern outcome records, IR rules
+investigation records, and \mbox{XR-01} joins them; Supplement S6 gives
+each trace's reasoning and arithmetic.
 
 \hypertarget{trace-a-an-exposed-key-and-a-changed-payout-destination}{%
 \subsection{Trace A: an exposed key and a changed payout
@@ -881,16 +860,16 @@ error out; it does not force one.
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3400}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3600}}@{}}
-\caption{\textbf{Records each requirement adds, with one rule and the
-traces' values.} Supplement S4.2 and S4.4 give the full schemas and all
-29 rules.}\tabularnewline
+\caption{\textbf{Records each requirement adds, and the cross-record
+rules in brief.} Supplement S4.2 and S4.4 give the full schemas and
+state each rule.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Requirement
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Records and an example rule
+Records
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-In the traces
+Rules
 \end{minipage} \\
 \midrule\noalign{}
 \endfirsthead
@@ -898,9 +877,9 @@ In the traces
 \begin{minipage}[b]{\linewidth}\raggedright
 Requirement
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Records and an example rule
+Records
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-In the traces
+Rules
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -909,26 +888,37 @@ In the traces
 C1: outcomes tied to decisions & OutcomeChannel (rail, window, clock
 start); ControlAction (effect on each channel: closed, delayed, changed,
 none or unknown); ChannelStateTransition; LabelEvent (occurred,
-reported, arrived, learned); LabelEventDecisionLink; ItemAttribution.
-\mbox{OR-12}: an absence matures only if the channel's window has ended,
-the channel stayed open without a gap and query access was full. & If
-Trace A's payout is blocked, its return channel is closed. Trace B links
-reports D001 and D002, recorded at account-X, to account D's
-transactions. \\
+reported, arrived, learned); LabelEventDecisionLink; ItemAttribution. &
+\mbox{OR-01} to \mbox{OR-03}: unique identifiers; cited records exist;
+corrections cite originals. \mbox{OR-04}, \mbox{OR-05}: report times in
+order; results state adjudication. \mbox{OR-06} to \mbox{OR-09}: one
+effect per channel; closures cite their decision; no report through a
+closed channel; link roles fit. \mbox{OR-10} to \mbox{OR-12}: readings
+use only what was learned by the read time; an absence matures only
+after a defined window ends with the channel open throughout and query
+access full. \mbox{OR-13}, \mbox{OR-14}: one live attribution per item;
+shared-attribute links are unverified. \\
 C2: coverage and learned time & QueryRun (requested and evaluated scope,
 as-of cutoff, source watermarks, known gaps, retention, sampling,
 limits, statuses); Observation (event interval, learned time, root
-observations). \mbox{IR-08}: an absence claim holds only if complete,
-empty runs that evaluated each named entity in each named source cover
-its interval. & Trace A's seven-day query returns two hours of history,
-so it is partial. The destination link, learned at +1 day, is outside
-the assessment frozen at +30 minutes. \\
+observations). & \mbox{IR-01}, \mbox{IR-02}: unique identifiers;
+references exist with allowed types. \mbox{IR-03} to \mbox{IR-06}: a
+gateway records coverage; evaluated scope lies within requested scope;
+statuses follow coverage; runs return only in-scope records learned by
+the cutoff. \mbox{IR-07}: a derived record is learned no earlier than
+its inputs and keeps their roots. \mbox{IR-08}: an absence claim needs
+complete, empty runs for each named entity and source. \mbox{IR-09},
+\mbox{IR-10}: support is observations about the claim's entities; a
+current-conduct claim cites current-period observations. \\
 C3: human release before reuse & DraftOutput (claims with supporting and
 contradicting records and query runs); ReleaseDecision (claims released,
-confidence, scope, expiry); ReleasedItem (context only); MemoryRead.
-\mbox{IR-12}: a conclusion enters memory only after a person releases
-that claim. & Trace B's earlier released assessment is context and adds
-no root observation. \\
+confidence, scope, expiry); ReleasedItem (context only); MemoryRead. &
+\mbox{IR-11}: a person releases the exact draft version without raising
+confidence. \mbox{IR-12}, \mbox{IR-13}: only released claims enter
+memory, read before expiry and only as context. \mbox{IR-14}: a record
+written while an agent output was open to its producer links to it.
+\mbox{XR-01}, joining C1 and C2: a claim relying on an unreported
+outcome cites a channel reading taken by the draft. \\
 \end{longtable}
 
 \endgroup
@@ -980,8 +970,8 @@ Which transactions do reports concern? 400 transactions, eight
 chargebacks; D001 and D002 recorded at account-X; two of 14 alert
 resolutions overlap. & Recording-account counts put D at 0/100; adding
 report flags gives 22/400. & Links restore D to 2/100 and remove double
-counting: chargebacks 8/400, the broader measure 20/400. Neither
-establishes fraud (C1). \\
+counting: chargebacks 8/400, chargebacks or alert resolutions 20/400.
+Neither establishes fraud (C1). \\
 Does an earlier released assessment of the same descriptor pattern
 corroborate the cluster finding? & The conclusion becomes support for
 itself. & It is context and adds no root observation (C3). \\
@@ -998,21 +988,27 @@ and investigator time.
 A platform that already logs decisions, payments and disputes can start
 with the records behind Table 2. Storage and query costs were measured
 only on synthetic data on one machine and do not estimate a platform's
-costs; reviewer time is not measured (Supplement S4.3, S4.4 and S12.8).
+costs; reviewer time is not measured (Supplement S4.3 and S4.4).
 
 \hypertarget{public-cases-two-replays-14-complaints-and-three-court-records}{%
 \subsection{Public cases: two replays, 14 complaints and three court
 records}\label{public-cases-two-replays-14-complaints-and-three-court-records}}
 
 Two FTC complaints were rebuilt as synthetic outcome records from the
-patterns and rates they allege, with illustrative monitoring rules and
-assumed volumes and delays (Supplement S10)
-{[}\protect\hyperlink{ref-FTC2020FirstData}{42},\protect\hyperlink{ref-FTC2019Allied}{43}{]}.
-Complaint content is allegation; the replays test record design, not
-detection. Padded sales look like clean payments, and accounts with no
-recorded shared attribute cannot be linked (Supplement S12.9).
+patterns and rates they allege, with illustrative monitoring rules
+{[}\protect\hyperlink{ref-FTC2020FirstData}{47},\protect\hyperlink{ref-FTC2019Allied}{48}{]}.
+The First Data rule flags 100 reports and 1.5 percent of captures in a
+30-day period, with a 120-day dispute window; the Allied Wallet rules
+flag 100 chargebacks and 1 percent of sales transactions a month, or
+fraud reports of \$75,000 or 1 percent of sales dollars. Verified links
+are assumed correct; volumes, ticket sizes, delays and fees are
+assumptions (Supplement S10). Complaint content is allegation; the
+replays test record design, not detection. Padded sales look like clean
+payments, and accounts with no recorded shared attribute cannot be
+linked.
 
-In the first replay, at the alleged 4 percent report rate, a view over
+In the first replay, at an assumed 4 percent report rate, half the
+alleged 8 percent combined chargeback-and-refund rate, a view over
 recorded links flags the eight related accounts from about 350 captures
 per account a period, where the account view needs about 2,500. The
 linked view tracks group size more than abuse: at a 1.75 percent rate it
@@ -1029,8 +1025,8 @@ follow from the chosen rules, rates and volumes (Supplement Figure
 S12.1). In 14 FTC pleadings against payment providers, filed from 2019
 to 2026 and found by full searches of two archives, coded by two
 language models (pooled kappa 0.60; 0.12 to 1.00 by tactic, undefined
-for one) with three more ruling on differences, no human coder, and
-agreed marks unchecked but one later corrected, the five tactics the
+for one) with three more ruling on differences and no human coder
+(agreed marks unchecked; one later corrected), the five tactics the
 records could expose if the needed data were recorded (split volume,
 front accounts, pooled accounts, outcome suppression and changed
 identity) are alleged in 5 to 12 and padding, which they cannot expose,
@@ -1038,10 +1034,10 @@ in 4; all 14 allege that a defendant saw warning signs and kept
 processing. An allegation does not show that a record would have exposed
 the conduct. Three court records, an appeals opinion and two receivers'
 reports
-{[}\protect\hyperlink{ref-EleventhCir2017Universal}{50}--\protect\hyperlink{ref-MaderaReceiver2020Report}{52}{]},
+{[}\protect\hyperlink{ref-EleventhCir2017Universal}{55}--\protect\hyperlink{ref-MaderaReceiver2020Report}{57}{]},
 describe most of those tactics and bound the claim: in each, a processor
 had the information or ran the conduct. The reports are not court
-findings, and one model read each record once (Supplement S12.9).
+findings, and one model read each record once.
 
 \hypertarget{what-ai-models-conclude-from-the-two-traces}{%
 \subsection{What AI models conclude from the two
@@ -1051,17 +1047,17 @@ Eight AI models from two vendors whose models also helped write this
 paper answered written versions of the traces, 30 sessions per model and
 condition (Supplement S8). The comparison records, modeled on what
 providers already document (Section 2.4), were written after the answer
-key and the first run's results had been read. Over 32 comparisons
-planned in advance (Fisher exact tests, Holm correction), errors were
-more frequent with these records than with the C1 to C3 records in 4 and
-less frequent in 2; 11 had errors but no shown difference, and 15 had no
-error in either condition, so they test nothing. One model's 13 unusable
-replies are excluded. Correcting over only the 17 pairs with errors
-would add a fifth favorable pair (adjusted p 0.021, not 0.0503). The key
-is not validated: both reversals concern a question an earlier visible
-burst also answers, and two favorable pairs score ``silence is weak
-evidence'' as an error where no reporting window exists. The models are
-not investigators (Supplement S12.14).
+key and first run's results were read, and two models were added after
+six models' results were read. Of 32 comparisons planned in advance
+(Fisher exact tests, Holm correction), errors were more frequent with
+these records than with the C1 to C3 records in 4 and less frequent in
+2; 11 showed no difference, and 15 had no errors in either condition.
+One model's 13 unusable replies are excluded; counted as no error, they
+add one pair each way. Correcting over only the 17 pairs with errors
+would make 8 pairs favorable, not 4. The key is not validated: both
+reversals concern a question an earlier visible burst also answers, and
+two favorable pairs score ``silence is weak evidence'' as an error where
+no reporting window exists. The models are not investigators.
 
 \hypertarget{evaluating-the-specification}{%
 \section{Evaluating the
@@ -1071,13 +1067,11 @@ specification}\label{evaluating-the-specification}}
 \subsection{Questions, comparisons and failure
 criteria}\label{questions-comparisons-and-failure-criteria}}
 
-The specification is worthwhile only if its added records and safeguards
-improve investigation enough to justify their cost. The plan separates
-the records from the agent: E3 and E9 test records without it, and E5
-tests its benefit (Table 3). E1, E3, E8 and E9 are confirmatory; the
-others are exploratory, and no confirmatory test isolates the field for
-false reports; E3 can pass on clustering alone, and no evaluation tests
-the urgent-containment route (Supplement S12.15).
+The plan separates the records from the agent: E3 and E9 test records
+without it, and E5 tests its benefit (Table 3). E1, E3, E8 and E9 are
+confirmatory; the others are exploratory, and no confirmatory test
+isolates the field for false reports; E3 can pass on clustering alone,
+and no evaluation tests the urgent-containment route.
 
 \begingroup\footnotesize
 
@@ -1122,8 +1116,8 @@ E8, release gate & Confirmatory & Does it catch planted wrong drafts,
 including drafts resting only on released items, at realistic volume and
 error prevalence, with reviewers unaware which are planted, and at what
 reviewer time? If the true rate is 0.1 percent, showing a rate below 1
-percent with 93 percent power needs 628 planted false exonerations: at 5
-percent of drafts, 12,560 drafts, or 628 days at 20 drafts a day. \\
+percent with 93 percent power needs 628 planted false exonerations:
+12,560 drafts at 5 percent, or 628 days at 20 a day. \\
 E9, channel states & Confirmatory & Do they reduce the absolute error of
 evaluation results against a mature holdout reference, compared with the
 best reading without them (each rail's standard window, blocked attempts
@@ -1141,7 +1135,7 @@ treatment of labels shaped by control decisions, and marked test
 records. No test measures the records' storage, query or access cost, so
 passing would not show that they justify it. E1, E5 and E8 study
 identifiable staff, and E8 requires a deception protocol; each needs
-ethics and privacy review before it starts (Supplement S7 and S12.15).
+ethics and privacy review before it starts (Supplement S7).
 
 \hypertarget{what-the-evidence-can-support}{%
 \subsection{What the evidence can
@@ -1149,16 +1143,13 @@ support}\label{what-the-evidence-can-support}}
 
 The weakest claims concern practice: the public cases show what was
 alleged or described, not how often, and no investigator has used the
-records.
-
-A crosswalk to MITRE's Fight Fraud Framework, version 1.3, whose working
-change log is marked draft, finds that 21 of its 110 in-scope techniques
-have no retained mechanism; fourteen of them are covered only by
-candidates outside the signal map (Supplement S2.2)
-{[}\protect\hyperlink{ref-MITRE2026F3}{53}{]}. The prior-work comparison
+records. A crosswalk to MITRE's Fight Fraud Framework, version 1.3,
+whose working change log is marked draft, finds that 21 of its 110
+in-scope techniques have no retained mechanism; fourteen of them are
+covered only by candidates outside the signal map (Supplement S2.2)
+{[}\protect\hyperlink{ref-MITRE2026F3}{58}{]}. The prior-work comparison
 supports the specified distinctions, not priority for their individual
-components, and several of the closest precedents are 2026 preprints
-(Supplement S12.15).
+components, and several of the closest precedents are 2026 preprints.
 
 \textbf{Rigor.} Rules and checkers were frozen before the second and
 third adversarial rounds. The complaint sheet was fixed before coding
@@ -1167,7 +1158,7 @@ before the full reading but after keyword searches, and the note for the
 second before its filings were read. External validity is the main
 limit: synthetic records, model-written tests, model coding and
 enforcement-selected cases. No payment system, account or private data
-was touched (Supplement S12.15).
+was touched.
 
 \hypertarget{conclusion}{%
 \section{Conclusion}\label{conclusion}}
@@ -1313,95 +1304,112 @@ Advertising, in: Proceedings of the 20th ACM SIGKDD International
 Conference on Knowledge Discovery and Data Mining, 2014: pp. 1097--1105.
 https://doi.org/\href{https://doi.org/10.1145/2623330.2623634}{10.1145/2623330.2623634}.}
 
-\leavevmode\vadjust pre{\hypertarget{ref-Solozobov2026DecisionTrace}{}}%
+\leavevmode\vadjust pre{\hypertarget{ref-Ngai2011Fraud}{}}%
 \CSLLeftMargin{{[}9{]} }%
+\CSLRightInline{E.W.T. Ngai, Y. Hu, Y.H. Wong, Y. Chen, X. Sun, The
+Application of Data Mining Techniques in Financial Fraud Detection: A
+Classification Framework and an Academic Review of Literature, Decision
+Support Systems 50 (2011) 559--569.
+https://doi.org/\href{https://doi.org/10.1016/j.dss.2010.08.006}{10.1016/j.dss.2010.08.006}.}
+
+\leavevmode\vadjust pre{\hypertarget{ref-VanVlasselaer2015APATE}{}}%
+\CSLLeftMargin{{[}10{]} }%
+\CSLRightInline{V. Van Vlasselaer, C. Bravo, O. Caelen, T. Eliassi-Rad,
+L. Akoglu, M. Snoeck, B. Baesens, APATE: A Novel Approach for Automated
+Credit Card Transaction Fraud Detection Using Network-Based Extensions,
+Decision Support Systems 75 (2015) 38--48.
+https://doi.org/\href{https://doi.org/10.1016/j.dss.2015.04.013}{10.1016/j.dss.2015.04.013}.}
+
+\leavevmode\vadjust pre{\hypertarget{ref-Solozobov2026DecisionTrace}{}}%
+\CSLLeftMargin{{[}11{]} }%
 \CSLRightInline{O. Solozobov, Decision Trace Schema for Governance
 Evidence in Real-Time Risk Systems, arXiv preprint 2604.09296v1 (2026).
 https://doi.org/\href{https://doi.org/10.48550/arXiv.2604.09296}{10.48550/arXiv.2604.09296}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Wu2026EvidenceCoverage}{}}%
-\CSLLeftMargin{{[}10{]} }%
+\CSLLeftMargin{{[}12{]} }%
 \CSLRightInline{M. Wu, L. Wang, Y. Zhang, J. Deng, Evidence Coverage for
 Intent-Bound Execution: Scope, Obligations, and Cutoff Reasoning, arXiv
 preprint 2610.01386v1 (2026).
 https://doi.org/\href{https://doi.org/10.48550/arXiv.2610.01386}{10.48550/arXiv.2610.01386}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Snodgrass1986Temporal}{}}%
-\CSLLeftMargin{{[}11{]} }%
+\CSLLeftMargin{{[}13{]} }%
 \CSLRightInline{R. Snodgrass, I. Ahn, Temporal Databases, Computer 19
 (1986) 35--42.
 https://doi.org/\href{https://doi.org/10.1109/MC.1986.1663327}{10.1109/MC.1986.1663327}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Wang2026TOKI}{}}%
-\CSLLeftMargin{{[}12{]} }%
+\CSLLeftMargin{{[}14{]} }%
 \CSLRightInline{Z. Wang, TOKI: A Bitemporal Operator Algebra for
 Contradiction Resolution in LLM-Agent Persistent Memory, arXiv preprint
 2606.06240v1 (2026).
 https://doi.org/\href{https://doi.org/10.48550/arXiv.2606.06240}{10.48550/arXiv.2606.06240}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Dan2026Anamnesis}{}}%
-\CSLLeftMargin{{[}13{]} }%
+\CSLLeftMargin{{[}15{]} }%
 \CSLRightInline{A. Dan, Anamnesis: An Authority-Preserving Runtime
 Contract for Persistent AI Memory, Zenodo preprint (2026).
 https://doi.org/\href{https://doi.org/10.5281/zenodo.22118090}{10.5281/zenodo.22118090}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Razniewski2011Completeness}{}}%
-\CSLLeftMargin{{[}14{]} }%
+\CSLLeftMargin{{[}16{]} }%
 \CSLRightInline{S. Razniewski, W. Nutt, Completeness of Queries over
 Incomplete Databases, Proc. VLDB Endow. 4 (2011) 749--760.
 https://doi.org/\href{https://doi.org/10.14778/3402707.3402715}{10.14778/3402707.3402715}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-W3C2013PROVDM}{}}%
-\CSLLeftMargin{{[}15{]} }%
+\CSLLeftMargin{{[}17{]} }%
 \CSLRightInline{L. Moreau, P. Missier, eds., PROV-DM: The PROV data
 model, World Wide Web Consortium, 2013.
 \url{https://www.w3.org/TR/2013/REC-prov-dm-20130430/} (accessed October
 19, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-OASIS2021STIX}{}}%
-\CSLLeftMargin{{[}16{]} }%
+\CSLLeftMargin{{[}18{]} }%
 \CSLRightInline{B. Jordan, R. Piazza, T. Darley, eds., STIX Version 2.1,
 OASIS, 2021.
 \url{https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html}
 (accessed October 19, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-ODNI2015ICD203}{}}%
-\CSLLeftMargin{{[}17{]} }%
+\CSLLeftMargin{{[}19{]} }%
 \CSLRightInline{Intelligence Community Directive 203: Analytic
 Standards, Office of the Director of National Intelligence, 2015.
 \url{https://archive.dni.gov/files/documents/ICD/ICD-203.pdf} (accessed
 October 19, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Dai2026Hearsay}{}}%
-\CSLLeftMargin{{[}18{]} }%
+\CSLLeftMargin{{[}20{]} }%
 \CSLRightInline{J. Dai, Z. Yang, P. Shao, K. Ng, Z. Liu, C. Ju, Y. He,
 B. Hu, Hearsay: Can an Auditor Trust the Record a Deployed Agent Harness
 Writes?, arXiv preprint 2609.32495v1 (2026).
 https://doi.org/\href{https://doi.org/10.48550/arXiv.2609.32495}{10.48550/arXiv.2609.32495}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Doyle1979TMS}{}}%
-\CSLLeftMargin{{[}19{]} }%
+\CSLLeftMargin{{[}21{]} }%
 \CSLRightInline{J. Doyle, A Truth Maintenance System, Artif. Intell. 12
 (1979) 231--272.
 https://doi.org/\href{https://doi.org/10.1016/0004-3702(79)90008-0}{10.1016/0004-3702(79)90008-0}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Sumers2024CoALA}{}}%
-\CSLLeftMargin{{[}20{]} }%
+\CSLLeftMargin{{[}22{]} }%
 \CSLRightInline{T.R. Sumers, S. Yao, K. Narasimhan, T.L. Griffiths,
 Cognitive Architectures for Language Agents, Trans. Mach. Learn. Res.
 (2024). \url{https://arxiv.org/abs/2309.02427v3} (accessed October 21,
 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Wang2026AgentTraces}{}}%
-\CSLLeftMargin{{[}21{]} }%
+\CSLLeftMargin{{[}23{]} }%
 \CSLRightInline{Y. Wang, J. Zhang, Z. Wu, T. Cai, Z. Liu, Z. Sun, M.
-Dong, M. Zheng, Y. Duan, X. Yin, Y. Zhu, From Agent Traces to Trust: A
-Survey of Evidence Tracing and Execution Provenance in LLM Agents, arXiv
-preprint 2606.04990v5 (2026).
-https://doi.org/\href{https://doi.org/10.48550/arXiv.2606.04990}{10.48550/arXiv.2606.04990}.}
+Zheng, M. Dong, Y.-X. Qiu, X. Yin, Y. Zhu, From Agent Traces to Trust: A
+Survey of Evidence Tracing and Execution Provenance in LLM Agents,
+Transactions on Machine Learning Research (2026).
+\url{https://openreview.net/forum?id=iwYk6keMAM} (accessed December 8,
+2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Qi2026GovMem}{}}%
-\CSLLeftMargin{{[}22{]} }%
+\CSLLeftMargin{{[}24{]} }%
 \CSLRightInline{Y. Qi, X. Xu, Y. Li, When Not to Write Memory: Governing
 False Promotion from Correlated Agent Traces, in: 2026 6th International
 Conference on Machine Learning and Intelligent Systems Engineering
@@ -1409,61 +1417,82 @@ Conference on Machine Learning and Intelligent Systems Engineering
 https://doi.org/\href{https://doi.org/10.1109/MLISE70044.2026.11607557}{10.1109/MLISE70044.2026.11607557}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Brown2026Quipu}{}}%
-\CSLLeftMargin{{[}23{]} }%
+\CSLLeftMargin{{[}25{]} }%
 \CSLRightInline{S. Brown, Quipu: A Governed Bitemporal Knowledge Graph
 Store, arXiv preprint 2608.16813v1 (2026).
 https://doi.org/\href{https://doi.org/10.48550/arXiv.2608.16813}{10.48550/arXiv.2608.16813}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Akhtar2026Contestable}{}}%
-\CSLLeftMargin{{[}24{]} }%
+\CSLLeftMargin{{[}26{]} }%
 \CSLRightInline{H. Akhtar, B. Freeman, Contestable Agents for Data
 Governance: Recording Human Stewardship of AI-Generated Metadata Across
 Structured and Unstructured Systems, arXiv preprint 2610.31553v1 (2026).
 https://doi.org/\href{https://doi.org/10.48550/arXiv.2610.31553}{10.48550/arXiv.2610.31553}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Adyen2026RiskMonitoring}{}}%
-\CSLLeftMargin{{[}25{]} }%
+\CSLLeftMargin{{[}27{]} }%
 \CSLRightInline{Adyen, Monitor risk performance, Adyen documentation,
 2026.
 \url{https://docs.adyen.com/risk-management/dispute-and-fraud-monitoring}
 (accessed October 26, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Stripe2026DisputeAnalytics}{}}%
-\CSLLeftMargin{{[}26{]} }%
+\CSLLeftMargin{{[}28{]} }%
 \CSLRightInline{Stripe, Disputes analytics, Stripe documentation, 2026.
 \url{https://docs.stripe.com/payments/analytics/disputes} (accessed
 October 26, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Stripe2026SigmaRun}{}}%
-\CSLLeftMargin{{[}27{]} }%
+\CSLLeftMargin{{[}29{]} }%
 \CSLRightInline{Stripe, The Scheduled Query object, Stripe
 documentation, 2026.
 \url{https://docs.stripe.com/api/sigma/scheduled_queries/object}
 (accessed October 26, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Solozobov2026Synthesis}{}}%
-\CSLLeftMargin{{[}28{]} }%
+\CSLLeftMargin{{[}30{]} }%
 \CSLRightInline{O. Solozobov, Governed Auditable Decisioning Under
 Uncertainty: Synthesis and Agentic Extension, arXiv preprint
 2604.19112v2 (2026).
 https://doi.org/\href{https://doi.org/10.48550/arXiv.2604.19112}{10.48550/arXiv.2604.19112}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Tan2026SRFraud}{}}%
-\CSLLeftMargin{{[}29{]} }%
+\CSLLeftMargin{{[}31{]} }%
 \CSLRightInline{X. Tan, Y. Ma, X. Zhang, SR-Fraud: An Outcome-Supervised
 Reflective LLM Agent Framework for Non-Stationary Payment Fraud
 Detection, arXiv preprint 2609.27287v1 (2026).
 https://doi.org/\href{https://doi.org/10.48550/arXiv.2609.27287}{10.48550/arXiv.2609.27287}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Sharma2026AuditableFraud}{}}%
-\CSLLeftMargin{{[}30{]} }%
+\CSLLeftMargin{{[}32{]} }%
 \CSLRightInline{R. Sharma, Toward Auditable Fraud Detection: Combining
 Graph Features, Model Explanations, and Agentic Case Investigation,
 arXiv preprint 2607.19266v1 (2026).
 https://doi.org/\href{https://doi.org/10.48550/arXiv.2607.19266}{10.48550/arXiv.2607.19266}.}
 
+\leavevmode\vadjust pre{\hypertarget{ref-Hevner2004Design}{}}%
+\CSLLeftMargin{{[}33{]} }%
+\CSLRightInline{A.R. Hevner, S.T. March, J. Park, S. Ram, Design Science
+in Information Systems Research, MIS Quarterly 28 (2004) 75--105.
+https://doi.org/\href{https://doi.org/10.2307/25148625}{10.2307/25148625}.}
+
+\leavevmode\vadjust pre{\hypertarget{ref-Peffers2007DSRM}{}}%
+\CSLLeftMargin{{[}34{]} }%
+\CSLRightInline{K. Peffers, T. Tuunanen, M.A. Rothenberger, S.
+Chatterjee, A Design Science Research Methodology for Information
+Systems Research, Journal of Management Information Systems 24 (2007)
+45--77.
+https://doi.org/\href{https://doi.org/10.2753/MIS0742-1222240302}{10.2753/MIS0742-1222240302}.}
+
+\leavevmode\vadjust pre{\hypertarget{ref-Venable2016FEDS}{}}%
+\CSLLeftMargin{{[}35{]} }%
+\CSLRightInline{J. Venable, J. Pries-Heje, R. Baskerville, FEDS: A
+Framework for Evaluation in Design Science Research, European Journal of
+Information Systems 25 (2016) 77--89.
+https://doi.org/\href{https://doi.org/10.1057/ejis.2014.36}{10.1057/ejis.2014.36}.}
+
 \leavevmode\vadjust pre{\hypertarget{ref-Liu2018GEM}{}}%
-\CSLLeftMargin{{[}31{]} }%
+\CSLLeftMargin{{[}36{]} }%
 \CSLRightInline{Z. Liu, C. Chen, X. Yang, J. Zhou, X. Li, L. Song,
 Heterogeneous Graph Neural Networks for Malicious Account Detection, in:
 Proceedings of the 27th ACM International Conference on Information and
@@ -1471,26 +1500,26 @@ Knowledge Management, 2018: pp. 2077--2085.
 https://doi.org/\href{https://doi.org/10.1145/3269206.3272010}{10.1145/3269206.3272010}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Bara2026EpistemicSybil}{}}%
-\CSLLeftMargin{{[}32{]} }%
+\CSLLeftMargin{{[}37{]} }%
 \CSLRightInline{M. Bara, Epistemic Sybil Resistance: Multiplying AI
 Agents Without Multiplying Evidence, arXiv preprint 2609.01873v1 (2026).
 https://doi.org/\href{https://doi.org/10.48550/arXiv.2609.01873}{10.48550/arXiv.2609.01873}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-ParasuramanManzey2010}{}}%
-\CSLLeftMargin{{[}33{]} }%
+\CSLLeftMargin{{[}38{]} }%
 \CSLRightInline{R. Parasuraman, D.H. Manzey, Complacency and Bias in
 Human Use of Automation: An Attentional Integration, Hum. Factors 52
 (2010) 381--410.
 https://doi.org/\href{https://doi.org/10.1177/0018720810376055}{10.1177/0018720810376055}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Wolfe2005Rare}{}}%
-\CSLLeftMargin{{[}34{]} }%
+\CSLLeftMargin{{[}39{]} }%
 \CSLRightInline{J.M. Wolfe, T.S. Horowitz, N.M. Kenner, Rare Items Often
 Missed in Visual Searches, Nature 435 (2005) 439--440.
 https://doi.org/\href{https://doi.org/10.1038/435439a}{10.1038/435439a}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Greshake2023}{}}%
-\CSLLeftMargin{{[}35{]} }%
+\CSLLeftMargin{{[}40{]} }%
 \CSLRightInline{K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T.
 Holz, M. Fritz, Not What You've Signed Up For: Compromising Real-World
 LLM-Integrated Applications with Indirect Prompt Injection, in:
@@ -1499,45 +1528,45 @@ Security, 2023: pp. 79--90.
 https://doi.org/\href{https://doi.org/10.1145/3605764.3623985}{10.1145/3605764.3623985}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Drapeau2026ScalingRadar}{}}%
-\CSLLeftMargin{{[}36{]} }%
+\CSLLeftMargin{{[}41{]} }%
 \CSLRightInline{R. Drapeau, S. Samant, Scaling Radar: Fighting fraud
 with agent-assisted machine learning, Stripe developer blog, 2026.
 \url{https://stripe.dev/blog/scaling-radar-fighting-fraud-with-agent-assisted-machine-learning}
 (accessed October 26, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Stripe2026SEPADebit}{}}%
-\CSLLeftMargin{{[}37{]} }%
+\CSLLeftMargin{{[}42{]} }%
 \CSLRightInline{Stripe, SEPA Direct Debit payments, Stripe
 documentation, 2026. \url{https://docs.stripe.com/payments/sepa-debit}
 (accessed October 25, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Stripe2026ACHTerms}{}}%
-\CSLLeftMargin{{[}38{]} }%
+\CSLLeftMargin{{[}43{]} }%
 \CSLRightInline{Stripe, ACH Payment Terms, Stripe Legal, 2026.
 \url{https://stripe.com/legal/ACH} (accessed October 25, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Zhang2026Refund}{}}%
-\CSLLeftMargin{{[}39{]} }%
+\CSLLeftMargin{{[}44{]} }%
 \CSLRightInline{S. Zhang, E. He, X. Zhan, S. He, R. Xiao, X. Yi, H. Li,
 Generative AI-Enabled Refund Fraud in Chinese E-Commerce: Investigation
 on Merchants and Platform Workers, arXiv preprint 2606.03215v1 (2026).
 https://doi.org/\href{https://doi.org/10.48550/arXiv.2606.03215}{10.48550/arXiv.2606.03215}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Stripe2026CAE}{}}%
-\CSLLeftMargin{{[}40{]} }%
+\CSLLeftMargin{{[}45{]} }%
 \CSLRightInline{Stripe, Customer account evaluations, Stripe
 documentation, 2026.
 \url{https://docs.stripe.com/radar/customer-account-evaluations}
-(accessed October 19, 2026).}
+(accessed December 2, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-HernanRobins2020}{}}%
-\CSLLeftMargin{{[}41{]} }%
+\CSLLeftMargin{{[}46{]} }%
 \CSLRightInline{M.A. Hernán, J.M. Robins, Causal Inference: What If,
 Chapman \& Hall/CRC, Boca Raton, 2020.
 \url{https://miguelhernan.org/whatifbook} (accessed October 22, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-FTC2020FirstData}{}}%
-\CSLLeftMargin{{[}42{]} }%
+\CSLLeftMargin{{[}47{]} }%
 \CSLRightInline{Federal Trade Commission, FTC v. First Data Merchant
 Services LLC, No. 1:20-cv-03867 (S.D.N.Y.), Complaint, ECF 1, US
 District Court, Southern District of New York, 2020.
@@ -1545,7 +1574,7 @@ District Court, Southern District of New York, 2020.
 (accessed October 22, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-FTC2019Allied}{}}%
-\CSLLeftMargin{{[}43{]} }%
+\CSLLeftMargin{{[}48{]} }%
 \CSLRightInline{Federal Trade Commission, FTC v. AlliedWallet, Inc., No.
 2:19-cv-04355 (C.D. Cal.), Complaint, ECF 24, US District Court, Central
 District of California, 2019.
@@ -1553,7 +1582,7 @@ District of California, 2019.
 (accessed October 21, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-FTC2025Paddle}{}}%
-\CSLLeftMargin{{[}44{]} }%
+\CSLLeftMargin{{[}49{]} }%
 \CSLRightInline{Federal Trade Commission, FTC v. Paddle.com Market
 Limited, No. 1:25-cv-01886 (D.D.C.), Complaint, ECF 1, US District
 Court, District of Columbia, 2025.
@@ -1561,7 +1590,7 @@ Court, District of Columbia, 2025.
 (accessed October 21, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Fatima2024}{}}%
-\CSLLeftMargin{{[}45{]} }%
+\CSLLeftMargin{{[}50{]} }%
 \CSLRightInline{K. Fatima, M. Schuckers, G. Cruz-Ortiz, D. Hou, S.
 Purnapatra, T. Andrews, A. Neupane, B. Marshall, S. Schuckers, A
 Large-Scale Study of Performance and Equity of Commercial Remote
@@ -1570,28 +1599,28 @@ International Joint Conference on Biometrics, 2024: pp. 1--8.
 https://doi.org/\href{https://doi.org/10.1109/IJCB62174.2024.10744432}{10.1109/IJCB62174.2024.10744432}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Stripe2026PAYG}{}}%
-\CSLLeftMargin{{[}46{]} }%
+\CSLLeftMargin{{[}51{]} }%
 \CSLRightInline{Stripe, Pay-as-you-go abuse evaluation, Stripe
 documentation, 2026.
 \url{https://docs.stripe.com/radar/pay-as-you-go-abuse} (accessed
 October 19, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Meltzer2025}{}}%
-\CSLLeftMargin{{[}47{]} }%
+\CSLLeftMargin{{[}52{]} }%
 \CSLRightInline{J. Meltzer, V. Chadalapaka, How Stripe Radar responded
 to a new wave of card testing, Stripe blog, 2025.
 \url{https://stripe.com/blog/how-stripe-radar-responded-to-a-new-wave-of-card-testing}
 (accessed October 21, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Dash2026}{}}%
-\CSLLeftMargin{{[}48{]} }%
+\CSLLeftMargin{{[}53{]} }%
 \CSLRightInline{P. Dash, T. Ge, A. Jain, T. Shah, Z. Shang, From
 Untrusted Input to Trusted Memory: A Systematic Study of Memory
 Poisoning Attacks in LLM Agents, arXiv preprint 2606.04329v2 (2026).
 https://doi.org/\href{https://doi.org/10.48550/arXiv.2606.04329}{10.48550/arXiv.2606.04329}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-Xiong2026MemoryManagement}{}}%
-\CSLLeftMargin{{[}49{]} }%
+\CSLLeftMargin{{[}54{]} }%
 \CSLRightInline{Z. Xiong, Y. Lin, W. Xie, P. He, Z. Liu, J. Tang, H.
 Lakkaraju, Z. Xiang, How Memory Management Impacts LLM Agents: An
 Empirical Study of Experience-Following Behavior, in: Proceedings of the
@@ -1601,7 +1630,7 @@ Empirical Study of Experience-Following Behavior, in: Proceedings of the
 https://doi.org/\href{https://doi.org/10.18653/v1/2026.acl-long.27}{10.18653/v1/2026.acl-long.27}.}
 
 \leavevmode\vadjust pre{\hypertarget{ref-EleventhCir2017Universal}{}}%
-\CSLLeftMargin{{[}50{]} }%
+\CSLLeftMargin{{[}55{]} }%
 \CSLRightInline{US Court of Appeals for the Eleventh Circuit, FTC v. WV
 Universal Management, LLC, No. 16-17727, 877 F.3d 1234 (11th Cir.),
 2017.
@@ -1609,7 +1638,7 @@ Universal Management, LLC, No. 16-17727, 877 F.3d 1234 (11th Cir.),
 (accessed November 22, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-ApexReceiver2018Report}{}}%
-\CSLLeftMargin{{[}51{]} }%
+\CSLLeftMargin{{[}56{]} }%
 \CSLRightInline{Temporary Receiver for Apex Capital Group, LLC,
 Preliminary report of temporary receiver. ECF 31, FTC v. Apex Capital
 Group, LLC, No. 2:18-cv-09573 (C.D. Cal.), US District Court, Central
@@ -1618,7 +1647,7 @@ District of California, 2018.
 (accessed November 22, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-MaderaReceiver2020Report}{}}%
-\CSLLeftMargin{{[}52{]} }%
+\CSLLeftMargin{{[}57{]} }%
 \CSLRightInline{Temporary Receiver for Madera Merchant Services, LLC and
 B \& P Enterprises, LLC, Receiver's interim report. ECF 34, FTC and
 State of Ohio v. Madera Merchant Services, LLC, No. 3:19-cv-00195 (W.D.
@@ -1627,7 +1656,7 @@ Tex.), US District Court, Western District of Texas, 2020.
 (accessed November 22, 2026).}
 
 \leavevmode\vadjust pre{\hypertarget{ref-MITRE2026F3}{}}%
-\CSLLeftMargin{{[}53{]} }%
+\CSLLeftMargin{{[}58{]} }%
 \CSLRightInline{MITRE Center for Threat-Informed Defense, Fight Fraud
 Framework (F3), version 1.3, GitHub, 2026.
 \url{https://github.com/center-for-threat-informed-defense/fight-fraud-framework/tree/d264474}
