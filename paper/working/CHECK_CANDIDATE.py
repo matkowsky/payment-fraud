@@ -55,10 +55,10 @@ public = collections.Counter('partial' if x['public_representation_label'].start
 assert public == {'partial': 32, 'na': 32, 'unlocated': 7}, public
 
 # Citations, references and numbering
-# All 135 works are cited across the manuscript and supplement pair; each generated bibliography lists the works its text cites.
+# All 140 works are cited across the manuscript and supplement pair; each generated bibliography lists the works its text cites.
 mkeys = set(re.findall(r'(?<!\w)@([\w]+)', body)); skeys = set(re.findall(r'(?<!\w)@([\w]+)', sbody)); refkeys = {x['id'] for x in r}
 keys = mkeys | skeys
-assert len(keys) == 135 and keys == refkeys, sorted(refkeys ^ keys)
+assert len(keys) == 140 and keys == refkeys, sorted(refkeys ^ keys)
 # The prose that states the count must follow it
 assert f'all {len(keys)} works are cited across the pair' in (B / 'REPRODUCE.md').read_text(encoding='utf-8')
 assert f'supported claim for each of the {len(keys)} cited works' in sbody
@@ -454,7 +454,7 @@ assert '21 of its 110 in-scope techniques have no retained mechanism' in body
 result = {'signals': 71, 'families': 12, 'pairs': 163, 'explicit_inference_pairs': 9, 'lineage': 'valid and acyclic',
           'source_directory': 61, 'source_join_rows': 126, 'allocation': dict(counts),
           'posting_priority': {'candidates': 24, 'tier1': 26, 'tier1_with_posting_topic': 23, 'their_links': 65}, 'functions': 24,
-          'public_counterparts': dict(public), 'cited_works': 135, 'cited_in_manuscript': len(mkeys), 'cited_in_supplement': len(skeys), 'tables': 3, 'figures': 1,
+          'public_counterparts': dict(public), 'cited_works': 140, 'cited_in_manuscript': len(mkeys), 'cited_in_supplement': len(skeys), 'tables': 3, 'figures': 1,
           'synthetic': {'transactions': 400, 'chargebacks': 8, 'alerts': 14, 'overlap': 2, 'union': 20,
                         'chargeback_ratio': .02, 'broader_report_ratio': .05, 'undeduplicated_sum_rejected': .055,
                         'D_by_recording_account': by_recording['D'], 'D_by_transaction_attribution': by_attribution['D'],
