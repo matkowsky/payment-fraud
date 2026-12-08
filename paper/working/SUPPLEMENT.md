@@ -8,7 +8,7 @@ This supplement accompanies the [manuscript](MANUSCRIPT.md). S1 and S2 explain t
 
 ## S1. Sources and comparisons
 
-[Source notes](SUPPLEMENT/S1_CITED_SOURCE_NOTES.csv) identify the version, supporting passages, publication status and supported claim for each of the 140 cited works. The [requirements matrix](SUPPLEMENT/S1_REQUIREMENTS_MATRIX.csv) compares 50 sources against C1 to C3. It codes two parts of C1 and C2 and three of C3: an outcome linked to its decision, and late, unobservable and false reports kept apart (C1); query coverage and learned time (C2); typed separation of observations, inferences and memory, a human principal before reuse, and links from records an agent output informed back to that output (C3). E means explicit support, P partial or adjacent support, and a dot means the cited material does not establish the requirement. The `payment_setting` column records yes for a payment or payment-fraud setting, P for a setting partly in payments or adjacent to payment fraud, and no otherwise. It marks two cyber threat intelligence sources, STIX 2.1 and Hettema’s belief-revision paper, as cyber; other security and threat-intelligence sources are coded no. The source notes link to the matrix by citation key, and their inspection dates are in UTC.
+[Source notes](SUPPLEMENT/S1_CITED_SOURCE_NOTES.csv) identify the version, supporting passages, publication status and supported claim for each of the 151 cited works. The [requirements matrix](SUPPLEMENT/S1_REQUIREMENTS_MATRIX.csv) compares 50 sources against C1 to C3. It codes two parts of C1 and C2 and three of C3: an outcome linked to its decision, and late, unobservable and false reports kept apart (C1); query coverage and learned time (C2); typed separation of observations, inferences and memory, a human principal before reuse, and links from records an agent output informed back to that output (C3). E means explicit support, P partial or adjacent support, and a dot means the cited material does not establish the requirement. The `payment_setting` column records yes for a payment or payment-fraud setting, P for a setting partly in payments or adjacent to payment fraud, and no otherwise. It marks two cyber threat intelligence sources, STIX 2.1 and Hettema’s belief-revision paper, as cyber; other security and threat-intelligence sources are coded no. The source notes link to the matrix by citation key, and their inspection dates are in UTC.
 
 [Stage coverage](SUPPLEMENT/S1_STAGE_COVERAGE.csv) supplies the source-level codes behind Table S1.1. Source notes record bibliographic and access issues separately from claims about a method.
 
@@ -108,7 +108,7 @@ SIG-44, SIG-45 and SIG-46 apply across mechanisms. They record technique-catalog
 
 Each input ID for the 24 derived features names another signal in the inventory. No feature depends, directly or indirectly, on itself. For example, SIG-24 uses SIG-27 to enumerate its eligible transaction cohort, including completed payments with no report. The separate chargeback-or-alert-resolution measure also uses SIG-25. Keeping these inputs explicit makes the denominator and the distinction between measures inspectable.
 
-The [source directory](SUPPLEMENT/S3_SOURCE_DIRECTORY.csv) identifies 61 design sources. Of these, 27 are not among the 140 cited works and have no S1 source note. Each source was read in full in October 2026. Later reads are dated in the row. For one, a vendor blog post (L112), the cited passages were read verbatim and the other paragraphs only as a close paraphrase. One FTC complaint (L127) was first read in part on 21 October; a complete copy was read on 29 October. The directory records each source’s type, the depth of the read, with qualifiers such as the version read or pages not read, the access date and the scope. Where only a preprint or an author copy was read, the row says so. [Mechanism/source joins](SUPPLEMENT/S3_MAPPING_SOURCE_JOINS.csv) supply 126 links, each with its source identifier, recorded depth and scope limit. These records preserve the premises behind the mappings, including limits on transferring evidence from another setting.
+The [source directory](SUPPLEMENT/S3_SOURCE_DIRECTORY.csv) identifies 61 design sources. Of these, 27 are not among the 151 cited works and have no S1 source note. Each source was read in full in October 2026. Later reads are dated in the row. For one, a vendor blog post (L112), the cited passages were read verbatim and the other paragraphs only as a close paraphrase. One FTC complaint (L127) was first read in part on 21 October; a complete copy was read on 29 October. The directory records each source’s type, the depth of the read, with qualifiers such as the version read or pages not read, the access date and the scope. Where only a preprint or an author copy was read, the row says so. [Mechanism/source joins](SUPPLEMENT/S3_MAPPING_SOURCE_JOINS.csv) supply 126 links, each with its source identifier, recorded depth and scope limit. These records preserve the premises behind the mappings, including limits on transferring evidence from another setting.
 
 The public-counterpart classification asks whether a pinned schema contains an object, field or event that supplies part of the required observation. Of the 71 signals, 32 have partial counterparts. The question does not apply to 32: 24 derived features, seven external-knowledge signals and one provenance signal. A keyword search of the three files identified no counterpart for seven, including request context, identity-capture session context and several agent observations. That absence is bounded by the terms searched. S5 gives the exact locators and explains the limits of partial counterparts; the inventory records each signal’s classification.
 
@@ -1018,7 +1018,7 @@ The focused search and author-assigned mappings do not establish exhaustive cove
 
 **Question.** In public FTC complaints against payment processors, how often is each tactic alleged that keeps abuse out of outcome monitoring, and does a record in the specification bear on it? The count covers allegations. It does not measure how often the tactics occur on any platform, and it does not test detection. The protocol was fixed before any complaint was coded. Its [README](tools/complaint_audit/README.md) records each later change with its date, and the same folder holds the case list, the sheet, both coders’ sheets, every ruling and the scripts.
 
-**Cases.** The unit is the earliest FTC pleading, filed from 1 January 2019 to 16 November 2026, that charges a defendant over payments it processed, or merchant accounts it opened or arranged, for other sellers alleged to have harmed consumers. Sellers charged over their own sales are out of scope. Three sources were searched in full: a text search of CourtListener’s RECAP archive, and the FTC Legal Library’s case list by topic and by keyword. Each of the 256 candidate records was marked in or out, with a reason, before any complaint was read for coding ([CASES.csv](tools/complaint_audit/CASES.csv)). Twenty-four are in scope and make 14 complaints, from Allied Wallet in May 2019 to Humboldt Merchant Services in September 2026 ([UNITS.csv](tools/complaint_audit/UNITS.csv)).
+**Cases.** The unit is the earliest FTC pleading, filed from 1 January 2019 to 16 November 2026, that charges a defendant over payments it processed, or merchant accounts it opened or arranged, for other sellers alleged to have harmed consumers. Sellers charged over their own sales are out of scope. Three sources were searched in full: a text search of CourtListener’s RECAP archive, and the FTC Legal Library’s case list by topic and by keyword. Each of the 256 candidate records was marked in or out, with a reason, before any complaint was read for coding ([CASES.csv](tools/complaint_audit/CASES.csv)). Twenty-four are in scope and make 14 complaints, from Allied Wallet in May 2019 to Humboldt Merchant Services in September 2026 \[[16](#ref-FTC2020FirstData)–[18](#ref-FTC2019Allied),[110](#ref-FTC2019Apex)–[120](#ref-FTC2026Humboldt)\] ([UNITS.csv](tools/complaint_audit/UNITS.csv)).
 
 **Coding.** The [sheet](tools/complaint_audit/SHEET.md) has seven tactics, four context items and one open field. The protocol also fixed what each tactic means for the records (Table S10.1, second column). Two language models coded all 14 complaints separately: Claude Opus 5.5 (Anthropic) and OpenAI’s GPT-6 Astra Pro. Each sheet reports every page read, so no mark is unavailable. The author ran the second coder in a new session with only the packets, which were committed beforehand. The first sheet was fixed before the second arrived and was not published until then. A script checked each sheet’s form and that every cited paragraph exists; it sent one field of the second sheet back to its coder.
 
@@ -1048,11 +1048,11 @@ The focused search and author-assigned mappings do not establish exhaustive cove
 
 ### S10.2 One litigated case and the processor’s draft report
 
-**Why it is here.** S10 and S10.1 rest on allegations. One earlier FTC case against a processor ended in summary judgment, and the processor appealed only the remedy: FTC v. WV Universal Management, LLC, 877 F.3d 1234 (11th Cir. 2017) \[[110](#ref-EleventhCir2017Universal)\]. The opinion takes its facts from the district court’s summary judgment order and notes that neither party disputed them. The case was filed in 2012, before the count’s window, and was not coded.
+**Why it is here.** S10 and S10.1 rest on allegations. One earlier FTC case against a processor ended in summary judgment, and the processor appealed only the remedy: FTC v. WV Universal Management, LLC, 877 F.3d 1234 (11th Cir. 2017) \[[121](#ref-EleventhCir2017Universal)\]. The opinion takes its facts from the district court’s summary judgment order and notes that neither party disputed them. The case was filed in 2012, before the count’s window, and was not coded.
 
 **What the opinion states.** The processor’s president personally reviewed the merchant applications one sales agent brought in. He approved a telemarketing operation’s first merchant account although both owners had serious credit delinquencies. The account drew chargebacks heavy enough that Mastercard took notice of the merchant as a potential fraud risk, and he then approved a second account. The district court found that the processor, through him, knew or consciously avoided knowing of the fraud. The opinion gives no chargeback counts and does not describe the processor’s monitoring.
 
-**What the draft report says.** The FTC filed a draft report of the processor’s internal investigation, dated 21 January 2013 (ECF 110-1) \[[111](#ref-Universal2013FindingReport)\]. It is unsigned, carries tracked changes and a reviewer’s open comments, and is one party’s account, not a finding. It covers the accounts that sales agent had referred as a group and does not name the telemarketing operation. According to it, the chief operating officer and the vice president for risk repeatedly declined the agent’s accounts and the president approved them; later the agent’s new accounts no longer went to them. Chargebacks on those accounts appeared on the chargeback report, and the risk department recognized them. The president then had them charged to a merchant reserve at a sponsor bank, which held other merchants’ holdbacks and which accounting did not reconcile. The losses went undiscovered from August 2011 to January 2013, and \$1.255 million was transferred to replenish the reserve. The controls the report lists as lacking include reconciling that reserve and reporting each merchant’s status in it. The chief operating officer called the matter a management issue, not a reporting, accounting or reserve issue. In an attached statement the president says he acted in the company’s interest.
+**What the draft report says.** The FTC filed a draft report of the processor’s internal investigation, dated 21 January 2013 (ECF 110-1) \[[122](#ref-Universal2013FindingReport)\]. It is unsigned, carries tracked changes and a reviewer’s open comments, and is one party’s account, not a finding. It covers the accounts that sales agent had referred as a group and does not name the telemarketing operation. According to it, the chief operating officer and the vice president for risk repeatedly declined the agent’s accounts and the president approved them; later the agent’s new accounts no longer went to them. Chargebacks on those accounts appeared on the chargeback report, and the risk department recognized them. The president then had them charged to a merchant reserve at a sponsor bank, which held other merchants’ holdbacks and which accounting did not reconcile. The losses went undiscovered from August 2011 to January 2013, and \$1.255 million was transferred to replenish the reserve. The controls the report lists as lacking include reconciling that reserve and reporting each merchant’s status in it. The chief operating officer called the matter a management issue, not a reporting, accounting or reserve issue. In an attached statement the president says he acted in the company’s interest.
 
 **Table S10.2. Three conclusions in the case and whether the specified records bear on them.** The last column is a reading of the two documents, not a test.
 
@@ -1066,7 +1066,7 @@ The focused search and author-assigned mappings do not establish exhaustive cove
 
 ### S10.3 One receiver’s report and a processor’s emails
 
-**Why it is here.** S10.1 counts allegations. In one of its 14 cases, FTC v. Apex Capital Group, LLC, No. 2:18-cv-09573 (C.D. Cal.), the court appointed a receiver over the seller. Twelve days later the receiver reported to the court from the seller’s offices, files and two staff interviews \[[112](#ref-ApexReceiver2018Report)\]. The report attaches a foreign processor’s emails to the seller (Exhibit 15) and an accountant’s review of the seller’s books (Exhibit 19). It is preliminary and is not a finding of the court, and the review is limited to what the seller entered in its books. The [protocol](tools/receiver_report/README.md) was fixed before the report was read in full, including what would count against the records. When the case was chosen, two of the 14 dockets had been checked for such filings. All 14 were then put to two searches of the public archive, with an added entry-label filter on the second search for this docket ([docket check](tools/receiver_report/DOCKET_CHECK.md)). The searches read entry descriptions and can miss a record filed under another label. They located one qualifying document that the archive holds in full, this docket’s report. A second docket lists a receiver’s interim report and a motion to approve its final report, neither held by the archive; S10.4 reads both from the court’s copies. No qualifying entry surfaced in the other 12 under those searches. The two cases read are not a sample and not a full inventory of the 14. One model read and coded it, and no human checked the reading. The [findings sheet](tools/receiver_report/FINDINGS.csv) gives a page and line for each statement, and the [reading record](tools/receiver_report/READING.md) lists what was not read.
+**Why it is here.** S10.1 counts allegations. In one of its 14 cases, FTC v. Apex Capital Group, LLC, No. 2:18-cv-09573 (C.D. Cal.), the court appointed a receiver over the seller. Twelve days later the receiver reported to the court from the seller’s offices, files and two staff interviews \[[123](#ref-ApexReceiver2018Report)\]. The report attaches a foreign processor’s emails to the seller (Exhibit 15) and an accountant’s review of the seller’s books (Exhibit 19). It is preliminary and is not a finding of the court, and the review is limited to what the seller entered in its books. The [protocol](tools/receiver_report/README.md) was fixed before the report was read in full, including what would count against the records. When the case was chosen, two of the 14 dockets had been checked for such filings. All 14 were then put to two searches of the public archive, with an added entry-label filter on the second search for this docket ([docket check](tools/receiver_report/DOCKET_CHECK.md)). The searches read entry descriptions and can miss a record filed under another label. They located one qualifying document that the archive holds in full, this docket’s report. A second docket lists a receiver’s interim report and a motion to approve its final report, neither held by the archive; S10.4 reads both from the court’s copies. No qualifying entry surfaced in the other 12 under those searches. The two cases read are not a sample and not a full inventory of the 14. One model read and coded it, and no human checked the reading. The [findings sheet](tools/receiver_report/FINDINGS.csv) gives a page and line for each statement, and the [reading record](tools/receiver_report/READING.md) lists what was not read.
 
 **What the report states.** Read against the sheet of S10.1, the report states four of the seven tactics as fact. One operation sold through 57 nominee companies with 68 bank accounts; the report ties the number of accounts to processors’ monthly volume caps and to closures when chargebacks passed 3 percent of sales (T1). Paid signers who were not on the terminated-merchant list fronted the companies, and false websites went in with the applications (T2). Every day, staff refunded the orders that alert vendors flagged as likely chargebacks, to avoid closures (T5). New nominees replaced closed accounts (T6). The report does not describe several sellers in one account (T3) or padding (T4). S10.1 marks this complaint as alleging T1, T2, T4 and T7 and not T3 or T5, with T6 disputed. The report describes outcome suppression (T5), which the complaint does not allege, but does not describe dilution (T4), which the complaint alleges. The receiver calls the finance officer generally credible and the employee who issued the refunds not entirely so.
 
@@ -1074,7 +1074,7 @@ The focused search and author-assigned mappings do not establish exhaustive cove
 
 **The processor’s emails.** The report says the seller moved its processing to a Latvian processor, SIA Transact Pro, in early 2016 after domestic accounts were cancelled for chargebacks, and that it first appealed to the seller as more lenient on chargebacks than domestic banks. Exhibit 15 holds that processor’s emails to the seller. On 27 April 2018 it sent Visa fraud figures for four of the U.K. companies and wrote that the bank would stop taking Visa cards for them “due to the high fraud amount, count and % of fraud amount”. By amount, fraud was 6.06 to 10.62 percent of Visa sales in each of the eight merchant-months. By count it was 2.46 to 3.15 percent in March and 3.28 to 15.23 percent in April. March had five times April’s payments at about a quarter of the average amount; pooled over the four companies, its rate was 7.5 percent by amount and 2.6 percent by count. The sheet bars inferring a tactic from an outcome, so this does not mark T4. The processor’s list ties the four companies to 36 terminals, each with its website. It wrote that four of them, which it acquired directly, would keep working unchanged, and wrote so again on 24 May, when the bank was also to stop Mastercard. In October 2018 it wrote that its regulator’s tighter requirements forced it to close the accounts but that it could still keep the seller’s processing. It offered merchant accounts in the name of one of the seller’s companies, for the current websites of four others or for new ones, paid out through another processor.
 
-**The processor’s position and the outcome.** The processor moved to dismiss \[[113](#ref-TransactPro2019Motion)\]. Its motion does not discuss these emails. It says the processor is licensed in Latvia, served the U.K. companies through two Latvian banks and acted only in Latvia. It disputes the laundering claim and calls unfounded the claims that it helped lower chargeback ratios through microtransactions and higher volume limits; it says its staff sent the commands for those microtransactions and does not concede their purpose. It says several merchant accounts for one client are a common practice that the card networks encourage, and that it terminated its negative-option accounts as of November 2018, as its regulator had suggested. The court denied the motion; that order is not in the public archive and was read only as docket entry 123. In January 2020 the court entered a stipulated order with a \$3.5 million judgment, in which the processor neither admits nor denies the allegations \[[114](#ref-CDCal2020TransactProOrder)\]. The order requires it to calculate chargeback rates for each of a high-risk client’s accounts and in the aggregate (Section VI.C), and to keep chargeback and refund totals by amount and by number (Section XII.D).
+**The processor’s position and the outcome.** The processor moved to dismiss \[[124](#ref-TransactPro2019Motion)\]. Its motion does not discuss these emails. It says the processor is licensed in Latvia, served the U.K. companies through two Latvian banks and acted only in Latvia. It disputes the laundering claim and calls unfounded the claims that it helped lower chargeback ratios through microtransactions and higher volume limits; it says its staff sent the commands for those microtransactions and does not concede their purpose. It says several merchant accounts for one client are a common practice that the card networks encourage, and that it terminated its negative-option accounts as of November 2018, as its regulator had suggested. The court denied the motion; that order is not in the public archive and was read only as docket entry 123. In January 2020 the court entered a stipulated order with a \$3.5 million judgment, in which the processor neither admits nor denies the allegations \[[125](#ref-CDCal2020TransactProOrder)\]. The order requires it to calculate chargeback rates for each of a high-risk client’s accounts and in the aggregate (Section VI.C), and to keep chargeback and refund totals by amount and by number (Section XII.D).
 
 **Table S10.3. Three conclusions in the case and whether the specified records bear on them.** The last column is a reading of the report and its two exhibits, not a test.
 
@@ -1088,7 +1088,7 @@ The focused search and author-assigned mappings do not establish exhaustive cove
 
 ### S10.4 A second receiver’s report, from inside a processor
 
-**Why it is here.** The docket check of S10.3 listed one more receiver’s report among the 14 cases, in FTC and State of Ohio v. Madera Merchant Services, LLC, No. 3:19-cv-00195 (W.D. Tex.). The public archive does not hold it, and the author obtained it from PACER, the federal courts’ records system. It was read under the protocol of S10.3, with a [note](tools/receiver_report/madera/README.md) fixed beforehand on how this case differs. Here the court appointed the receiver over the processor itself: two companies that turned merchants’ orders into remotely created payment orders, which are unsigned checks, and deposited them. The receiver’s interim report was filed eight months later \[[115](#ref-MaderaReceiver2020Report)\]. It rests on interviews with the companies’ three managers, on the papers and equipment taken from their office, and on banks’ replies to the receiver’s letters. It is not a finding of the court: the report says the court had held no hearing and that the later orders were stipulated. The managers are defendants, and the receiver writes that some of what they said was incorrect or incomplete and was later corrected. After a password change the receiver could not open the companies’ programs, so the report is not written from their processing records. The case ended in June 2020 in a stipulated order for permanent injunction and monetary judgment, which was not read. The receiver’s 2021 motion to approve a final report holds an accounting and adds nothing about the business \[[116](#ref-MaderaReceiver2021Final)\]. Every page is a scan. The pages were read through optical character recognition, and the image was viewed for each page of the report that a statement here rests on. One model read and coded the report, from the same developer as one of the complaint’s two coders, and no human checked the reading. The [findings sheet](tools/receiver_report/madera/FINDINGS.csv) gives a page and paragraph for each statement, and the [reading record](tools/receiver_report/madera/READING.md) lists what was read and how.
+**Why it is here.** The docket check of S10.3 listed one more receiver’s report among the 14 cases, in FTC and State of Ohio v. Madera Merchant Services, LLC, No. 3:19-cv-00195 (W.D. Tex.). The public archive does not hold it, and the author obtained it from PACER, the federal courts’ records system. It was read under the protocol of S10.3, with a [note](tools/receiver_report/madera/README.md) fixed beforehand on how this case differs. Here the court appointed the receiver over the processor itself: two companies that turned merchants’ orders into remotely created payment orders, which are unsigned checks, and deposited them. The receiver’s interim report was filed eight months later \[[126](#ref-MaderaReceiver2020Report)\]. It rests on interviews with the companies’ three managers, on the papers and equipment taken from their office, and on banks’ replies to the receiver’s letters. It is not a finding of the court: the report says the court had held no hearing and that the later orders were stipulated. The managers are defendants, and the receiver writes that some of what they said was incorrect or incomplete and was later corrected. After a password change the receiver could not open the companies’ programs, so the report is not written from their processing records. The case ended in June 2020 in a stipulated order for permanent injunction and monetary judgment, which was not read. The receiver’s 2021 motion to approve a final report holds an accounting and adds nothing about the business \[[127](#ref-MaderaReceiver2021Final)\]. Every page is a scan. The pages were read through optical character recognition, and the image was viewed for each page of the report that a statement here rests on. One model read and coded the report, from the same developer as one of the complaint’s two coders, and no human checked the reading. The [findings sheet](tools/receiver_report/madera/FINDINGS.csv) gives a page and paragraph for each statement, and the [reading record](tools/receiver_report/madera/READING.md) lists what was read and how.
 
 **What the report states.** Read against the sheet of S10.1, the report states two of the seven tactics as fact, and both are the processor’s own acts. It filed a trade name for each merchant and deposited that merchant’s payment orders in a bank account held in its own name under the trade name, so that the merchant’s name appeared on the check. The two companies had at least 49 trade names on file with the state. The receiver believes, on the information obtained by then, that the accounts were opened by giving banks false or misleading information about the type of business (T2). Names and accounts also changed over time. The processor first served one telemarketer and then switched to a second name that, the receiver was told, is the same company. One trade name was abandoned under one company and filed six months later under the other. And as banks rejected its applications or closed its accounts, a manager went from one bank to the next, which the report gives as a reason many accounts were opened and closed quickly (T6). The report does not say that any of these changes was meant to keep history from following a merchant. Three marks are unclear. The receiver wrote to 45 financial institutions, and 34 are marked as paid, without funds, closed or overdrawn; the report ties the number of banks to their refusals, at least in part, and not to a threshold (T1). A manager said that three online pharmacies with many websites had all their payments processed under one name; the report does not say whether the three are separate sellers, and its inventory lists deposit slips under two of the names (T3). When the processor got notice of a returned payment, it charged the amount against that merchant’s settlement, and a manager said the merchants took no card or ACH payments because those are too strictly regulated. But the report gives no return rate, complaint or warning (T7). It does not mention padding (T4) or refunds used to avoid returns (T5). S10.1 marks this complaint as alleging T2, T3, T6 and T7. So the report states two of the four alleged tactics and leaves the other two open.
 
@@ -1126,9 +1126,9 @@ Reversibility does not imply low impact. An API-key restriction may interrupt a 
 
 ### S11.3 Approvals, memory and outbound traffic (manuscript Section 6.5)
 
-**Approval binds to the operation actually reviewed.** It identifies the exact payload, target, task, tenant, tool and tool-manifest version, plus expiry and permitted reuse. At execution, the gateway checks both the match and current permission. This addresses altered operations and changed tool descriptions \[[117](#ref-Kumar2026),[118](#ref-InvariantLabs2025)\]. Approval of an investigative operation cannot grant the agent authority over accounts, payments or controls.
+**Approval binds to the operation actually reviewed.** It identifies the exact payload, target, task, tenant, tool and tool-manifest version, plus expiry and permitted reuse. At execution, the gateway checks both the match and current permission. This addresses altered operations and changed tool descriptions \[[128](#ref-Kumar2026),[129](#ref-InvariantLabs2025)\]. Approval of an investigative operation cannot grant the agent authority over accounts, payments or controls.
 
-**Memory and outbound traffic have separate controls.** Proposed lessons remain outside organizational memory until testing, quality review and human release. This responds to documented memory-poisoning routes \[[46](#ref-Dash2026)\]. Traffic restrictions respond to demonstrated exfiltration, in which injected instructions passed user data to an attacker through search queries or links \[[119](#ref-Greshake2023)\]. Testing includes adaptive attackers because fixed-test success can overstate resistance \[[44](#ref-Nasr2025)\].
+**Memory and outbound traffic have separate controls.** Proposed lessons remain outside organizational memory until testing, quality review and human release. This responds to documented memory-poisoning routes \[[46](#ref-Dash2026)\]. Traffic restrictions respond to demonstrated exfiltration, in which injected instructions passed user data to an attacker through search queries or links \[[130](#ref-Greshake2023)\]. Testing includes adaptive attackers because fixed-test success can overstate resistance \[[44](#ref-Nasr2025)\].
 
 ### S11.4 Channel rules and measured ratios (manuscript Section 7.1)
 
@@ -1136,7 +1136,7 @@ Stripe’s dispute guide says card networks typically allow cardholders to dispu
 
 Capture may also gate possible-fraud reporting. Stripe’s monitoring guide says issuers must report possible fraud on captured payments, even after refund, but are not required to report it on authorizations. It adds that an authorization reversed before capture is not reported \[[23](#ref-Stripe2026MonitoringPrograms)\]. Stripe’s dispute guide adds that a refund processed as a reversal, which usually happens within about 2 hours of capture, can also prevent a fraud report \[[24](#ref-Stripe2026Disputes)\]. Capture alone therefore does not fix that channel’s state: a review ending in reversal can close it while other incident reports remain possible.
 
-A control can change a channel’s meaning without closing it. Stripe’s 3-D Secure guide says liability for eligible fraud disputes can be expected to shift to the issuer after successful authentication, but is not guaranteed. It adds that an early fraud warning, a network report of suspected fraud, may still arrive \[[120](#ref-Stripe2026ThreeDS)\]. Authentication result, reported liability status and each channel’s state must therefore remain separate.
+A control can change a channel’s meaning without closing it. Stripe’s 3-D Secure guide says liability for eligible fraud disputes can be expected to shift to the issuer after successful authentication, but is not guaranteed. It adds that an early fraud warning, a network report of suspected fraud, may still arrive \[[131](#ref-Stripe2026ThreeDS)\]. Authentication result, reported liability status and each channel’s state must therefore remain separate.
 
 Payout timing is recorded against the relevant reporting windows because funds may leave before reports arrive. The effect is recorded per channel: closed, delayed, changed in meaning, none or unknown.
 
@@ -1189,7 +1189,7 @@ Each normalized observation preserves its source and event identifiers, schema v
 
 ### S12.3 Entity links (manuscript Section 5.3)
 
-**An entity link is not a claim of common control.** A verified identifier from the same namespace and relevant interval supports a stronger, or hard, link. A weaker, or soft, link may have several explanations: benign accounts can share a proxy IP address \[[41](#ref-Liu2018GEM)\]. Both retain source and confounders (plausible alternative explanations). Account-age records address aged accounts sold for abuse \[[121](#ref-Thomas2013)\]. S4 defines each relationship’s fields.
+**An entity link is not a claim of common control.** A verified identifier from the same namespace and relevant interval supports a stronger, or hard, link. A weaker, or soft, link may have several explanations: benign accounts can share a proxy IP address \[[41](#ref-Liu2018GEM)\]. Both retain source and confounders (plausible alternative explanations). Account-age records address aged accounts sold for abuse \[[132](#ref-Thomas2013)\]. S4 defines each relationship’s fields.
 
 ### S12.4 Investigation detail (manuscript Sections 6.1 to 6.4)
 
@@ -1215,11 +1215,11 @@ A checker outside the agent enforces these rules before quality review. It rejec
 
 The threat model includes four attacker positions: an external abuser controlling retrieved content; a merchant also supplying decisions and refund evidence; a compromised operator; and an insider with approval or release authority. Each plane’s write rules must be evaluated against all four. No control in this design stops the fourth position from releasing a false claim or removing an agent-output or released-item link, because its authority permits both. Against that position the safeguards are the release record, the logged link removal, expiry and re-testing of exonerating items, and correction (manuscript Section 7.3). They can detect and limit such actions but do not prevent them.
 
-Businesses, customers and outside sources can supply content the agent reads: storefront pages, descriptions, refund evidence, retrieved documents and tool results. Indirect prompt injection uses such content to introduce instructions. Research demonstrates these attacks through external content and tool outputs \[[119](#ref-Greshake2023),[122](#ref-Debenedetti2024)\].
+Businesses, customers and outside sources can supply content the agent reads: storefront pages, descriptions, refund evidence, retrieved documents and tool results. Indirect prompt injection uses such content to introduce instructions. Research demonstrates these attacks through external content and tool outputs \[[130](#ref-Greshake2023),[133](#ref-Debenedetti2024)\].
 
 The architecture treats this material as data with no authority over instructions or tools. The gateway enforces task and tenant scope, least privilege, the allowed tools, query limits and outbound-traffic restrictions. These boundaries constrain access and action even if hostile input influences reasoning.
 
-**Approvals, memory and outbound traffic have separate controls.** Approval binds to the exact operation reviewed and never grants authority over accounts, payments or controls \[[117](#ref-Kumar2026)\]. Proposed lessons stay outside organizational memory until testing, quality review and human release, and outbound traffic is restricted, because memory-poisoning routes are documented and injected instructions have passed user data to attackers \[[46](#ref-Dash2026),[119](#ref-Greshake2023)\]. Testing includes adaptive attackers \[[44](#ref-Nasr2025)\]; S11.3 gives the details.
+**Approvals, memory and outbound traffic have separate controls.** Approval binds to the exact operation reviewed and never grants authority over accounts, payments or controls \[[128](#ref-Kumar2026)\]. Proposed lessons stay outside organizational memory until testing, quality review and human release, and outbound traffic is restricted, because memory-poisoning routes are documented and injected instructions have passed user data to attackers \[[46](#ref-Dash2026),[130](#ref-Greshake2023)\]. Testing includes adaptive attackers \[[44](#ref-Nasr2025)\]; S11.3 gives the details.
 
 One consequential attack produces a plausible but false benign explanation. Human release alone does not defeat it.
 
@@ -1231,11 +1231,11 @@ Obtaining missing comparisons through prospective exploration would mean allowin
 
 FTC complaints allege pooling or spreading activity across accounts to evade monitoring, sales inflated with stored-value card purchases, processing continued through a linked account after closure, and refunds on pre-dispute alerts to keep chargebacks from being recorded \[[16](#ref-FTC2020FirstData)–[18](#ref-FTC2019Allied)\]. Stripe’s dispute guide says a refund on an early fraud warning can prevent a dispute \[[24](#ref-Stripe2026Disputes)\]. The records therefore link each report to its transactions, keep payments the business or platform funds out of a ratio’s denominator, measure a closure across linked accounts and keep each alert, its resolution and any later chargeback. Account and cluster ratios are comparable only with the same outcome definition, cohort and window (S6.2 and S6.3). A lower chargeback ratio after alert resolution does not establish less abuse (S11.4 and Table S7.1).
 
-Network and bank rules set each channel’s window, its clock-start event and whether it adjudicates a report’s truth. Stripe’s guides describe dispute windows that start at payment or at a later event, capture that gates possible-fraud reporting, refunds processed as reversals that can prevent a report, and authentication that can shift liability while an early fraud warning may still arrive \[[23](#ref-Stripe2026MonitoringPrograms),[24](#ref-Stripe2026Disputes),[120](#ref-Stripe2026ThreeDS)\]. On bank-debit rails, a dispute inside the no-questions window is honored without adjudication, so any won or lost status says nothing about its truth \[[25](#ref-Stripe2026SEPADebit),[27](#ref-Stripe2026ACHTerms)\]. Each channel record therefore names its rail, its clock-start event and whether it adjudicates truth, and records the decision’s effect on it: closed, delayed, changed in meaning, none or unknown (S11.4).
+Network and bank rules set each channel’s window, its clock-start event and whether it adjudicates a report’s truth. Stripe’s guides describe dispute windows that start at payment or at a later event, capture that gates possible-fraud reporting, refunds processed as reversals that can prevent a report, and authentication that can shift liability while an early fraud warning may still arrive \[[23](#ref-Stripe2026MonitoringPrograms),[24](#ref-Stripe2026Disputes),[131](#ref-Stripe2026ThreeDS)\]. On bank-debit rails, a dispute inside the no-questions window is honored without adjudication, so any won or lost status says nothing about its truth \[[25](#ref-Stripe2026SEPADebit),[27](#ref-Stripe2026ACHTerms)\]. Each channel record therefore names its rail, its clock-start event and whether it adjudicates truth, and records the decision’s effect on it: closed, delayed, changed in meaning, none or unknown (S11.4).
 
 A deployed payment-fraud system trains on user fraud reports, which arrive after the transaction \[[82](#ref-Cao2019TitAnt)\]. The relevant reporting window depends on the channel. A delay model can distinguish a pending outcome from a negative after sufficient time, as in Chapelle’s conversion model \[[34](#ref-Chapelle2014Delayed)\]. Reading immature negatives as final can reverse a comparison: Stripe’s engineers report a fraud model trained on far more payments that looked better at first, until, as more fraud reports arrived, its measured performance fell below the earlier model’s and it was rolled back \[[108](#ref-Drapeau2026ScalingRadar)\]. A channel without a defined reporting window, such as a victim report, supplies no such maturity bound.
 
-Bad-faith disputes and fabricated refund evidence can make the adversary a source of outcome labels \[[37](#ref-Dhama2026Causal),[123](#ref-Zhang2026Refund)\]. One evaluation interface accepts the business’s decision on each evaluation (allowed, restricted or blocked) as feedback that can help the provider improve future risk assessments \[[19](#ref-Stripe2026CAE)\]. Such reports may also carry that business’s errors. Models trained on such labels predict reported outcomes unless the reports’ relationship to truth is separately established.
+Bad-faith disputes and fabricated refund evidence can make the adversary a source of outcome labels \[[37](#ref-Dhama2026Causal),[134](#ref-Zhang2026Refund)\]. One evaluation interface accepts the business’s decision on each evaluation (allowed, restricted or blocked) as feedback that can help the provider improve future risk assessments \[[19](#ref-Stripe2026CAE)\]. Such reports may also carry that business’s errors. Models trained on such labels predict reported outcomes unless the reports’ relationship to truth is separately established.
 
 Report type and source therefore remain attached to the label. Any judgment that it is false is a separate assessment with its own provenance. This preserves both the report and the uncertainty about its truth.
 
@@ -1245,7 +1245,7 @@ A known control decision can have unknown correctness. A study of five commercia
 
 Denominators matter as much as percentages: S1 works through one login-challenge study’s rates.
 
-Controls also need retesting as adversaries adapt. Published examples include changed card-testing methods, aged accounts, banks changed after payment disruption, and filtering of recognizable test transactions \[[15](#ref-Tian2018),[121](#ref-Thomas2013),[124](#ref-Meltzer2025)\]. Responsibilities 16 and 17 (S4) own this evaluation.
+Controls also need retesting as adversaries adapt. Published examples include changed card-testing methods, aged accounts, banks changed after payment disruption, and filtering of recognizable test transactions \[[15](#ref-Tian2018),[132](#ref-Thomas2013),[135](#ref-Meltzer2025)\]. Responsibilities 16 and 17 (S4) own this evaluation.
 
 Test, replay and emulation records are marked when created and excluded from production labels, intelligence and lessons unless their evaluation use is explicitly authorized. The mark remains internal so it does not help adversaries identify test traffic.
 
@@ -1289,7 +1289,7 @@ C2 combines explicit query coverage with learned time. The execution-coverage mo
 
 C3 adopts human release for every conclusion entering organizational memory. A released conclusion is reused only as context or a hypothesis, a limit the data-governance design does not state for its precedents; release does not turn it into an observation. Records informed by an agent output retain their dependence on it, including labels, detections and control decisions. Because the interfaces that write these records add the links, they also cover a person who writes a record while an agent output is open in the case, part of the relay the threat-detection design leaves open; a missing link still does not establish independence (manuscript Section 4.2). This is a design choice whose benefit and cost require testing, particularly through the agent-benefit and release-gate evaluations (E5 and E8, manuscript Section 9.1); it is not a claim that human approval guarantees truth.
 
-Industrial payment systems supply examples of fast decisions and relationships between accounts \[[41](#ref-Liu2018GEM),[82](#ref-Cao2019TitAnt)\]. Payment providers’ public documentation already exposes parts of the first two requirements. One provider’s risk dashboard shows whether transactions its risk engine allowed later resulted in a chargeback, and lists separately those it blocked \[[125](#ref-Adyen2026RiskMonitoring)\]. Stripe’s dispute analytics warns that rates by payment date can look lower for recent payments because customers can wait weeks to dispute \[[126](#ref-Stripe2026DisputeAnalytics)\], and each scheduled query run records the as-of time of the data snapshot it queried \[[127](#ref-Stripe2026SigmaRun)\]. The specification states what such joins, labels and timestamps must preserve for an investigation: which outcomes each decision closed, delayed or changed, and which reports are late or false. A governance synthesis for fraud risk decision systems combines decision traces, measures of evidence sufficiency under delayed labels and monitoring without labels, and extends them analytically to multi-agent systems \[[128](#ref-Solozobov2026Synthesis)\]. It rates architectures by how many decision-record properties they fill by construction; it specifies no outcome channels, query coverage record or release rule for reuse. Table S1.1 locates these capabilities across research families.
+Industrial payment systems supply examples of fast decisions and relationships between accounts \[[41](#ref-Liu2018GEM),[82](#ref-Cao2019TitAnt)\]. Payment providers’ public documentation already exposes parts of the first two requirements. One provider’s risk dashboard shows whether transactions its risk engine allowed later resulted in a chargeback, and lists separately those it blocked \[[136](#ref-Adyen2026RiskMonitoring)\]. Stripe’s dispute analytics warns that rates by payment date can look lower for recent payments because customers can wait weeks to dispute \[[137](#ref-Stripe2026DisputeAnalytics)\], and each scheduled query run records the as-of time of the data snapshot it queried \[[138](#ref-Stripe2026SigmaRun)\]. The specification states what such joins, labels and timestamps must preserve for an investigation: which outcomes each decision closed, delayed or changed, and which reports are late or false. A governance synthesis for fraud risk decision systems combines decision traces, measures of evidence sufficiency under delayed labels and monitoring without labels, and extends them analytically to multi-agent systems \[[139](#ref-Solozobov2026Synthesis)\]. It rates architectures by how many decision-record properties they fill by construction; it specifies no outcome channels, query coverage record or release rule for reuse. Table S1.1 locates these capabilities across research families.
 
 Two payment-agent preprints show why specification and operational benefit must be kept apart. SR-Fraud separates scoring from reflection and tests proposed rules before reuse. On one replay benchmark it reports better detection than its scoring agent alone \[[90](#ref-Tan2026SRFraud)\]; S9.2 gives its comparisons with classifiers. On 60 balanced synthetic cases that its classifier scored between 0.2 and 0.8, Sharma’s agent was correct in 65.0 percent, below the 71.7 percent from thresholding the same classifier score at 0.5. Six of its eight overrides turned a correct decision into an error \[[43](#ref-Sharma2026AuditableFraud)\]. Neither result establishes general agent performance: one rests on a single non-public replay benchmark, and the other on a small, balanced synthetic sample. Together they motivate comparing an agent with simpler alternatives given the same information.
 
@@ -1297,13 +1297,13 @@ The closest designs differ in who authorizes reuse and what a reused item can es
 
 Three financial-sector and audit documents on AI agents partly parallel C2, C3 and E8 (S9.3), but none asks for outcome records by channel (C1), separates when a fact held from when it became available to queries (C2), or requires human release before a conclusion is reused from memory (C3).
 
-Two runtime-governance designs for financial agents bar context from authorizing actions and limit what counts as evidence; neither requires human release before reuse \[[129](#ref-Tang2026SAGEFin),[130](#ref-Szpruch2026RuntimeGovernance)\].
+Two runtime-governance designs for financial agents bar context from authorizing actions and limit what counts as evidence; neither requires human release before reuse \[[140](#ref-Tang2026SAGEFin),[141](#ref-Szpruch2026RuntimeGovernance)\].
 
 ### S12.11 Derivation (manuscript Section 3)
 
 The scope, read on 27 September 2026, contains 88 product and feature entries. A retained mechanism must target a documented capability, serve a plausible adversary goal and have supporting public evidence. Stripe’s public job postings for abuse, risk and machine-learning roles helped prioritize topics as a statement of its current priorities, not as evidence of incidents. S2 records the 99 candidate mechanisms, how postings set priorities, the nine search paths and each candidate’s final disposition; every mapped mechanism also has supporting sources beyond postings.
 
-S1 records the version, relevant passages and use of each of the 140 works cited in the manuscript and supplement, and compares 50 sources against the three requirements. S3 lists the 61 design sources and the depth of each read. These records let readers inspect the synthesis; their counts do not measure evidence quality.
+S1 records the version, relevant passages and use of each of the 151 works cited in the manuscript and supplement, and compares 50 sources against the three requirements. S3 lists the 61 design sources and the depth of each read. These records let readers inspect the synthesis; their counts do not measure evidence quality.
 
 The resulting inventory, 71 signals in 12 families linked to 61 of the 99 candidate mechanisms, is in S3; S2 gives the disposition of the other 38. A crosswalk to MITRE’s Fight Fraud Framework, whose technique list does not come from Stripe, checks the candidates for gaps (manuscript Section 9.2).
 
@@ -1335,7 +1335,7 @@ This comparison shows how much of a required record a published interface alread
 
 S3 records the classification and its counts; S5 provides schema pins, hashes, event extracts and exact field locations. These findings describe the inspected schemas, not Stripe’s private telemetry or every possible public interface.
 
-An estimate that a report is false belongs to the assessment store, linked to the report with the responsible model or reviewer and version. This matters when supporting material itself may be fabricated, as participants describe for refund fraud involving generative AI \[[123](#ref-Zhang2026Refund)\]. A report may be both late and false, so one status cannot replace the other.
+An estimate that a report is false belongs to the assessment store, linked to the report with the responsible model or reviewer and version. This matters when supporting material itself may be fabricated, as participants describe for refund fraud involving generative AI \[[134](#ref-Zhang2026Refund)\]. A report may be both late and false, so one status cannot replace the other.
 
 **Write authority follows the record’s meaning.** Ingestion appends to the evidence plane. Correlation software and the agent may propose threat-knowledge items; a person or accountable process accepts them. Agent proposals remain marked context and cannot support current-conduct claims without their underlying observations. Only a person releasing a reviewed draft or a tested, reviewed lesson adds or changes a claim in organizational memory. Later status records for a released item, such as monitoring findings, expiry and withdrawal, add no claim and record who or what wrote them. Rule checkers and quality reviewers write their findings on each draft version to the agent-and-approval ledger.
 
@@ -1399,7 +1399,7 @@ That context costs storage, query work, controlled cross-account access and inve
 
 - **E7, learning:** how do testing, scoped promotion and withdrawal affect useful reuse, negative transfer (a reused lesson degrading later work) and poisoning (attackers causing false lessons)?
 
-Evidence strength varies by premise. Several of the closest precedents in manuscript Section 2 are 2026 preprints, and Dhama’s payment models are theoretical preprints \[[37](#ref-Dhama2026Causal),[52](#ref-Dhama2026Limits)\]. The general selective-label problem has broader support \[[40](#ref-Lakkaraju2017Selective),[131](#ref-Kilbertus2020Fair)\], and the specification does not depend on those preprints’ estimators or bounds being correct. Estimating a decision’s effect still requires identifying assumptions \[[38](#ref-HernanRobins2020)\]. Enforcement complaints motivate alleged mechanisms; vendor accounts support attributed observations within their stated settings.
+Evidence strength varies by premise. Several of the closest precedents in manuscript Section 2 are 2026 preprints, and Dhama’s payment models are theoretical preprints \[[37](#ref-Dhama2026Causal),[52](#ref-Dhama2026Limits)\]. The general selective-label problem has broader support \[[40](#ref-Lakkaraju2017Selective),[142](#ref-Kilbertus2020Fair)\], and the specification does not depend on those preprints’ estimators or bounds being correct. Estimating a decision’s effect still requires identifying assumptions \[[38](#ref-HernanRobins2020)\]. Enforcement complaints motivate alleged mechanisms; vendor accounts support attributed observations within their stated settings.
 
 The specification is worthwhile only if its added records and safeguards improve investigation enough to justify their cost. The evaluation plan separates the records from the agent. C1 and C2 do not need one: E3 and E9 test relevant records without it, as does E1 when people investigate without the agent. E5 tests the agent’s benefit. A platform can start within a quarter with E9(a) and an audit of closed cases (S7.1).
 
@@ -2067,135 +2067,201 @@ Four rules apply to every evaluation: an as-of cutoff on the information each me
 
 </div>
 
+<div id="ref-FTC2019Apex" class="csl-entry">
+
+<span class="csl-left-margin">\[110\] </span><span class="csl-right-inline">Federal Trade Commission, FTC v. Apex Capital Group, LLC, No. 2:18-cv-09573 (C.D. Cal.), First amended complaint, ECF 73, US District Court, Central District of California, 2019. <https://www.ftc.gov/system/files/documents/cases/apex_capital_first_amended_complaint_5-31-19.pdf> (accessed November 17, 2026).</span>
+
+</div>
+
+<div id="ref-FTC2019Madera" class="csl-entry">
+
+<span class="csl-left-margin">\[111\] </span><span class="csl-right-inline">Federal Trade Commission, FTC v. Madera Merchant Services, LLC, No. 3:19-cv-00195 (W.D. Tex.), Complaint, ECF 10, US District Court, Western District of Texas, 2019. <https://www.ftc.gov/system/files/documents/cases/madera_complaint_for_permanent_injunction_and_other_equitable_relief.pdf> (accessed November 17, 2026).</span>
+
+</div>
+
+<div id="ref-FTC2020RevenueWire" class="csl-entry">
+
+<span class="csl-left-margin">\[112\] </span><span class="csl-right-inline">Federal Trade Commission, FTC v. RevenueWire, Inc., No. 1:20-cv-01032 (D.D.C.), Complaint, ECF 1, US District Court, District of Columbia, 2020. <https://www.ftc.gov/system/files/documents/cases/revcomp3.pdf> (accessed November 17, 2026).</span>
+
+</div>
+
+<div id="ref-FTC2020Qualpay" class="csl-entry">
+
+<span class="csl-left-margin">\[113\] </span><span class="csl-right-inline">Federal Trade Commission, FTC v. Qualpay, Inc., No. 6:20-cv-00945 (M.D. Fla.), Complaint, ECF 1, US District Court, Middle District of Florida, 2020. <https://storage.courtlistener.com/recap/gov.uscourts.flmd.377728/gov.uscourts.flmd.377728.1.0.pdf> (accessed November 17, 2026).</span>
+
+</div>
+
+<div id="ref-FTC2020CMS" class="csl-entry">
+
+<span class="csl-left-margin">\[114\] </span><span class="csl-right-inline">Federal Trade Commission, FTC v. Complete Merchant Solutions, LLC, No. 2:20-cv-00864 (D. Utah), Complaint, ECF 2, US District Court, District of Utah, 2020. <https://www.ftc.gov/system/files/documents/cases/ftc_v._cms_-_complaint_for_posting.pdf> (accessed November 17, 2026).</span>
+
+</div>
+
+<div id="ref-FTC2021Moneta" class="csl-entry">
+
+<span class="csl-left-margin">\[115\] </span><span class="csl-right-inline">Federal Trade Commission, FTC v. Moneta Management, LLC, No. 9:21-cv-81139 (S.D. Fla.), Complaint, ECF 1, US District Court, Southern District of Florida, 2021. <https://www.ftc.gov/system/files/documents/cases/1-main.pdf> (accessed November 17, 2026).</span>
+
+</div>
+
+<div id="ref-FTC2021AFTS" class="csl-entry">
+
+<span class="csl-left-margin">\[116\] </span><span class="csl-right-inline">Federal Trade Commission, FTC v. Automatic Funds Transfer Services, Inc., No. 1:21-cv-02932 (D.D.C.), Complaint, ECF 1, US District Court, District of Columbia, 2021. <https://storage.courtlistener.com/recap/gov.uscourts.dcd.237253/gov.uscourts.dcd.237253.1.0_1.pdf> (accessed November 17, 2026).</span>
+
+</div>
+
+<div id="ref-US2023Nexway" class="csl-entry">
+
+<span class="csl-left-margin">\[117\] </span><span class="csl-right-inline">United States, for the Federal Trade Commission, United States v. Nexway SASU, No. 1:23-cv-00900 (D.D.C.), Complaint, ECF 1, US District Court, District of Columbia, 2023. <https://www.ftc.gov/system/files/ftc_gov/pdf/nexway-complaint.pdf> (accessed November 17, 2026).</span>
+
+</div>
+
+<div id="ref-FTC2024BlueSnap" class="csl-entry">
+
+<span class="csl-left-margin">\[118\] </span><span class="csl-right-inline">Federal Trade Commission, FTC v. BlueSnap, Inc., No. 1:24-cv-01898 (N.D. Ga.), Complaint, ECF 1, US District Court, Northern District of Georgia, 2024. <https://www.ftc.gov/system/files/ftc_gov/pdf/BlueSnapTriStar-Complaint_0.pdf> (accessed November 17, 2026).</span>
+
+</div>
+
+<div id="ref-FTC2026Nuvei" class="csl-entry">
+
+<span class="csl-left-margin">\[119\] </span><span class="csl-right-inline">Federal Trade Commission, FTC v. Nuvei Corporation, No. 2:26-cv-06306 (D. Ariz.), Complaint, ECF 1, US District Court, District of Arizona, 2026. <https://search.ftc.gov/system/files/ftc_gov/pdf/Nuvei-Complaint.pdf> (accessed November 17, 2026).</span>
+
+</div>
+
+<div id="ref-FTC2026Humboldt" class="csl-entry">
+
+<span class="csl-left-margin">\[120\] </span><span class="csl-right-inline">Federal Trade Commission, FTC v. 5967 Ventures, LLC, No. 2:26-cv-13303 (E.D. Mich.), Complaint, ECF 1, US District Court, Eastern District of Michigan, 2026. <https://storage.courtlistener.com/recap/gov.uscourts.mied.397838/gov.uscourts.mied.397838.1.0.pdf> (accessed November 17, 2026).</span>
+
+</div>
+
 <div id="ref-EleventhCir2017Universal" class="csl-entry">
 
-<span class="csl-left-margin">\[110\] </span><span class="csl-right-inline">US Court of Appeals for the Eleventh Circuit, FTC v. WV Universal Management, LLC, No. 16-17727, 877 F.3d 1234 (11th Cir.), 2017. <https://www.courtlistener.com/opinion/4450999/federal-trade-commissioner-v-universal-processing-services-of-wisconsin/> (accessed November 22, 2026).</span>
+<span class="csl-left-margin">\[121\] </span><span class="csl-right-inline">US Court of Appeals for the Eleventh Circuit, FTC v. WV Universal Management, LLC, No. 16-17727, 877 F.3d 1234 (11th Cir.), 2017. <https://www.courtlistener.com/opinion/4450999/federal-trade-commissioner-v-universal-processing-services-of-wisconsin/> (accessed November 22, 2026).</span>
 
 </div>
 
 <div id="ref-Universal2013FindingReport" class="csl-entry">
 
-<span class="csl-left-margin">\[111\] </span><span class="csl-right-inline">Universal Processing Services of Wisconsin, LLC, Finding report: Reserve account issues, UPS Wisconsin. Exhibit 1, ECF 110-1, FTC v. WV Universal Management, LLC, No. 6:12-cv-01618 (M.D. Fla.), US District Court, Middle District of Florida, 2013. <https://www.courtlistener.com/docket/4226610/110/1/federal-trade-commission-v-wv-universal-management-llc/> (accessed November 22, 2026).</span>
+<span class="csl-left-margin">\[122\] </span><span class="csl-right-inline">Universal Processing Services of Wisconsin, LLC, Finding report: Reserve account issues, UPS Wisconsin. Exhibit 1, ECF 110-1, FTC v. WV Universal Management, LLC, No. 6:12-cv-01618 (M.D. Fla.), US District Court, Middle District of Florida, 2013. <https://www.courtlistener.com/docket/4226610/110/1/federal-trade-commission-v-wv-universal-management-llc/> (accessed November 22, 2026).</span>
 
 </div>
 
 <div id="ref-ApexReceiver2018Report" class="csl-entry">
 
-<span class="csl-left-margin">\[112\] </span><span class="csl-right-inline">Temporary Receiver for Apex Capital Group, LLC, Preliminary report of temporary receiver. ECF 31, FTC v. Apex Capital Group, LLC, No. 2:18-cv-09573 (C.D. Cal.), US District Court, Central District of California, 2018. <https://www.courtlistener.com/docket/8438203/31/federal-trade-commission-v-apex-capital-group-llc/> (accessed November 22, 2026).</span>
+<span class="csl-left-margin">\[123\] </span><span class="csl-right-inline">Temporary Receiver for Apex Capital Group, LLC, Preliminary report of temporary receiver. ECF 31, FTC v. Apex Capital Group, LLC, No. 2:18-cv-09573 (C.D. Cal.), US District Court, Central District of California, 2018. <https://www.courtlistener.com/docket/8438203/31/federal-trade-commission-v-apex-capital-group-llc/> (accessed November 22, 2026).</span>
 
 </div>
 
 <div id="ref-TransactPro2019Motion" class="csl-entry">
 
-<span class="csl-left-margin">\[113\] </span><span class="csl-right-inline">SIA Transact Pro, Notice of motion and motion to dismiss. ECF 104, FTC v. Apex Capital Group, LLC, No. 2:18-cv-09573 (C.D. Cal.), US District Court, Central District of California, 2019. <https://www.courtlistener.com/docket/8438203/104/federal-trade-commission-v-apex-capital-group-llc/> (accessed November 22, 2026).</span>
+<span class="csl-left-margin">\[124\] </span><span class="csl-right-inline">SIA Transact Pro, Notice of motion and motion to dismiss. ECF 104, FTC v. Apex Capital Group, LLC, No. 2:18-cv-09573 (C.D. Cal.), US District Court, Central District of California, 2019. <https://www.courtlistener.com/docket/8438203/104/federal-trade-commission-v-apex-capital-group-llc/> (accessed November 22, 2026).</span>
 
 </div>
 
 <div id="ref-CDCal2020TransactProOrder" class="csl-entry">
 
-<span class="csl-left-margin">\[114\] </span><span class="csl-right-inline">US District Court, Central District of California, Stipulated order for permanent injunction and monetary judgment (SIA Transact Pro defendants). ECF 142, FTC v. Apex Capital Group, LLC, No. 2:18-cv-09573 (C.D. Cal.), 2020. <https://www.courtlistener.com/docket/8438203/142/federal-trade-commission-v-apex-capital-group-llc/> (accessed November 22, 2026).</span>
+<span class="csl-left-margin">\[125\] </span><span class="csl-right-inline">US District Court, Central District of California, Stipulated order for permanent injunction and monetary judgment (SIA Transact Pro defendants). ECF 142, FTC v. Apex Capital Group, LLC, No. 2:18-cv-09573 (C.D. Cal.), 2020. <https://www.courtlistener.com/docket/8438203/142/federal-trade-commission-v-apex-capital-group-llc/> (accessed November 22, 2026).</span>
 
 </div>
 
 <div id="ref-MaderaReceiver2020Report" class="csl-entry">
 
-<span class="csl-left-margin">\[115\] </span><span class="csl-right-inline">Temporary Receiver for Madera Merchant Services, LLC and B & P Enterprises, LLC, Receiver’s interim report. ECF 34, FTC and State of Ohio v. Madera Merchant Services, LLC, No. 3:19-cv-00195 (W.D. Tex.), US District Court, Western District of Texas, 2020. <https://www.courtlistener.com/docket/15975614/federal-trade-commission-v-madera-merchant-services-llc/> (accessed November 22, 2026).</span>
+<span class="csl-left-margin">\[126\] </span><span class="csl-right-inline">Temporary Receiver for Madera Merchant Services, LLC and B & P Enterprises, LLC, Receiver’s interim report. ECF 34, FTC and State of Ohio v. Madera Merchant Services, LLC, No. 3:19-cv-00195 (W.D. Tex.), US District Court, Western District of Texas, 2020. <https://www.courtlistener.com/docket/15975614/federal-trade-commission-v-madera-merchant-services-llc/> (accessed November 22, 2026).</span>
 
 </div>
 
 <div id="ref-MaderaReceiver2021Final" class="csl-entry">
 
-<span class="csl-left-margin">\[116\] </span><span class="csl-right-inline">Receiver for Madera Merchant Services, LLC and B & P Enterprises, LLC, Unopposed motion for order approving the receiver’s final report and accounting. ECF 43, FTC and State of Ohio v. Madera Merchant Services, LLC, No. 3:19-cv-00195 (W.D. Tex.), US District Court, Western District of Texas, 2021. <https://www.courtlistener.com/docket/15975614/federal-trade-commission-v-madera-merchant-services-llc/> (accessed November 22, 2026).</span>
+<span class="csl-left-margin">\[127\] </span><span class="csl-right-inline">Receiver for Madera Merchant Services, LLC and B & P Enterprises, LLC, Unopposed motion for order approving the receiver’s final report and accounting. ECF 43, FTC and State of Ohio v. Madera Merchant Services, LLC, No. 3:19-cv-00195 (W.D. Tex.), US District Court, Western District of Texas, 2021. <https://www.courtlistener.com/docket/15975614/federal-trade-commission-v-madera-merchant-services-llc/> (accessed November 22, 2026).</span>
 
 </div>
 
 <div id="ref-Kumar2026" class="csl-entry">
 
-<span class="csl-left-margin">\[117\] </span><span class="csl-right-inline">A.A. Kumar, Loopjacking: Hijacking Human-in-the-Loop Approval, arXiv preprint 2609.21081v1 (2026). https://doi.org/[10.48550/arXiv.2609.21081](https://doi.org/10.48550/arXiv.2609.21081).</span>
+<span class="csl-left-margin">\[128\] </span><span class="csl-right-inline">A.A. Kumar, Loopjacking: Hijacking Human-in-the-Loop Approval, arXiv preprint 2609.21081v1 (2026). https://doi.org/[10.48550/arXiv.2609.21081](https://doi.org/10.48550/arXiv.2609.21081).</span>
 
 </div>
 
 <div id="ref-InvariantLabs2025" class="csl-entry">
 
-<span class="csl-left-margin">\[118\] </span><span class="csl-right-inline">L. Beurer-Kellner, M. Fischer, MCP Security Notification: Tool Poisoning Attacks, Invariant Labs, 2025. <https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks> (accessed October 19, 2026).</span>
+<span class="csl-left-margin">\[129\] </span><span class="csl-right-inline">L. Beurer-Kellner, M. Fischer, MCP Security Notification: Tool Poisoning Attacks, Invariant Labs, 2025. <https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks> (accessed October 19, 2026).</span>
 
 </div>
 
 <div id="ref-Greshake2023" class="csl-entry">
 
-<span class="csl-left-margin">\[119\] </span><span class="csl-right-inline">K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, M. Fritz, Not What You’ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection, in: Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security, 2023: pp. 79–90. https://doi.org/[10.1145/3605764.3623985](https://doi.org/10.1145/3605764.3623985).</span>
+<span class="csl-left-margin">\[130\] </span><span class="csl-right-inline">K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, M. Fritz, Not What You’ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection, in: Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security, 2023: pp. 79–90. https://doi.org/[10.1145/3605764.3623985](https://doi.org/10.1145/3605764.3623985).</span>
 
 </div>
 
 <div id="ref-Stripe2026ThreeDS" class="csl-entry">
 
-<span class="csl-left-margin">\[120\] </span><span class="csl-right-inline">Stripe, Authenticate with 3D Secure, Stripe documentation, 2026. <https://docs.stripe.com/payments/3d-secure/authentication-flow> (accessed October 19, 2026).</span>
+<span class="csl-left-margin">\[131\] </span><span class="csl-right-inline">Stripe, Authenticate with 3D Secure, Stripe documentation, 2026. <https://docs.stripe.com/payments/3d-secure/authentication-flow> (accessed October 19, 2026).</span>
 
 </div>
 
 <div id="ref-Thomas2013" class="csl-entry">
 
-<span class="csl-left-margin">\[121\] </span><span class="csl-right-inline">K. Thomas, D. McCoy, C. Grier, A. Kolcz, V. Paxson, Trafficking Fraudulent Accounts: The Role of the Underground Market in Twitter Spam and Abuse, in: Proceedings of the 22nd USENIX Security Symposium, 2013: pp. 195–210. <https://www.usenix.org/conference/usenixsecurity13/technical-sessions/paper/thomas> (accessed October 19, 2026).</span>
+<span class="csl-left-margin">\[132\] </span><span class="csl-right-inline">K. Thomas, D. McCoy, C. Grier, A. Kolcz, V. Paxson, Trafficking Fraudulent Accounts: The Role of the Underground Market in Twitter Spam and Abuse, in: Proceedings of the 22nd USENIX Security Symposium, 2013: pp. 195–210. <https://www.usenix.org/conference/usenixsecurity13/technical-sessions/paper/thomas> (accessed October 19, 2026).</span>
 
 </div>
 
 <div id="ref-Debenedetti2024" class="csl-entry">
 
-<span class="csl-left-margin">\[122\] </span><span class="csl-right-inline">E. Debenedetti, J. Zhang, M. Balunovic, L. Beurer-Kellner, M. Fischer, F. Tramèr, AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents, in: Advances in Neural Information Processing Systems 37, Datasets and Benchmarks Track, 2024: pp. 82895–82920. https://doi.org/[10.52202/079017-2636](https://doi.org/10.52202/079017-2636).</span>
+<span class="csl-left-margin">\[133\] </span><span class="csl-right-inline">E. Debenedetti, J. Zhang, M. Balunovic, L. Beurer-Kellner, M. Fischer, F. Tramèr, AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents, in: Advances in Neural Information Processing Systems 37, Datasets and Benchmarks Track, 2024: pp. 82895–82920. https://doi.org/[10.52202/079017-2636](https://doi.org/10.52202/079017-2636).</span>
 
 </div>
 
 <div id="ref-Zhang2026Refund" class="csl-entry">
 
-<span class="csl-left-margin">\[123\] </span><span class="csl-right-inline">S. Zhang, E. He, X. Zhan, S. He, R. Xiao, X. Yi, H. Li, Generative AI-Enabled Refund Fraud in Chinese E-Commerce: Investigation on Merchants and Platform Workers, arXiv preprint 2606.03215v1 (2026). https://doi.org/[10.48550/arXiv.2606.03215](https://doi.org/10.48550/arXiv.2606.03215).</span>
+<span class="csl-left-margin">\[134\] </span><span class="csl-right-inline">S. Zhang, E. He, X. Zhan, S. He, R. Xiao, X. Yi, H. Li, Generative AI-Enabled Refund Fraud in Chinese E-Commerce: Investigation on Merchants and Platform Workers, arXiv preprint 2606.03215v1 (2026). https://doi.org/[10.48550/arXiv.2606.03215](https://doi.org/10.48550/arXiv.2606.03215).</span>
 
 </div>
 
 <div id="ref-Meltzer2025" class="csl-entry">
 
-<span class="csl-left-margin">\[124\] </span><span class="csl-right-inline">J. Meltzer, V. Chadalapaka, How Stripe Radar responded to a new wave of card testing, Stripe blog, 2025. <https://stripe.com/blog/how-stripe-radar-responded-to-a-new-wave-of-card-testing> (accessed October 21, 2026).</span>
+<span class="csl-left-margin">\[135\] </span><span class="csl-right-inline">J. Meltzer, V. Chadalapaka, How Stripe Radar responded to a new wave of card testing, Stripe blog, 2025. <https://stripe.com/blog/how-stripe-radar-responded-to-a-new-wave-of-card-testing> (accessed October 21, 2026).</span>
 
 </div>
 
 <div id="ref-Adyen2026RiskMonitoring" class="csl-entry">
 
-<span class="csl-left-margin">\[125\] </span><span class="csl-right-inline">Adyen, Monitor risk performance, Adyen documentation, 2026. <https://docs.adyen.com/risk-management/dispute-and-fraud-monitoring> (accessed October 26, 2026).</span>
+<span class="csl-left-margin">\[136\] </span><span class="csl-right-inline">Adyen, Monitor risk performance, Adyen documentation, 2026. <https://docs.adyen.com/risk-management/dispute-and-fraud-monitoring> (accessed October 26, 2026).</span>
 
 </div>
 
 <div id="ref-Stripe2026DisputeAnalytics" class="csl-entry">
 
-<span class="csl-left-margin">\[126\] </span><span class="csl-right-inline">Stripe, Disputes analytics, Stripe documentation, 2026. <https://docs.stripe.com/payments/analytics/disputes> (accessed October 26, 2026).</span>
+<span class="csl-left-margin">\[137\] </span><span class="csl-right-inline">Stripe, Disputes analytics, Stripe documentation, 2026. <https://docs.stripe.com/payments/analytics/disputes> (accessed October 26, 2026).</span>
 
 </div>
 
 <div id="ref-Stripe2026SigmaRun" class="csl-entry">
 
-<span class="csl-left-margin">\[127\] </span><span class="csl-right-inline">Stripe, The Scheduled Query object, Stripe documentation, 2026. <https://docs.stripe.com/api/sigma/scheduled_queries/object> (accessed October 26, 2026).</span>
+<span class="csl-left-margin">\[138\] </span><span class="csl-right-inline">Stripe, The Scheduled Query object, Stripe documentation, 2026. <https://docs.stripe.com/api/sigma/scheduled_queries/object> (accessed October 26, 2026).</span>
 
 </div>
 
 <div id="ref-Solozobov2026Synthesis" class="csl-entry">
 
-<span class="csl-left-margin">\[128\] </span><span class="csl-right-inline">O. Solozobov, Governed Auditable Decisioning Under Uncertainty: Synthesis and Agentic Extension, arXiv preprint 2604.19112v2 (2026). https://doi.org/[10.48550/arXiv.2604.19112](https://doi.org/10.48550/arXiv.2604.19112).</span>
+<span class="csl-left-margin">\[139\] </span><span class="csl-right-inline">O. Solozobov, Governed Auditable Decisioning Under Uncertainty: Synthesis and Agentic Extension, arXiv preprint 2604.19112v2 (2026). https://doi.org/[10.48550/arXiv.2604.19112](https://doi.org/10.48550/arXiv.2604.19112).</span>
 
 </div>
 
 <div id="ref-Tang2026SAGEFin" class="csl-entry">
 
-<span class="csl-left-margin">\[129\] </span><span class="csl-right-inline">R. Tang, Q. Liu, Y. Zhang, Y. Yang, X. Chen, C. Dong, Context Is Not Authority: Structured Runtime Governance for Financial Market Agents, arXiv preprint 2608.09025v2 (2026). https://doi.org/[10.48550/arXiv.2608.09025](https://doi.org/10.48550/arXiv.2608.09025).</span>
+<span class="csl-left-margin">\[140\] </span><span class="csl-right-inline">R. Tang, Q. Liu, Y. Zhang, Y. Yang, X. Chen, C. Dong, Context Is Not Authority: Structured Runtime Governance for Financial Market Agents, arXiv preprint 2608.09025v2 (2026). https://doi.org/[10.48550/arXiv.2608.09025](https://doi.org/10.48550/arXiv.2608.09025).</span>
 
 </div>
 
 <div id="ref-Szpruch2026RuntimeGovernance" class="csl-entry">
 
-<span class="csl-left-margin">\[130\] </span><span class="csl-right-inline">L. Szpruch, A. Sudjianto, T. Bhatti, G. Ang, Scalable Runtime Governance for Agentic AI in Financial Services, SSRN, 2026. <https://papers.ssrn.com/abstract=6567199> (accessed November 9, 2026).</span>
+<span class="csl-left-margin">\[141\] </span><span class="csl-right-inline">L. Szpruch, A. Sudjianto, T. Bhatti, G. Ang, Scalable Runtime Governance for Agentic AI in Financial Services, SSRN, 2026. <https://papers.ssrn.com/abstract=6567199> (accessed November 9, 2026).</span>
 
 </div>
 
 <div id="ref-Kilbertus2020Fair" class="csl-entry">
 
-<span class="csl-left-margin">\[131\] </span><span class="csl-right-inline">N. Kilbertus, M. Gomez-Rodriguez, B. Schölkopf, K. Muandet, I. Valera, Fair Decisions Despite Imperfect Predictions, in: Proceedings of the Twenty Third International Conference on Artificial Intelligence and Statistics, PMLR, 2020: pp. 277–287. <https://proceedings.mlr.press/v108/kilbertus20a.html> (accessed October 21, 2026).</span>
+<span class="csl-left-margin">\[142\] </span><span class="csl-right-inline">N. Kilbertus, M. Gomez-Rodriguez, B. Schölkopf, K. Muandet, I. Valera, Fair Decisions Despite Imperfect Predictions, in: Proceedings of the Twenty Third International Conference on Artificial Intelligence and Statistics, PMLR, 2020: pp. 277–287. <https://proceedings.mlr.press/v108/kilbertus20a.html> (accessed October 21, 2026).</span>
 
 </div>
 
