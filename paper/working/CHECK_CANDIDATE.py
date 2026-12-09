@@ -288,7 +288,9 @@ cust_b, firm_b = cust_b + 10, firm_b - 10       # a settled $10 reversal of the 
 assert (cust_b, firm_b) == (30, 40)
 for line in ('A customer loses $100. In history A, $30 is recovered to the customer and the firm funds a $50 credit. '
              'In history B, nothing is recovered and the firm funds an $80 credit. A report stating $80 fits both. ',
-             'If $80 settles to the customer in each, the customer bears $20 in both, and the firm\'s net outlay is $50 in A and $80 in B. ',
+             'Suppose separate ledger records show that both the recovery and the credit settled to the customer in A, '
+             'and that the credit settled to the customer in B. '
+             'The customer then bears $20 in each history, while the firm\'s net outlay is $50 in A and $80 in B. ',
              'In B, a later $30 recovery paid to the firm cuts its outlay to $50 and leaves the customer\'s loss at $20. '
              'A settled $10 reversal of the customer\'s credit then raises that loss to $30 and cuts the outlay to $40. ',
              'A reversal or correction record revises a report. It does not show that cash moved back.'):
