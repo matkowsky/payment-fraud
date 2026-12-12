@@ -413,8 +413,11 @@ for said in ('the report states two of the seven tactics as fact, and both are t
              'at least 49 trade names on file with the state', 'The receiver wrote to 45 financial institutions, and 34 are marked',
              'S10.1 marks this complaint as alleging T2, T3, T6 and T7', 'Three marks are unclear.',
              'All three results fixed in advance as counting against the records occur here, at least in part.',
-             'One result fits the records, by analogy only.'):
+             'One result fits the records, by analogy only.',
+             'A deposit linked to the underlying customer payment or to a reserve-release entry could distinguish them; '
+             'seller and date alone could not. What the companies\' programs recorded is unknown.'):
     assert said in sbody, said
+assert 'A payment record that keeps its seller and date would tell them apart' not in sbody
 assert 'Three court records were then read against the specification (S10.2 to S10.4)' in sbody  # Supplement S12.9
 assert body.count('Three court records describe most of those tactics and mark a limit') == 1 and '| Court records describe most tactics |' in sbody
 assert 'tactics as fact' not in body  # the reports are not court findings
