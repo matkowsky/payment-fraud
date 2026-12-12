@@ -277,6 +277,24 @@ sys.path.insert(0, str(B / 'tools'))
 from outcome_conformance import run_conformance
 outcome = run_conformance()
 assert outcome == {'valid_records': 27, 'invalid_cases': 26, 'rules_exercised': 15}, outcome
+# Funding example (Supplement S4.2): the worked arithmetic matches the sentences that state it.
+loss = 100
+cust_a, firm_a = loss - 30 - 50, 50             # A: $30 recovered to the customer, $50 credit funded by the firm
+cust_b, firm_b = loss - 0 - 80, 80              # B: nothing recovered, $80 credit funded by the firm
+assert (cust_a, cust_b, firm_a, firm_b) == (20, 20, 50, 80)
+firm_b -= 30                                    # a later $30 recovery paid to the firm
+assert (cust_b, firm_b) == (20, 50)
+cust_b, firm_b = cust_b + 10, firm_b - 10       # a settled $10 reversal of the customer's credit
+assert (cust_b, firm_b) == (30, 40)
+for line in ('A customer loses $100. In history A, $30 is recovered to the customer and the firm funds a $50 credit. '
+             'In history B, nothing is recovered and the firm funds an $80 credit. A report stating $80 fits both. ',
+             'Suppose separate ledger records show that both the recovery and the credit settled to the customer in A, '
+             'and that the credit settled to the customer in B. '
+             'The customer then bears $20 in each history, while the firm\'s net outlay is $50 in A and $80 in B. ',
+             'In B, a later $30 recovery paid to the firm cuts its outlay to $50 and leaves the customer\'s loss at $20. '
+             'A settled $10 reversal of the customer\'s credit then raises that loss to $30 and cuts the outlay to $40. ',
+             'A reversal or correction record revises a report. It does not show that cash moved back.'):
+    assert line in sbody, line
 # Query-run and release schema (Supplement S4.4): the same test, plus four necessity pairs, and the joint case under
 # XR-01 with its two cross-requirement pairs.
 from investigation_conformance import run_conformance as run_investigation
@@ -395,8 +413,11 @@ for said in ('the report states two of the seven tactics as fact, and both are t
              'at least 49 trade names on file with the state', 'The receiver wrote to 45 financial institutions, and 34 are marked',
              'S10.1 marks this complaint as alleging T2, T3, T6 and T7', 'Three marks are unclear.',
              'All three results fixed in advance as counting against the records occur here, at least in part.',
-             'One result fits the records, by analogy only.'):
+             'One result fits the records, by analogy only.',
+             'A deposit linked to the underlying customer payment or to a reserve-release entry could distinguish them; '
+             'seller and date alone could not. What the companies\' programs recorded is unknown.'):
     assert said in sbody, said
+assert 'A payment record that keeps its seller and date would tell them apart' not in sbody
 assert 'Three court records were then read against the specification (S10.2 to S10.4)' in sbody  # Supplement S12.9
 assert body.count('Three court records describe most of those tactics and mark a limit') == 1 and '| Court records describe most tactics |' in sbody
 assert 'tactics as fact' not in body  # the reports are not court findings
