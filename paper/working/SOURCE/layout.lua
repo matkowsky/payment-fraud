@@ -38,7 +38,9 @@ function Table(t)
  elseif n==5 and s:match('SDK file') then widths={.11,.23,.10,.36,.20}
  elseif n==5 then widths={.22,.07,.14,.17,.40}
  elseif n==4 and s:match('^Family') then widths={.47,.11,.23,.19}
+ elseif n==4 and s:match('^Procedure') then widths={.235,.215,.28,.27} -- S11.1: the first column names each procedure
  elseif n==4 then widths={.05,.30,.23,.42}
+ elseif n==3 and s:match('^Requirement') and s:match('Nearest precedents') then widths={.115,.57,.315} -- S9.1: most text is in the middle column
  elseif n==3 and s:match('^Requirement') then widths={.11,.36,.53} -- manuscript Table 1: records and rules
  elseif n==3 and s:match('^Evaluation') then widths={.20,.13,.67} -- manuscript Table 3
  elseif n==3 and s:match('^Question and observations') then widths={.42,.25,.33} -- manuscript Table 2
@@ -46,7 +48,7 @@ function Table(t)
  elseif n==2 and s:match('^Disposition') then widths={.20,.80}
  elseif n==2 then widths={.25,.75} end
  if widths then for i,w in ipairs(widths) do t.colspecs[i][2]=w end end
- if FORMAT:match('latex') then local sz=(n==10 or n==7 or s:match('^Requirement') or s:match('^SDK file')) and [[\begingroup\footnotesize]] or [[\begingroup\small]]; if s:match('^Store or shared requirement') then sz=[[\begingroup\small\renewcommand{\arraystretch}{1.04}]] end; return {pandoc.RawBlock('latex',sz),t,pandoc.RawBlock('latex',[[\endgroup]])} end
+ if FORMAT:match('latex') then local sz=(n==10 or n==7 or (n==4 and s:match('Required response')) or s:match('^Requirement') or s:match('^SDK file')) and [[\begingroup\footnotesize]] or [[\begingroup\small]]; if s:match('^Store or shared requirement') then sz=[[\begingroup\small\renewcommand{\arraystretch}{1.04}]] end; return {pandoc.RawBlock('latex',sz),t,pandoc.RawBlock('latex',[[\endgroup]])} end
  return t
 end
 local function table_key(text)
