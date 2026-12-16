@@ -209,11 +209,11 @@ New evidence may require correcting or retracting released intelligence; the cor
 
 ## 8. Hypothetical investigations and public cases
 
-Two traces apply the specification to fixed hypothetical observations. Table 1 shows the records each requirement adds and summarizes the 29 cross-record rules: OR rules govern outcome records, IR rules investigation records, and XR-01 joins them; Supplement S6 gives each trace's reasoning and arithmetic.
+Two traces apply the specification to fixed hypothetical observations. Table 1 shows the records each requirement adds and summarizes the 29 cross-record rules: OR rules govern outcome records, IR rules investigation records, and XR-01 joins them; Supplement S6 gives each trace's reasoning and arithmetic. The reference checkers test recorded fields and links; they do not establish complete query retrieval, authenticated human approval or agreement between a claim's wording and its fields (Supplement S4.4).
 
 ### 8.1 Trace A: an exposed key and a changed payout destination
 
-A repository scan finds a publicly visible API key, and a human asks whether it enabled account compromise and payout redirection. Nineteen minutes after publication, requests through a residential proxy range create a webhook endpoint, change the payout destination and accelerate the payout schedule. The next day, delayed records show the same verified destination on two other accounts before exposure.
+A repository scan finds a publicly visible API key, and a human asks whether it enabled account compromise and payout redirection. Nineteen minutes after publication, requests through a residential proxy range create a webhook endpoint, change the payout destination and accelerate the payout schedule. The trace assumes the key permits these changes. The next day, delayed records show the same verified destination on two other accounts before exposure.
 
 ### 8.2 Trace B: linked storefronts and dispute activity
 
@@ -259,7 +259,7 @@ Three court records, an appeals opinion and two receivers' reports [@EleventhCir
 
 ### 8.6 What AI models conclude from the two traces
 
-Each run used 30 sessions per condition for each of eight models, including Claude (Supplement S8). Two were added after six were scored. Both vendors' models helped write the paper. Claude drafted comparison records from provider documentation (Section 2.4) after the key and first results were read. Against those records, C1 to C3 yielded fewer counted errors in 4 of 32 planned second-run comparisons and more in 2 (Fisher exact tests, Holm correction). Eleven showed no significant difference and 15 had no errors. Counting Fable's 13 excluded, unusable comparison replies as error-free adds one pair each way. A post hoc correction over the 17 pairs with errors raises the favorable count to 8. In the four favorable pairs the records supplied search coverage (two) or the lack of a reporting window (two). The unvalidated key penalizes reading silence as weak evidence of legitimacy. Both reversals concern A2, which asks about any missed evidence. Two first-run Fable replies excluded the late link but disagreed whether the unflagged burst was a miss. A2 cannot isolate use of learned time. No investigators participated.
+Each run used 30 sessions per condition for each of eight models, including Claude (Supplement S8). Two were added after six were scored. Both vendors' models helped write the paper. Claude drafted comparison records from provider documentation (Section 2.4) after the key and first results were read. Against those records, C1 to C3 yielded fewer counted errors in 4 of 32 planned second-run comparisons and more in 2 (Fisher exact tests, Holm correction). Eleven did not reach statistical significance and 15 had no counted errors. Counting Fable's 13 excluded, unusable comparison replies as error-free adds one pair each way. A post hoc correction over the 17 pairs with errors raises the favorable count to 8. In the four favorable pairs the records supplied search coverage (two) or the lack of a reporting window (two). The unvalidated key penalizes reading silence as weak evidence of legitimacy. Both reversals concern A2, which asks about any missed evidence. Two first-run Fable replies excluded the late link but disagreed whether the unflagged burst was a miss. A2 cannot isolate use of learned time. No investigators participated.
 
 ## 9. Evaluating the specification
 

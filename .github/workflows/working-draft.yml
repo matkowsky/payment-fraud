@@ -49,6 +49,8 @@ jobs:
         working-directory: paper/working
       - run: python3 tools/agent_test/test_agent_test.py
         working-directory: paper/working
+      - run: python3 tools/closed_case_audit/test_summarize.py
+        working-directory: paper/working
       - name: Install the PDF tools the review package test needs
         run: |
           sudo apt-get update
@@ -107,6 +109,7 @@ jobs:
           python3 tools/test_iterate.py
           python3 tools/test_journal_build.py
           python3 tools/test_correction_cutoff.py
+          python3 tools/closed_case_audit/test_summarize.py
           python3 tools/revision_status.py manifest
           python3 tools/revision_status.py check
       - name: Commit generated status and document updates
