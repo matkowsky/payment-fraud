@@ -1217,6 +1217,14 @@
       "merged_at": "2026-12-17T18:30:26Z",
       "merged_by": "matkowsky",
       "credit": "Recorded in PR #171."
+    },
+    {
+      "pr": 173,
+      "title": "Retain unknown audit impacts and clarify evidence limits",
+      "merge_commit_sha": "693a2318ab4f5962d7c96cff9a626273a12c3c75",
+      "merged_at": "2026-12-17T18:36:01Z",
+      "merged_by": "matkowsky",
+      "credit": "Jointly drafted by Jonathan Matkowsky and ChatGPT (OpenAI), from Jonathan's direction and the editorial feedback. ChatGPT implemented and ran producer checks. Separate AI reviewers assess the fixed candidate; their findings, any Claude review, maintainer acceptance and publication are distinct."
     }
   ]
 }

@@ -819,7 +819,10 @@ Two traces apply the specification to fixed hypothetical observations.
 Table 1 shows the records each requirement adds and summarizes the 29
 cross-record rules: OR rules govern outcome records, IR rules
 investigation records, and \mbox{XR-01} joins them; Supplement S6 gives
-each trace's reasoning and arithmetic.
+each trace's reasoning and arithmetic. The reference checkers test
+recorded fields and links; they do not establish complete query
+retrieval, authenticated human approval or agreement between a claim's
+wording and its fields (Supplement S4.4).
 
 \hypertarget{trace-a-an-exposed-key-and-a-changed-payout-destination}{%
 \subsection{Trace A: an exposed key and a changed payout
@@ -829,8 +832,9 @@ A repository scan finds a publicly visible API key, and a human asks
 whether it enabled account compromise and payout redirection. Nineteen
 minutes after publication, requests through a residential proxy range
 create a webhook endpoint, change the payout destination and accelerate
-the payout schedule. The next day, delayed records show the same
-verified destination on two other accounts before exposure.
+the payout schedule. The trace assumes the key permits these changes.
+The next day, delayed records show the same verified destination on two
+other accounts before exposure.
 
 \hypertarget{trace-b-linked-storefronts-and-dispute-activity}{%
 \subsection{Trace B: linked storefronts and dispute
@@ -1051,11 +1055,11 @@ Both vendors' models helped write the paper. Claude drafted comparison
 records from provider documentation (Section 2.4) after the key and
 first results were read. Against those records, C1 to C3 yielded fewer
 counted errors in 4 of 32 planned second-run comparisons and more in 2
-(Fisher exact tests, Holm correction). Eleven showed no significant
-difference and 15 had no errors. Counting Fable's 13 excluded, unusable
-comparison replies as error-free adds one pair each way. A post hoc
-correction over the 17 pairs with errors raises the favorable count to
-8. In the four favorable pairs the records supplied search coverage
+(Fisher exact test, Holm correction). Eleven did not reach statistical
+significance and 15 had no counted errors. Counting Fable's 13 excluded,
+unusable comparison replies as error-free adds one pair each way. A post
+hoc correction over the 17 pairs with errors raises the favorable count
+to 8. In the four favorable pairs the records supplied search coverage
 (two) or the lack of a reporting window (two). The unvalidated key
 penalizes reading silence as weak evidence of legitimacy. Both reversals
 concern A2, which asks about any missed evidence. Two first-run Fable
