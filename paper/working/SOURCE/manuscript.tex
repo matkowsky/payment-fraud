@@ -144,7 +144,7 @@ Jonathan Matkowsky
 
 New York, New York. Correspondence: Jonathan@matkowsky.com
 
-16 December 2026 · Accepted working draft for version 1.1 · Not
+17 December 2026 · Accepted working draft for version 1.1 · Not
 published · Not peer reviewed
 
 \FloatBarrier
@@ -868,14 +868,14 @@ chargeback on that attempt. It may still produce a complaint or incident
 finding. A payout hold changes when funds move, not when a dispute can
 arrive.
 
-Network and bank rules set each channel's window, its clock-start event
-and whether it adjudicates a report's truth; on bank-debit rails, a
-dispute inside the no-questions window is honored without adjudication
+Network and bank rules specify when a reporting window starts, how long
+it lasts and whether the channel adjudicates a report's truth. Stripe
+describes bank-debit disputes honored without adjudication within a
+specified window
 {[}\protect\hyperlink{ref-Stripe2026SEPADebit}{42},\protect\hyperlink{ref-Stripe2026ACHTerms}{43}{]}.
-These rules were read from Stripe's guides, not the networks' own
-documents, so each channel record names them and the decision's effect
-on the channel: closed, delayed, changed in meaning, none or unknown
-(Supplement S11.4).
+Supplement S4.1 compares the clocks. Each channel record names the rule.
+Each decision records its effect per channel (closed, delayed, changed
+in meaning, none or unknown).
 
 \textbf{Truth: the report may be wrong.} Bad-faith disputes and
 fabricated refund evidence can make the adversary a source of outcome
@@ -1170,21 +1170,23 @@ findings, and one model read each record once.
 \subsubsection{8.6 What AI models conclude from the two
 traces}\label{what-ai-models-conclude-from-the-two-traces}}
 
-Eight AI models from two vendors whose models also helped write this
-paper answered written versions of the traces, 30 sessions per model and
-condition (Supplement S8). The comparison records, modeled on what
-providers already document (Section 2.4), were written after the answer
-key and first run's results were read, and two models were added after
-six models' results were read. Of 32 comparisons planned in advance
-(Fisher exact tests, Holm correction), errors were more frequent with
-these records than with the C1 to C3 records in 4 and less frequent in
-2; 11 showed no difference, and 15 had no errors in either condition.
-One model's 13 unusable replies are excluded; counted as no error, they
-add one pair each way. Correcting over only the 17 pairs with errors
-would make 8 pairs favorable, not 4. The key is not validated: both
-reversals concern a question an earlier visible burst also answers, and
-two favorable pairs score ``silence is weak evidence'' as an error where
-no reporting window exists. The models are not investigators.
+Each run used 30 sessions per condition for each of eight models,
+including Claude (Supplement S8). Two were added after six were scored.
+Both vendors' models helped write the paper. Claude drafted comparison
+records from provider documentation (Section 2.4) after the key and
+first results were read. Against those records, C1 to C3 yielded fewer
+counted errors in 4 of 32 planned second-run comparisons and more in 2
+(Fisher exact tests, Holm correction). Eleven showed no significant
+difference and 15 had no errors. Counting Fable's 13 excluded, unusable
+comparison replies as error-free adds one pair each way. A post hoc
+correction over the 17 pairs with errors raises the favorable count to
+8. In the four favorable pairs the records supplied search coverage
+(two) or the lack of a reporting window (two). The unvalidated key
+penalizes reading silence as weak evidence of legitimacy. Both reversals
+concern A2, which asks about any missed evidence. Two first-run Fable
+replies excluded the late link but disagreed whether the unflagged burst
+was a miss. A2 cannot isolate use of learned time. No investigators
+participated.
 
 \FloatBarrier
 

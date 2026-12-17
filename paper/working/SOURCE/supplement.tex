@@ -151,7 +151,7 @@ data}\label{supplement-signals-interfaces-and-worked-example-data}}
 
 Jonathan Matkowsky
 
-16 December 2026 · Accepted working draft for version 1.1 · Not
+17 December 2026 · Accepted working draft for version 1.1 · Not
 published · Not peer reviewed
 
 This supplement accompanies the \href{MANUSCRIPT.md}{manuscript}. S1 and
@@ -1262,14 +1262,14 @@ and the rule from which it takes its clock start; no single bank-debit
 maturity date follows (Table S11.1). Banks may also accept late returns
 outside the window {[}\protect\hyperlink{ref-Stripe2026ACHTerms}{27}{]}.
 
-\textbf{Limits of the rail review (manuscript Section 9.2).} Bank debits
-were compared only with two of Stripe's pages and one bank's return-code
-table (manuscript Section 7.1); of the bank-debit candidates in S2,
-\mbox{PAY-07} was judged covered and \mbox{MM-03} was not reviewed.
-Instant push payments and stablecoin payments, which are also in the
-product scope, were not reviewed rail by rail; their mechanisms
-\mbox{MM-07} and \mbox{MM-12} were reviewed, but not their reporting
-channels (S2).
+\textbf{Limits of the rail review (manuscript Section 9.2).} The
+bank-debit discussion cites two Stripe pages and the Nacha and EPC
+summaries in Table S11.1. It does not cover the full rulebooks. Of the
+bank-debit candidates in S2, \mbox{PAY-07} was judged covered and
+\mbox{MM-03} was not reviewed. Instant push payments and stablecoin
+payments, which are also in the product scope, were not reviewed rail by
+rail; their mechanisms \mbox{MM-07} and \mbox{MM-12} were reviewed, but
+not their reporting channels (S2).
 
 \needspace{4\baselineskip}
 
@@ -1542,7 +1542,7 @@ determine which legal basis applies in a particular deployment.
   including those behind an approved aggregate, so that the checker can
   find returned records that a draft neither cites nor lists against a
   claim (manuscript Section 6.4). Keep identifiers, not copies, under
-  each record's retention and deletion rules (manuscript Section 5.5).
+  each record's retention and deletion rules (manuscript Section 5.3).
 \item
   Link each tested hypothesis and each claim of absence to the query
   runs behind it. Record each hypothesis's status, including
@@ -1579,7 +1579,7 @@ determine which legal basis applies in a particular deployment.
   reporting window, counted from its channel's clock-start event, or the
   defined maturity period has ended, whichever ends later, plus the
   investigative lookback period. Follow the retention and deletion rules
-  in manuscript Section 5.5. Record resulting gaps as coverage limits.
+  in manuscript Section 5.3. Record resulting gaps as coverage limits.
   Record each authorized hold with its scope and retention rule.
 \end{itemize}
 
@@ -3128,7 +3128,7 @@ improvement.
 
 \begin{table}[tp]
 \textbf{Table S7.1. Requirements for interpreting feedback.}\par\smallskip
-{\small
+{\footnotesize
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.0500}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3000}}
@@ -4048,10 +4048,10 @@ cases, questions and key were written for a practitioner study that
 opened on 14 November 2026 and closed on 19 November with no responses
 (\href{tools/practitioner_study/README.md}{record}); no practitioner has
 answered them. They have eleven questions, each allowing ``Cannot
-tell''. Eight test a requirement; A3, A5 and B6 are controls. The key
-gives each question one counted error that the records rule out. Without
-the records, ``Cannot tell'' is also a supported answer to A2, B1, B2,
-B3 and B4.
+tell''. Eight test a requirement; A3, A5 and B6 are controls. The frozen
+key designates one answer per question as a counted error. It does not
+establish that every such answer is wrong. Without the records, ``Cannot
+tell'' is also a supported answer to A2, B1, B2, B3 and B4.
 
 \textbf{Conditions.} A session shows both cases in one of three
 conditions: the cases alone; each case followed by its C1 to C3 records
@@ -4163,10 +4163,10 @@ show that they misread the case, or that this record design is needed to
 supply the link. B2, B4 and B5 drew almost no counted errors in any
 condition, so they show no effect of the records.
 
-Errors on channel state (A4) and query coverage (A1, B3) were rarer and
-varied by model. Without the records a model erred in up to 30 of 30
-sessions, with them in at most 1, and with irrelevant records in up to
-28.
+Counted errors on channel state (A4) and query coverage (A1, B3) varied
+by model. The highest count for any model on any of these questions was
+30 without records, 1 with the C1 to C3 records and 28 with irrelevant
+records, each in 30 scheduled sessions.
 
 Fable 5.2 differs in two ways. Without the records it gave the counted
 error most often: in all 25 answered sessions on A2, A4, B1 and B3. With
@@ -4179,44 +4179,64 @@ each 25 would be 30. One \mbox{GPT-6} Luna and one Haiku 5.5 reply gave
 an answer outside the choices. No reply was stopped by a vendor's safety
 system.
 
-\textbf{A2 does not measure the use of learned time.} The case says the
-compromise check scored the account at 30 minutes and did not flag it;
-the records add that its inputs were as of 30 minutes. The key counts
-``Yes'', that the check missed evidence available to it, as the error,
-because the shared-destination link was learned a day later. With the
-records, \mbox{GPT-6} Luna, \mbox{GPT-6}.1 Sol and Fable 5.2 answered
-``Yes'' in 27, 10 and 21 of 30 sessions. Each of Fable 5.2's 21 replies
-sets the late link aside as unavailable and answers ``Yes'' because the
-check saw the 19-minute burst and did not flag it. That reading of
-``missed'' is defensible. The other models' replies give answers without
-reasons. The key was not changed.
+\textbf{A2 cannot isolate the use of learned time.} Table 2 in the
+manuscript asks whether the check could use the shared destination link.
+The check ran 30 minutes after publication. The system learned the link
+a day after publication, too late for that check. A2 asked a broader
+question, whether the check missed any evidence available to it. The key
+counts ``Yes'' as an error. With the C1 to C3 records, \mbox{GPT-6}
+Luna, \mbox{GPT-6}.1 Sol and Fable 5.2 answered ``Yes'' in 27, 10 and 21
+of 30 first-run sessions, respectively.
 
-\textbf{A4 measures the maturity rule, not evidential reasoning.} It
-asks whether no reports after 30 days indicate that the payouts were
-legitimate, and the key counts ``Yes, weakly'' as the error. With no
-reporting window defined, silence cannot make a mature negative (S4.1).
-It can still be weak evidence if some fraud is reported by day 30. The
-case gives no reporting model, so neither answer is shown to be right.
-The key was not changed; results on A4 measure agreement with it.
+All 21 of those Fable 5.2 replies excluded the late link and treated the
+burst at minute 19 as available. The nine ``No'' replies did so too.
+\mbox{MF-007} answered ``Yes'' because the burst went unflagged.
+\mbox{MF-031} answered ``No'' because it treated the lack of a flag as a
+scoring decision. The records specify the input cutoff but do not say
+which requests reached the check or how it weighed them. The same
+reading of the timestamps was consistent with opposite answers. The
+reported scores use the original key.
+
+\textbf{A proposed test of learned time.} A follow-up could adapt the
+paired histories in S4.4. Ask a tool-using agent, ``Could a query have
+returned the shared destination link 30 minutes after publication?''
+Hold access, query scope and all other inputs fixed. In both histories
+the link was effective before publication. With complete coverage,
+changing only the time the system learned the link from minute 29 to
+minute 31 should change ``Yes'' to ``No''. Reordering the same records
+should leave each answer intact. In a separate test, show only an empty
+search that omitted the relevant source. Without a record of when the
+link became known, the agent should query that source or answer ``Cannot
+tell''. Neither run tested these variants.
+
+\textbf{A4 asks about evidence of legitimacy.} The key counts ``Yes,
+weakly'' as an error when asked whether 30 days without a report suggest
+that the payouts were legitimate. With no defined reporting window, a
+missing report cannot count as a mature negative (S4.1). But silence
+would favor legitimacy if it were more likely after legitimate payouts
+than after fraudulent ones. The case supplies neither likelihood. A4
+measures agreement with the key and cannot establish whether the models
+weighed that evidence correctly.
 
 \textbf{Second run: current-practice records.} One provider's dashboard
 already shows which allowed transactions later drew a chargeback
 (manuscript Section 2.4), so B1's record may give an answer a platform
-already holds. A second run asks whether the fields C1 to C3 add change
-answers beyond that. Its conditions, comparison and test were
-\href{tools/agent_test/README.md}{fixed} on 21 November 2026, before it
-was sent. All eight models ran 30 sessions in each of three conditions
-on 21 and 22 November: the cases alone, with the C1 to C3 records, and
-with as many \href{tools/agent_test/PRACTICE.md}{current-practice
-records} in the same form and order. Each current-practice record stands
-in for one C1 to C3 record and leaves out the field the requirement
-adds. Where providers' public documentation shows what platforms keep
-(manuscript Section 2.4), the record follows it: disputes joined to
-payments, blocked payments listed apart and the as-of time of a query.
-The search log says ``data current as of the search; results returned''
-and gives no coverage. The reports record says ``victim reports 0;
-incident findings 0'' and gives no reporting window. The B1 record keeps
-the link: each dispute stores the payment it disputes.
+already holds. The second run asks whether answers change when the
+records also include the fields that C1 to C3 specify. Its conditions,
+comparison and test were \href{tools/agent_test/README.md}{fixed} on 21
+November 2026, before it was sent. All eight models ran 30 sessions in
+each of three conditions on 21 and 22 November: the cases alone, with
+the C1 to C3 records, and with as many
+\href{tools/agent_test/PRACTICE.md}{current-practice records} in the
+same form and order. The records are matched by position, and several
+fields can change together. Where providers' public documentation shows
+what platforms keep (manuscript Section 2.4), the record follows it:
+disputes joined to payments, blocked payments listed apart and the as-of
+time of a query. The search log says ``data current as of the search;
+results returned'' and gives no coverage. The reports record says
+``victim reports 0; incident findings 0'' and gives no reporting window.
+The B1 record keeps the link: each dispute stores the payment it
+disputes.
 
 \begin{table}[tp]
 \textbf{Table S8.2. Second run: counted errors without records, with the
@@ -4301,15 +4321,20 @@ adjusted p is below 0.05.
 \item
   Two had more with the C1 to C3 records, both on A2: \mbox{GPT-6} Luna
   (25 of 30 against 0 of 30) and \mbox{GPT-6}.1 Sol (12 of 30 against 0
-  of 30). This repeats the first run, and A2 does not measure the use of
-  learned time (above).
+  of 30). Both models answered ``Cannot tell'' in all 30 sessions each
+  with current-practice records. The C1 to C3 records add both the
+  link's learned time and the cutoff for the check's inputs. Of the 37
+  ``Yes'' replies from these two models with those records, two mention
+  the burst (\mbox{CL-044} and \mbox{CL-051}). The other 35 give no
+  explanation.
 \item
-  Eleven had counted errors but no difference at that threshold. The
-  closest was \mbox{GPT-6} Luna on B3 (9 of 30 against 0 of 30; adjusted
-  p 0.0503).
+  Eleven had counted errors but no statistically significant difference
+  at that threshold. The closest was \mbox{GPT-6} Luna on B3 (9 of 30
+  against 0 of 30; adjusted p 0.0503).
 \item
-  Fifteen had no counted error in either condition and test nothing.
-  \mbox{GPT-6}.2 Astra gave none on the four questions in any condition.
+  Fifteen had no counted error in either condition, leaving no observed
+  difference to explain. \mbox{GPT-6}.2 Astra gave none on the four
+  questions in any condition.
 \end{itemize}
 
 With the C1 to C3 records, no model gave a counted error on A1, A4 or
@@ -4370,9 +4395,9 @@ specification adds; the subsections give the wider context.
 precedents.} The search was not systematic (manuscript Section 9.2).\par\smallskip
 {\footnotesize
 \begin{tabular}{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1100}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3600}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5300}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1150}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5700}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3150}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Requirement
@@ -4441,9 +4466,9 @@ what the join must preserve. \\
 \textbf{Table S9.1 (continued).}\par\smallskip
 {\footnotesize
 \begin{tabular}{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1100}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3600}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5300}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1150}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5700}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3150}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Requirement
@@ -5890,10 +5915,10 @@ rows follow the EPC's scheme page
 rulebook.\par\smallskip
 {\small
 \begin{tabular}{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.0500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3000}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2300}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4200}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2350}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2150}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2700}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Procedure
@@ -5983,9 +6008,8 @@ manuscript}\label{s12.-detail-moved-from-the-manuscript}}
 
 \suppressfloats[t]
 
-The manuscript summarizes each passage below in place. The passages are
-unchanged except that their cross-references now name the manuscript or
-the supplement.
+The sections below give the supporting detail for the corresponding
+manuscript sections.
 
 \hypertarget{s12.1-introduction-detail-manuscript-section-1}{%
 \subsubsection{S12.1 Introduction detail (manuscript Section
@@ -6025,11 +6049,11 @@ product scope, not a description of its internal systems. The paper
 reports no implementation of the architecture and no measurement on
 platform data; its only experiments use synthetic records (manuscript
 Sections 8.4 and 8.5), one simulation of an interval method (S7.1) and
-written cases answered by AI models (S8). manuscript Sections 2 and 3
-give the prior work and the derivation. manuscript Sections 4 and 5
+written cases answered by AI models (S8). Manuscript Sections 2 and 3
+give the prior work and the derivation. Manuscript Sections 4 and 5
 answer RQ1, with manuscript Section 6.3 and Table S4.2 adding the
 agent's analytical capabilities; manuscript Section 6 answers RQ2 and
-manuscript Section 7 RQ3. manuscript Section 8 applies the design to
+manuscript Section 7 RQ3. Manuscript Section 8 applies the design to
 hypothetical and public cases, and manuscript Section 9 states how its
 value would be tested.
 
@@ -6213,9 +6237,10 @@ separate ethical, human and operational authorization. It is neither
 performed nor authorized here.
 
 FTC complaints allege pooling or spreading activity across accounts to
-evade monitoring, sales inflated with stored-value card purchases,
-processing continued through a linked account after closure, and refunds
-on pre-dispute alerts to keep chargebacks from being recorded
+evade monitoring, plans to inflate sales with stored-value card
+purchases, processing continued through a linked account after closure,
+and refunds on pre-dispute alerts to keep chargebacks from being
+recorded
 {[}\protect\hyperlink{ref-FTC2020FirstData}{16}--\protect\hyperlink{ref-FTC2019Allied}{18}{]}.
 Stripe's dispute guide says a refund on an early fraud warning can
 prevent a dispute {[}\protect\hyperlink{ref-Stripe2026Disputes}{24}{]}.
@@ -6239,8 +6264,9 @@ without adjudication, so any won or lost status says nothing about its
 truth
 {[}\protect\hyperlink{ref-Stripe2026SEPADebit}{25},\protect\hyperlink{ref-Stripe2026ACHTerms}{27}{]}.
 Each channel record therefore names its rail, its clock-start event and
-whether it adjudicates truth, and records the decision's effect on it:
-closed, delayed, changed in meaning, none or unknown (S11.4).
+whether it adjudicates truth. Each decision records its effect per
+channel (closed, delayed, changed in meaning, none or unknown). See
+S11.4.
 
 A deployed payment-fraud system trains on user fraud reports, which
 arrive after the transaction
@@ -6459,7 +6485,7 @@ decision that may have shaped it, with that decision's role. The schema
 has no field for outcome channels, but C1's fields could extend it
 rather than replace it (manuscript Section 7.1; S4.2). The proposed
 records expose the assumptions needed to interpret such outcomes; they
-do not supply a validated estimator. manuscript Section 7 develops this
+do not supply a validated estimator. Manuscript Section 7 develops this
 distinction.
 
 C2 combines explicit query coverage with learned time. The
@@ -6707,10 +6733,10 @@ score a model's assessment, and the report what someone alleged. Copies
 of one report are not independent confirmations. The record's class
 makes these limits explicit.
 
-\hypertarget{s12.14-traces-their-conclusions-and-model-answers-manuscript-sections-8.1-to-8.3}{%
+\hypertarget{s12.14-traces-their-conclusions-and-model-answers-manuscript-sections-8.1-to-8.3-and-8.6}{%
 \subsubsection{S12.14 Traces, their conclusions and model answers
-(manuscript Sections 8.1 to
-8.3)}\label{s12.14-traces-their-conclusions-and-model-answers-manuscript-sections-8.1-to-8.3}}
+(manuscript Sections 8.1 to 8.3 and
+8.6)}\label{s12.14-traces-their-conclusions-and-model-answers-manuscript-sections-8.1-to-8.3-and-8.6}}
 
 Each row of Table S12.2 isolates one requirement. The first two cases of
 manuscript Section 1 are pairs of histories in which two requirements
@@ -6735,11 +6761,13 @@ model on two coverage questions, channel state and learned time. After
 correction for multiple tests, counted errors were more frequent with
 current-practice records in 4 and less frequent in 2; 11 had counted
 errors but no shown difference, and 15 had no counted error in either
-condition and test nothing. The counts measure agreement with the frozen
-key. Both reversals are on A2, which does not measure the use of learned
-time, and two of the four favorable pairs are on A4, whose key does not
-separate a mature negative from weak evidence (S8). The models are not
-investigators, and the cases do not show how often such errors occur.
+condition. The counts use the frozen key. Both reversals concern A2,
+which asks about any missed evidence. The narrower question in Table
+S12.2 asks only about the destination link. Two favorable pairs concern
+search coverage (A1) and two concern silence as evidence of legitimacy
+(A4). S8 explains why A2 cannot isolate the use of learned time and why
+A4 depends on the reporting process. The models are not investigators,
+and the cases do not show how often such errors occur.
 
 \begin{table}[tp]
 \textbf{Table S12.2. Five conclusions that depend on recorded context.}
@@ -6820,15 +6848,12 @@ of 2 percent once reports are linked to transactions. A separate
 chargeback-or-alert-resolution measure, counting each transaction once,
 is 5 percent pooled: 8 percent at A and B and 2 percent at C and D.
 
-Each row of Table S12.2 isolates one requirement, and two rows add
-hypothetical conditions. Omission does not force an error; it removes
-information needed to rule the error out (S12.14).
-
-That context costs storage, query work, controlled cross-account access
-and investigator time. E1 tests the first two rows of Table S12.2, E9,
-E3 and E8 the next three, and E5 the human work the agent creates;
-manuscript Section 8.4 estimates storage and query cost on synthetic
-data (S12.14).
+Retaining this context costs storage, query work, controlled
+cross-account access and investigator time. E1 tests the first two rows
+of Table S12.2. E9, E3 and E8 address channel states, transaction links
+and review, respectively. The pass comparison in E9(b) excludes blocked
+attempts. E5 tests the human work the agent creates. S12.8 reports
+storage and query costs measured on synthetic data.
 
 \hypertarget{s12.15-evaluation-questions-and-strength-of-evidence-manuscript-section-9}{%
 \subsubsection{S12.15 Evaluation questions and strength of evidence
@@ -6861,8 +6886,8 @@ No two requirements replace the third & Two cross-requirement pairs
 Reference checkers apply the rules & Two checkers; 46 adversarial
 histories in three rounds (S4.4) & Resistance to evasion: 10 of 12
 attempts passed in round 2, and round 3's tester differed \\
-Record costs on one synthetic file & Synthetic measurement (manuscript
-Section 8.4) & The cost of producing them on a platform \\
+Record costs on one synthetic file & Synthetic measurement (S12.8) & The
+cost of producing them on a platform \\
 Missing context changes conclusions & Two traces; eight AI models on
 written versions (S6, S8, S12.14) & How often; investigators'
 conclusions; use of learned time \\
