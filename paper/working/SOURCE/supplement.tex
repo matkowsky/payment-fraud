@@ -1122,8 +1122,7 @@ account histories and report-to-transaction links \\
   Keep versions of linked-entity clusters and their membership rules.
   Record end customers separately for each business. Record each link's
   permitted purpose and scope. A link across businesses also records its
-  authorization for that identifier type (manuscript Sections 5.2 and
-  5.5).
+  authorization for that identifier type (manuscript Section 5.3).
 \end{itemize}
 
 \needspace{4\baselineskip}
@@ -6002,9 +6001,9 @@ transaction once. Table S7.1 summarizes the resulting requirements.
 
 \FloatBarrier
 
-\hypertarget{s12.-detail-moved-from-the-manuscript}{%
-\subsection{S12. Detail moved from the
-manuscript}\label{s12.-detail-moved-from-the-manuscript}}
+\hypertarget{s12.-further-specification-and-evaluation-detail}{%
+\subsection{S12. Further specification and evaluation
+detail}\label{s12.-further-specification-and-evaluation-detail}}
 
 \suppressfloats[t]
 
@@ -6051,20 +6050,20 @@ platform data; its only experiments use synthetic records (manuscript
 Sections 8.4 and 8.5), one simulation of an interval method (S7.1) and
 written cases answered by AI models (S8). Manuscript Sections 2 and 3
 give the prior work and the derivation. Manuscript Sections 4 and 5
-answer RQ1, with manuscript Section 6.3 and Table S4.2 adding the
-agent's analytical capabilities; manuscript Section 6 answers RQ2 and
-manuscript Section 7 RQ3. Manuscript Section 8 applies the design to
-hypothetical and public cases, and manuscript Section 9 states how its
-value would be tested.
+address RQ1, with Section 6.3 and Table S4.2 adding the agent's
+analytical capabilities; Section 6 addresses RQ2 and Section 7 addresses
+RQ3. Manuscript Section 8 applies the design to hypothetical and public
+cases, and manuscript Section 9 states how its value would be tested.
 
-Each possibility calls for a different conclusion and a different next
-step. The case rests on a short list of records: the control decision on
-the attempt, the state of its chargeback channel and a dated reading of
-that channel (C1); the query run with its coverage (C2); and the draft,
-the release decision and the released item (C3). The broader inventory
-of 71 signals and architecture of 24 responsibilities, which connect the
-requirements to the evidence an investigator checks and to who checks
-it, are reference material in S3 and S4.
+In the manuscript's opening case, each possibility calls for a different
+conclusion and a different next step. The case rests on a short list of
+records: the control decision on the attempt, the state of its
+chargeback channel and a dated reading of that channel (C1); the query
+run with its coverage (C2); and the draft, the release decision and the
+released item (C3). The broader inventory of 71 signals and architecture
+of 24 responsibilities, which connect the requirements to the evidence
+an investigator checks and to who checks it, are reference material in
+S3 and S4.
 
 \hypertarget{s12.2-external-knowledge-and-normalized-observations-manuscript-section-5.1}{%
 \subsubsection{S12.2 External knowledge and normalized observations
@@ -6475,15 +6474,15 @@ the rules as read and where Visa's own overview differs.
 \subsubsection{S12.10 Prior work in detail (manuscript Section
 2)}\label{s12.10-prior-work-in-detail-manuscript-section-2}}
 
-C1 applies these ideas to several outcome channels at once. It records
-what each decision closed, delayed or changed, separately for each
-channel and read time. A blocked card payment cannot produce a
-chargeback on that attempt, but an incident finding remains possible. C1
-keeps the decision as the unit of record, as the Decision Event Schema
-does. Each outcome report is a separate appended record, linked to every
-decision that may have shaped it, with that decision's role. The schema
-has no field for outcome channels, but C1's fields could extend it
-rather than replace it (manuscript Section 7.1; S4.2). The proposed
+C1 links decisions to several outcome channels at once. It records what
+each decision closed, delayed or changed, separately for each channel
+and read time. A blocked card payment cannot produce a chargeback on
+that attempt, but an incident finding remains possible. C1 keeps the
+decision as the unit of record, as the Decision Event Schema does. Each
+outcome report is a separate appended record, linked to every decision
+that may have shaped it, with that decision's role. The Decision Event
+Schema has no field for outcome channels, but C1's fields could extend
+it rather than replace it (manuscript Section 7.1; S4.2). The proposed
 records expose the assumptions needed to interpret such outcomes; they
 do not supply a validated estimator. Manuscript Section 7 develops this
 distinction.
@@ -6622,15 +6621,6 @@ supporting each match.
 responsibilities (manuscript Section
 4)}\label{s12.12-platform-roles-dependence-links-and-responsibilities-manuscript-section-4}}
 
-These records remain dependent on the agent output that informed them.
-They cannot independently corroborate the agent's findings, a detection
-derived from its work, or the same hypothesis. The links capture only
-exposure observed by the interfaces: an unlinked record may still
-reflect something its writer read elsewhere. A missing link therefore
-does not establish independence. Detections that rely on agent-dependent
-labels are validated on external outcome channels or on cases worked by
-staff without access to agent outputs.
-
 The proposed payment platform serves businesses, which serve end
 customers. A business holds a platform account, or a connected account
 under another business that has integrated the platform into its
@@ -6653,6 +6643,15 @@ remove a link, and removal is logged. Intelligence sent outside the
 platform carries an identifier. When content bearing that identifier
 returns through an external feed, the external-knowledge record links to
 the released item and counts as dependent on it.
+
+These records remain dependent on the agent output that informed them.
+They cannot independently corroborate the agent's findings, a detection
+derived from its work, or the same hypothesis. The links capture only
+exposure observed by the interfaces: an unlinked record may still
+reflect something its writer read elsewhere. A missing link therefore
+does not establish independence. Detections that rely on agent-dependent
+labels are validated on external outcome channels or on cases worked by
+staff without access to agent outputs.
 
 Human tasking and release stay with people, and quality review remains
 independent of the work checked. Other functions may use one agent with
@@ -6684,9 +6683,9 @@ memory.
 privacy (manuscript Sections 3 and
 5)}\label{s12.13-labels-store-properties-public-schemas-and-privacy-manuscript-sections-3-and-5}}
 
-This comparison shows how much of a required record a published
-interface already supplies and where the specification goes beyond it.
-It asks whether a proposed observation has at least a partial
+The public-schema comparison shows how much of a required record a
+published interface already supplies and where the specification goes
+beyond it. It asks whether a proposed observation has at least a partial
 counterpart in a published object, field or event. Where the question
 applies, most signals have a partial counterpart, and a keyword search
 of the three published schemas found none for the rest.
@@ -6831,20 +6830,20 @@ further test would distinguish them. Table S12.2 gives what the recorded
 context changes. S6 gives each trace's reasoning and outputs, the
 synthetic transaction records and reproducible arithmetic.
 
-\textbf{Observations.} Nineteen minutes after publication, requests
-arrive through a residential proxy range with a different client
-fingerprint. The same burst creates a webhook endpoint, changes the
-payout destination and accelerates the payout schedule; the trace
+\textbf{Trace A observations.} Nineteen minutes after publication,
+requests arrive through a residential proxy range with a different
+client fingerprint. The same burst creates a webhook endpoint, changes
+the payout destination and accelerates the payout schedule; the trace
 assumes the key permits these changes. The next day, delayed records
 show that the same verified destination identifier was attached to two
 other accounts before exposure.
 
-\textbf{Observations.} The hypothetical investigation links eleven
-storefronts that share two templates and a descriptor pattern and settle
-through four merchant accounts. A principal also appears on a closed
-account and the rejected application. In a synthetic cohort of 100
-completed transactions per account, every account has a chargeback ratio
-of 2 percent once reports are linked to transactions. A separate
+\textbf{Trace B observations.} The hypothetical investigation links
+eleven storefronts that share two templates and a descriptor pattern and
+settle through four merchant accounts. A principal also appears on a
+closed account and the rejected application. In a synthetic cohort of
+100 completed transactions per account, every account has a chargeback
+ratio of 2 percent once reports are linked to transactions. A separate
 chargeback-or-alert-resolution measure, counting each transaction once,
 is 5 percent pooled: 8 percent at A and B and 2 percent at C and D.
 

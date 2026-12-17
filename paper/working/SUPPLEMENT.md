@@ -224,7 +224,7 @@ Table S4.1 summarizes this complete storage contract; S3.1 and manuscript Sectio
 
 - Label each identifier link by kind and as hard (stronger) or soft (weaker). Retain its source, identifier namespaces, effective interval, learned time, version, confidence and possible benign explanations (confounders).
 - Record why each identifier is believed to belong to its entity.
-- Keep versions of linked-entity clusters and their membership rules. Record end customers separately for each business. Record each link’s permitted purpose and scope. A link across businesses also records its authorization for that identifier type (manuscript Sections 5.2 and 5.5).
+- Keep versions of linked-entity clusters and their membership rules. Record end customers separately for each business. Record each link’s permitted purpose and scope. A link across businesses also records its authorization for that identifier type (manuscript Section 5.3).
 
 **Feature store**
 
@@ -1175,7 +1175,7 @@ Resolution also changes what becomes a chargeback. One FTC complaint alleges ref
 
 The records retain each alert, its resolution and any later chargeback. Transaction links allow a defined measure to count each affected transaction once. Table S7.1 summarizes the resulting requirements.
 
-## S12. Detail moved from the manuscript
+## S12. Further specification and evaluation detail
 
 The sections below give the supporting detail for the corresponding manuscript sections.
 
@@ -1185,9 +1185,9 @@ Draft schemas, 29 cross-record rules and two checkers make the requirements test
 
 Each failure has its own research literature. Selective-labels and counterfactual-evaluation methods address outcomes hidden by decisions. Temporal and incomplete-database research addresses when a fact became known and whether a query answer is complete. Provenance standards and agent-memory designs address the status of derived conclusions. These bodies of work mostly treat the failures one at a time. Some recent agent-memory and decision-record designs address two or three of them in part, and they differ on who may authorize reuse of a conclusion and what a reused conclusion can establish (manuscript Section 2). An investigation that spans payment products can meet all three failures in one case, so its records must keep all three visible together.
 
-The intended readers design, audit or evaluate investigation systems. Stripe’s public product pages and documentation supply an illustrative product scope, not a description of its internal systems. The paper reports no implementation of the architecture and no measurement on platform data; its only experiments use synthetic records (manuscript Sections 8.4 and 8.5), one simulation of an interval method (S7.1) and written cases answered by AI models (S8). Manuscript Sections 2 and 3 give the prior work and the derivation. Manuscript Sections 4 and 5 answer RQ1, with manuscript Section 6.3 and Table S4.2 adding the agent’s analytical capabilities; manuscript Section 6 answers RQ2 and manuscript Section 7 RQ3. Manuscript Section 8 applies the design to hypothetical and public cases, and manuscript Section 9 states how its value would be tested.
+The intended readers design, audit or evaluate investigation systems. Stripe’s public product pages and documentation supply an illustrative product scope, not a description of its internal systems. The paper reports no implementation of the architecture and no measurement on platform data; its only experiments use synthetic records (manuscript Sections 8.4 and 8.5), one simulation of an interval method (S7.1) and written cases answered by AI models (S8). Manuscript Sections 2 and 3 give the prior work and the derivation. Manuscript Sections 4 and 5 address RQ1, with Section 6.3 and Table S4.2 adding the agent’s analytical capabilities; Section 6 addresses RQ2 and Section 7 addresses RQ3. Manuscript Section 8 applies the design to hypothetical and public cases, and manuscript Section 9 states how its value would be tested.
 
-Each possibility calls for a different conclusion and a different next step. The case rests on a short list of records: the control decision on the attempt, the state of its chargeback channel and a dated reading of that channel (C1); the query run with its coverage (C2); and the draft, the release decision and the released item (C3). The broader inventory of 71 signals and architecture of 24 responsibilities, which connect the requirements to the evidence an investigator checks and to who checks it, are reference material in S3 and S4.
+In the manuscript’s opening case, each possibility calls for a different conclusion and a different next step. The case rests on a short list of records: the control decision on the attempt, the state of its chargeback channel and a dated reading of that channel (C1); the query run with its coverage (C2); and the draft, the release decision and the released item (C3). The broader inventory of 71 signals and architecture of 24 responsibilities, which connect the requirements to the evidence an investigator checks and to who checks it, are reference material in S3 and S4.
 
 ### S12.2 External knowledge and normalized observations (manuscript Section 5.1)
 
@@ -1293,7 +1293,7 @@ Two FTC complaints were rebuilt as synthetic outcome records from the patterns a
 
 ### S12.10 Prior work in detail (manuscript Section 2)
 
-C1 applies these ideas to several outcome channels at once. It records what each decision closed, delayed or changed, separately for each channel and read time. A blocked card payment cannot produce a chargeback on that attempt, but an incident finding remains possible. C1 keeps the decision as the unit of record, as the Decision Event Schema does. Each outcome report is a separate appended record, linked to every decision that may have shaped it, with that decision’s role. The schema has no field for outcome channels, but C1’s fields could extend it rather than replace it (manuscript Section 7.1; S4.2). The proposed records expose the assumptions needed to interpret such outcomes; they do not supply a validated estimator. Manuscript Section 7 develops this distinction.
+C1 links decisions to several outcome channels at once. It records what each decision closed, delayed or changed, separately for each channel and read time. A blocked card payment cannot produce a chargeback on that attempt, but an incident finding remains possible. C1 keeps the decision as the unit of record, as the Decision Event Schema does. Each outcome report is a separate appended record, linked to every decision that may have shaped it, with that decision’s role. The Decision Event Schema has no field for outcome channels, but C1’s fields could extend it rather than replace it (manuscript Section 7.1; S4.2). The proposed records expose the assumptions needed to interpret such outcomes; they do not supply a validated estimator. Manuscript Section 7 develops this distinction.
 
 C2 combines explicit query coverage with learned time. The execution-coverage model asks whether the records an execution owes had arrived by a cutoff. C2 records what each investigative query examined. A gateway outside the agent records the requested and examined data, access limits and known gaps. Each fact’s learned time is when it became available to queries. A relationship learned today cannot appear in yesterday’s reconstructed decision merely because it was in effect then, although later outcomes may still evaluate that fixed decision under a stated outcome window.
 
@@ -1321,13 +1321,13 @@ Three published schemas describe the platform’s application programming interf
 
 ### S12.12 Platform roles, dependence links and responsibilities (manuscript Section 4)
 
-These records remain dependent on the agent output that informed them. They cannot independently corroborate the agent’s findings, a detection derived from its work, or the same hypothesis. The links capture only exposure observed by the interfaces: an unlinked record may still reflect something its writer read elsewhere. A missing link therefore does not establish independence. Detections that rely on agent-dependent labels are validated on external outcome channels or on cases worked by staff without access to agent outputs.
-
 The proposed payment platform serves businesses, which serve end customers. A business holds a platform account, or a connected account under another business that has integrated the platform into its product. A merchant is a business accepting payments through either account type. People act for businesses through operator accounts. Software agents may use delegated credentials for a business or end customer; these are distinct from the investigating agent.
 
 These roles determine whose activity a record describes. An end customer’s action is not automatically an action by the business or its operator.
 
 Dependence must also survive indirect reuse. A human label, assessment, control decision, detection or threat-knowledge item informed by an agent output links back to that output. Labeling, assessment, control, detection and threat-knowledge interfaces automatically attach every agent output and every released organizational-memory item open in the writer’s case or session. Only a person with release authority may remove a link, and removal is logged. Intelligence sent outside the platform carries an identifier. When content bearing that identifier returns through an external feed, the external-knowledge record links to the released item and counts as dependent on it.
+
+These records remain dependent on the agent output that informed them. They cannot independently corroborate the agent’s findings, a detection derived from its work, or the same hypothesis. The links capture only exposure observed by the interfaces: an unlinked record may still reflect something its writer read elsewhere. A missing link therefore does not establish independence. Detections that rely on agent-dependent labels are validated on external outcome channels or on cases worked by staff without access to agent outputs.
 
 Human tasking and release stay with people, and quality review remains independent of the work checked. Other functions may use one agent with tools, separate model sessions, several agents, fixed rules or a combination. Additional separation must justify its cost through narrower authority, access or failure scope.
 
@@ -1341,7 +1341,7 @@ The investigating agent may query permitted records and prepare intelligence, hu
 
 ### S12.13 Labels, store properties, public schemas and privacy (manuscript Sections 3 and 5)
 
-This comparison shows how much of a required record a published interface already supplies and where the specification goes beyond it. It asks whether a proposed observation has at least a partial counterpart in a published object, field or event. Where the question applies, most signals have a partial counterpart, and a keyword search of the three published schemas found none for the rest.
+The public-schema comparison shows how much of a required record a published interface already supplies and where the specification goes beyond it. It asks whether a proposed observation has at least a partial counterpart in a published object, field or event. Where the question applies, most signals have a partial counterpart, and a keyword search of the three published schemas found none for the rest.
 
 S3 records the classification and its counts; S5 provides schema pins, hashes, event extracts and exact field locations. These findings describe the inspected schemas, not Stripe’s private telemetry or every possible public interface.
 
@@ -1375,9 +1375,9 @@ Eight AI models from two vendors answered written versions of Traces A and B in 
 
 Two traces apply the specification to fixed hypothetical observations. Each asks what happened, which explanations remain plausible, and what further test would distinguish them. Table S12.2 gives what the recorded context changes. S6 gives each trace’s reasoning and outputs, the synthetic transaction records and reproducible arithmetic.
 
-**Observations.** Nineteen minutes after publication, requests arrive through a residential proxy range with a different client fingerprint. The same burst creates a webhook endpoint, changes the payout destination and accelerates the payout schedule; the trace assumes the key permits these changes. The next day, delayed records show that the same verified destination identifier was attached to two other accounts before exposure.
+**Trace A observations.** Nineteen minutes after publication, requests arrive through a residential proxy range with a different client fingerprint. The same burst creates a webhook endpoint, changes the payout destination and accelerates the payout schedule; the trace assumes the key permits these changes. The next day, delayed records show that the same verified destination identifier was attached to two other accounts before exposure.
 
-**Observations.** The hypothetical investigation links eleven storefronts that share two templates and a descriptor pattern and settle through four merchant accounts. A principal also appears on a closed account and the rejected application. In a synthetic cohort of 100 completed transactions per account, every account has a chargeback ratio of 2 percent once reports are linked to transactions. A separate chargeback-or-alert-resolution measure, counting each transaction once, is 5 percent pooled: 8 percent at A and B and 2 percent at C and D.
+**Trace B observations.** The hypothetical investigation links eleven storefronts that share two templates and a descriptor pattern and settle through four merchant accounts. A principal also appears on a closed account and the rejected application. In a synthetic cohort of 100 completed transactions per account, every account has a chargeback ratio of 2 percent once reports are linked to transactions. A separate chargeback-or-alert-resolution measure, counting each transaction once, is 5 percent pooled: 8 percent at A and B and 2 percent at C and D.
 
 Retaining this context costs storage, query work, controlled cross-account access and investigator time. E1 tests the first two rows of Table S12.2. E9, E3 and E8 address channel states, transaction links and review, respectively. The pass comparison in E9(b) excludes blocked attempts. E5 tests the human work the agent creates. S12.8 reports storage and query costs measured on synthetic data.
 

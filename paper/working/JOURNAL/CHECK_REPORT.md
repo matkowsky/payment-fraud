@@ -6,16 +6,16 @@ For anonymous review, use `MANUSCRIPT_ACM_ANONYMOUS.pdf`. Follow the venue’s i
 
 ## Preprint copy
 
-- Text check: pass. 195 headings, paragraphs, list items, captions, table cells and images compared with the source, in order.
+- Text check: pass. 197 headings, paragraphs, list items, captions, table cells and images compared with the source, in order.
 - Numbering check: pass. 10 sections, 25 subsections, 3 tables and 1 figures print the numbers typed in the source.
 - Citation keys in the text: 58.
 - Supplied by the template, not the source: the country "USA" in the author block (ACM requires a country), and ACM's own labels, such as "Additional Key Words and Phrases" for the keywords line.
-- PDF check: pass. 182 of 182 text fragments found in the PDF; all citations resolved.
+- PDF check: pass. 184 of 184 text fragments found in the PDF; all citations resolved.
 - Pages: 18.
 
 ## Anonymous copy
 
-- Text check: pass. 190 headings, paragraphs, list items, captions, table cells and images compared with the source, in order.
+- Text check: pass. 192 headings, paragraphs, list items, captions, table cells and images compared with the source, in order.
 - Numbering check: pass. 10 sections, 25 subsections, 3 tables and 1 figures print the numbers typed in the source.
 - Citation keys in the text: 58.
 - Removed for anonymous review (7 entries in `SOURCE/anonymize.txt`, each matched once):
@@ -27,7 +27,7 @@ For anonymous review, use `MANUSCRIPT_ACM_ANONYMOUS.pdf`. Follow the venue’s i
   - block: Release status. This is the working draft for version 1.1. It is not a published version and has not been peer reviewed. Version 1.0 is dated 29 October 2026.
   - text: Reproduction scripts check the included counts, lineage and arithmetic and rebuild the documents.
 - Supplied by the template, not the source: the country "USA" in the author block (ACM requires a country), and ACM's own labels, such as "Additional Key Words and Phrases" for the keywords line.
-- PDF check: pass. 177 of 177 text fragments found in the PDF; all citations resolved.
+- PDF check: pass. 179 of 179 text fragments found in the PDF; all citations resolved.
 - The author's surname and the preprint's DOIs appear nowhere in the TeX, the PDF text or the document properties.
 - Pages: 18.
 
