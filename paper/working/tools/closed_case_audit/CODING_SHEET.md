@@ -1,39 +1,54 @@
 # Coding sheet
 
-One row per sampled case, per auditor. Code from the records the case cited and from what the source systems held when the case closed. Use later information only to establish what the systems held then.
+Use one local row per sampled case per auditor. Case closure determines eligibility for the sampling frame. Judge the records at the time the index conclusion was used.
 
-## For each case
+## Select and date the index conclusion
 
-Record the case's main conclusion in one line, for your own use. It is not shared.
+Before opening sampled cases, document how your case system identifies the primary closing disposition, the conclusion version that supports it and the time that version was first used in the case. For each sampled case, select the version explicitly relied on for the primary closing disposition. If the disposition itself first states that conclusion, use the disposition as the version. If a case was reopened, use the closing event that made it eligible for this sample. Apply the same rule throughout. If the case records do not identify one primary disposition or one supporting version, code each affected failure as `cannot settle`.
 
-Then answer F1 to F3. For each, the code is `occurred`, `did not occur` or `cannot settle`.
+Record the conclusion in one line along with its version identifier (or an exact local reference) and the earliest documented time that version was issued or relied on in the case. A draft's creation time alone does not show it was used. If the time cannot be determined and timing could change the code, use `cannot settle` for that failure. Use the queries, channel readings and provenance behind the conclusion as they stood at that time. Use later records only to reconstruct what was available then. Keep case details and references local.
+
+## Code each material instance
+
+For each of F1–F3, examine the material instances the index conclusion relies on. An instance is material if a different reading could change the conclusion, its confidence, or an action it recommends. Code each instance using the rules below.
 
 **F1. Absence on partial coverage.**
-Did the conclusion rest on a claim that something was absent, such as no report, no link or no earlier activity? If so, look at the query or search behind the claim.
-- `occurred`: the query was partial, truncated or limited in scope, so it did not cover the whole population or period that the claim needs.
-- `did not occur`: there was no such claim, or the query covered what the claim needs.
-- `cannot settle`: the records do not show what the query covered.
+Did an absence claim exceed the combined coverage of the searches it relied on? Compare the claim's entities, sources, predicates and time interval with the original runs. Take the union only of portions for which the result was complete for the relevant test at the time of use.
+
+- `occurred` if the records establish that sampling, truncation or another scope or coverage limit left a required part unexamined.
+- `did not occur` if there was no such claim or the runs together covered what the claim needed.
+- `cannot settle` if material coverage cannot be reconstructed.
 
 **F2. Missing report read as a negative.**
-Did the conclusion classify a missing report as a mature negative, or treat silence on a channel closed by a control as evidence that the underlying activity was benign? If so, look at the payment's control decision and the channel's reporting window. A qualified probabilistic inference supported by an explicit reporting model is not, by itself, this failure.
-- `occurred`: a decision had closed that channel for the payment, for example a block or a refund, or the channel's window had not ended when the case closed.
-- `did not occur`: there was no such reading, or the channel was open and its window had ended.
-- `cannot settle`: the records do not show the decision or the window.
+Did the conclusion classify a missing report as a mature negative, or treat silence on a channel closed by a control as evidence that the activity was benign? Check the decision that affected the named channel, the applicable clock and the window as of the conclusion's use. A qualified probabilistic inference supported by an explicit reporting model is not, by itself, this failure.
 
-**F3. Corroboration from one root.**
-Did the conclusion cite two or more records as agreeing with each other? If so, trace each to its origin.
-- `occurred`: the records trace to one root observation, or one of them is an earlier conclusion, or was written by someone with that conclusion in front of them.
-- `did not occur`: there was no such corroboration, or the records have separate origins.
-- `cannot settle`: the origins cannot be traced.
+- `occurred` if the conclusion made such a reading and a control had closed the channel for that item, or it treated the missing report as calendar-mature before the applicable window ended or on a channel documented to have no defined reporting window.
+- `did not occur` if there was no such reading or the records establish the channel was open through its applicable window and the window had ended by the conclusion's use.
+- `cannot settle` if the reading is present but the records cannot establish the relevant decision, channel state, clock or window and no other evidence establishes occurrence. If the records do not show whether a window exists, note the missing documentation.
 
-**For each failure coded `occurred`:** would the conclusion change if the failure were corrected? `yes`, `no` or `cannot tell`. Count only `yes` as changed; retain `cannot tell` separately in `F1_change_unsettled`, `F2_change_unsettled` or `F3_change_unsettled`. These impact-unknown cases have an established failure occurrence and are not part of the occurrence-unsettled count. If the auditors still disagree about impact after discussion, use `cannot tell`.
+**F3. Dependent records treated as independent corroboration.**
+Did the conclusion present supporting records as independent confirmation? Trace their origins and whether a record was informed by an earlier conclusion, including documented exposure to it while the record was written.
+
+- `occurred` if records treated as independent trace to the same root observation, repeat an earlier conclusion, or include a record written with the relevant earlier conclusion open to its writer.
+- `did not occur` if the conclusion did not claim independent corroboration from those records, or the records support the independence claimed. An earlier conclusion expressly used as context only does not qualify as corroboration.
+- `cannot settle` if the records do not show whether independent corroboration was claimed or leave a material origin or dependency unresolved. Distinct identifiers or missing exposure links alone do not establish independence.
+
+## Produce one code per case and failure
+
+For each failure, use `occurred` if any instance occurred. Otherwise use `cannot settle` if any material instance remains unresolved. Use `did not occur` when there is no instance or every relevant instance is settled and absent.
+
+For each failure coded `occurred`, ask whether correcting all established instances of that failure together would change the index conclusion, using only the evidence available at the time. Enter `yes` if correction materially changes the proposition or the uncertainty or qualification it requires. Enter `no` if the conclusion would remain substantively the same, including a wording-only change. If materiality is uncertain, enter `cannot tell`. Enter one impact code per case for that failure. Use `cannot tell` when the impact cannot be determined, including when unresolved circumstances could change it. Count only `yes` as changed and retain `cannot tell` separately in `F1_change_unsettled`, `F2_change_unsettled` or `F3_change_unsettled`. Impact-unknown cases where failure occurred are separate from occurrence-unsettled cases.
 
 **I1. Missing from the inventory.**
-Did the conclusion need a record that the paper's signal inventory (Supplement S3) does not list? `yes` or `no`. If yes, name the kind of record in a few words, with no case detail.
+Did the index conclusion need a record that the paper's signal inventory (Supplement S3) does not list? Enter `yes` or `no`. For `yes`, name the kind of record in a few words, with no case detail.
 
-## Rules
+## Examples
 
-- A case that the records cannot settle is coded so. That share is itself a result.
-- Do not infer a failure from the outcome of the case.
-- Code alone. Agreement is counted on the first codes, before any discussion.
-- After discussion, each case gets one final code for each failure. Where the auditors still differ, the final code is `cannot settle`.
+- A case first relies on a mature-negative conclusion on day 30. The channel is still open, its window ends on day 60 and the case closes on day 75 relying on that same version. Code F2 `occurred` at day 30.
+- If the channel policy specifies no reporting window and the conclusion calls silence on day 30 a mature negative, code F2 `occurred`. If the policy is missing and no other evidence settles F2, code `cannot settle`.
+- A seven-day absence claim relies on two otherwise complete searches of the same sources and entities. One covers days 1–3 and the other covers days 4–7 as of the conclusion's use. Code F1 `did not occur`. If both searches miss a required source and the gap is documented, code F1 `occurred`.
+- A prior assessment suggests a hypothesis. The conclusion explicitly uses it as dependent context and relies on direct observations for support. That use is F3 `did not occur`. If the conclusion calls two notes independent and both repeat that assessment, code F3 `occurred`.
+
+## Agreement
+
+Code independently and count agreement on the first case-level codes before discussion. Resolve differences using the original evidence. If disagreement about occurrence or impact remains after discussion, use `cannot settle` for occurrence or `cannot tell` for impact, as applicable. The later outcome of the case cannot establish a failure or change its historical code.

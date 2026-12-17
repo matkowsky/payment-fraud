@@ -6,26 +6,66 @@ Standard library only. The form holds counts; no case data is read.
 import csv
 import json
 import sys
-from math import comb
+from math import exp, expm1, log
 
 FAILURES = ('F1', 'F2', 'F3')
 
 
 def binom_cdf(k, n, p):
-    return sum(comb(n, i) * p**i * (1 - p)**(n - i) for i in range(k + 1))
+    """Sum binomial masses relative to the mode, avoiding huge coefficients."""
+    if k < 0:
+        return 0.0
+    if k >= n or p == 0:
+        return 1.0
+    if p == 1:
+        return 0.0
+    mode = min(n, int((n + 1) * p))
+    below = float(mode <= k)
+    above = 1.0 - below
+    # Adjacent mass ratios decrease away from the mode on both sides.
+    weight = 1.0
+    for i in range(mode, 0, -1):
+        weight *= (i * (1 - p)) / ((n - i + 1) * p)
+        if weight == 0:
+            break
+        if i - 1 <= k:
+            below += weight
+        else:
+            above += weight
+    weight = 1.0
+    for i in range(mode, n):
+        weight *= ((n - i) * p) / ((i + 1) * (1 - p))
+        if weight == 0:
+            break
+        if i + 1 <= k:
+            below += weight
+        else:
+            above += weight
+    return below / (below + above)
 
 
 def exact_interval(k, n, alpha=0.05):
-    """Clopper-Pearson interval for k of n."""
-    def solve(test):
+    """Equal-tailed Clopper-Pearson interval for k of n."""
+    tail = alpha / 2
+    if k == 0:
+        return 0.0, -expm1(log(tail) / n)
+    if k == n:
+        return exp(log(tail) / n), 1.0
+
+    def upper_endpoint(successes):
         lo, hi = 0.0, 1.0
-        for _ in range(200):
+        while True:
             mid = (lo + hi) / 2
-            lo, hi = (mid, hi) if test(mid) else (lo, mid)
-        return (lo + hi) / 2
-    lower = 0.0 if k == 0 else solve(lambda q: 1 - binom_cdf(k - 1, n, q) < alpha / 2)
-    upper = 1.0 if k == n else solve(lambda q: binom_cdf(k, n, q) > alpha / 2)
-    return lower, upper
+            if mid == lo or mid == hi:
+                return mid
+            if binom_cdf(successes, n, mid) > tail:
+                lo = mid
+            else:
+                hi = mid
+
+    # Under success/failure exchange, the lower endpoint is the
+    # complement of the corresponding upper endpoint for failures.
+    return 1 - upper_endpoint(n - k), upper_endpoint(k)
 
 
 def read_form(path):

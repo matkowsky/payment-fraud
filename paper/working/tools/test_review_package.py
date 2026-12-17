@@ -5,6 +5,7 @@ is missing, and fail the check when the finished package lacks it. With --requir
 instead of skipping the PDF checks."""
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -42,6 +43,7 @@ def make_pdf(text, uri=None):
 def tree(root, supplement=None):
     """A small repository: the folders the builder reads, the forbidden list, and optionally the anonymous supplement."""
     for rel, data in (('SUPPLEMENT/a.csv', b'x\n'), ('FIGURES/f.txt', b'x\n'), ('tools/t.py', b'x = 1\n'),
+                      (pkg.STARTER, (REAL / pkg.STARTER).read_bytes()),
                       ('JOURNAL_BUILD.py', (REAL / 'JOURNAL_BUILD.py').read_bytes()), ('JOURNAL/SUPPLEMENT_ANONYMOUS.pdf', supplement),
                       ('JOURNAL/MANUSCRIPT_ACM_ANONYMOUS.pdf', make_pdf('Anonymous manuscript'))):
         if data is not None:
@@ -110,11 +112,32 @@ with tempfile.TemporaryDirectory() as d:
     with zipfile.ZipFile(lacks, 'w') as f:
         f.writestr('README_PACKAGE.md', 'x\n'); f.writestr('SUPPLEMENT/a.csv', 'x\n')
     assert [p for p in pkg.check(lacks) if p.startswith('JOURNAL/SUPPLEMENT_ANONYMOUS.pdf')]
+    # A selected DSS manuscript is packaged and checked without relying on the ACM upload.
+    selected = d / 'pagecount.pdf'
+    assert stops(lambda: pkg.build(d / 'missing.zip', selected))
+    assert stops(lambda: pkg.build(d / 'leaking.zip', packed))
+    selected.write_bytes(make_pdf('Selected journal copy'))
+    acm = pkg.B / pkg.UPLOADS[0]
+    acm.unlink()
+    chosen = d / 'selected.zip'
+    pkg.build(chosen, selected)
+    assert pkg.check(chosen, selected) == []
+    assert any(pkg.SELECTED_MAIN in problem for problem in pkg.check(ok, selected))
+    with zipfile.ZipFile(chosen) as archive:
+        assert archive.read(pkg.SELECTED_MAIN) == selected.read_bytes()
+        assert pkg.STARTER in archive.read('README_PACKAGE.md').decode()
+    selected.write_bytes(make_pdf('Different anonymous version'))
+    assert any(pkg.SELECTED_MAIN in problem for problem in pkg.check(chosen, selected))
+    acm.write_bytes(make_pdf('Anonymous manuscript'))
     # A supplement that names the author is left out, and the check then fails for the missing file.
     (pkg.B / 'JOURNAL/SUPPLEMENT_ANONYMOUS.pdf').write_bytes(make_pdf('Prepared by J. ' + NAME))
     gone = d / 'gone.zip'; kept, left = pkg.build(gone)
     assert 'JOURNAL/SUPPLEMENT_ANONYMOUS.pdf' in left and pkg.check(gone)
     pkg.B = REAL
+
+    if '--fixtures-only' in sys.argv:
+        print('review package: synthetic package checks passed')
+        sys.exit(0)
 
     # The real package.
     out = d / 'REVIEW_PACKAGE.zip'
@@ -123,6 +146,14 @@ with tempfile.TemporaryDirectory() as d:
     names = set(zipfile.ZipFile(out).namelist())
     assert 'README_PACKAGE.md' in names
     assert 'SUPPLEMENT/S1_CITED_SOURCE_NOTES.csv' in names and 'tools/investigation_conformance.py' in names
+    assert pkg.STARTER in names
+    with zipfile.ZipFile(out) as archive:
+        starter = archive.read(pkg.STARTER).decode()
+    for target in re.findall(r'\]\(([^)]+)\)', starter):
+        assert os.path.normpath('tools/' + target) in names, target
+    for script in ('outcome_conformance.py', 'investigation_conformance.py', 'closed_case_audit/summarize.py'):
+        assert 'tools/' + script in names
+    assert 'tools/closed_case_audit/EXAMPLE_FORM.csv' in names
     assert 'tools/build_review_package.py' in names
     assert not any('__pycache__' in n or n.endswith('.pyc') for n in names)
     readme = zipfile.ZipFile(out).read('README_PACKAGE.md').decode('utf-8')

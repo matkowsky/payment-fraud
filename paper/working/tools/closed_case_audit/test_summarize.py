@@ -19,6 +19,33 @@ def form(n, occurred=0, changed=0, impact_unknown=0, occurrence_unknown=0):
     return result
 
 
+class AuditExactIntervals(unittest.TestCase):
+    def test_beta_quantile_references(self):
+        # Independently tabulated with scipy.stats.beta.ppf and isf.
+        # The kit and its tests run with the standard library alone.
+        references = [
+            (600, 1200, 0.4713232091171471, 0.5286767908828529),
+            (1000, 2000, 0.4778505542311098, 0.5221494457688902),
+            (1200, 2000, 0.5781458987230789, 0.6215604382547548),
+            (1, 2000, 1.2658823868557889e-05, 0.002782639834658947),
+            (1999, 2000, 0.997217360165341, 0.9999873411761314),
+            (0, 2000, 0.0, 0.0018427397934059368),
+            (2000, 2000, 0.998157260206594, 1.0),
+        ]
+        for k, n, expected_lo, expected_hi in references:
+            with self.subTest(k=k, n=n):
+                lo, hi = audit.exact_interval(k, n)
+                self.assertAlmostEqual(lo, expected_lo, delta=2e-13)
+                self.assertAlmostEqual(hi, expected_hi, delta=2e-13)
+
+    def test_large_form_rounds_into_existing_fields(self):
+        row = audit.summarize(form(2000, occurred=1200, impact_unknown=100))['F1']
+        self.assertEqual(row['occurred_of_settled'],
+                         {'count': 1200, 'of': 2000, 'percent': 60.0,
+                          'interval_95': [57.8, 62.2]})
+        self.assertEqual(row['changed_of_all_range_percent'], [0.0, 5.0])
+
+
 class AuditImpactBounds(unittest.TestCase):
     def test_all_impacts_unknown_is_not_zero_effect(self):
         row = audit.summarize(form(10, occurred=10, impact_unknown=10))['F1']
