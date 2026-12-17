@@ -2,9 +2,12 @@
 must stop when it cannot read a PDF, and must find a forbidden string in PDF text, in a link target inside a
 compressed object stream and in a PDF inside the finished package. It must also stop when the anonymous supplement
 is missing, and fail the check when the finished package lacks it. With --require-tools a missing PDF tool fails the test
-instead of skipping the PDF checks."""
+instead of skipping the PDF checks. With --sources, real-archive navigation diagnostics for the inherited
+supplement are reported and deferred until the PDF is rebuilt. Fixture navigation checks remain strict."""
 import os
+import hashlib
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -42,6 +45,9 @@ def make_pdf(text, uri=None):
 def tree(root, supplement=None):
     """A small repository: the folders the builder reads, the forbidden list, and optionally the anonymous supplement."""
     for rel, data in (('SUPPLEMENT/a.csv', b'x\n'), ('FIGURES/f.txt', b'x\n'), ('tools/t.py', b'x = 1\n'),
+                      (pkg.STARTER, (REAL / pkg.STARTER).read_bytes()),
+                      (pkg.STUDY_README, (REAL / pkg.STUDY_README).read_bytes()),
+                      ('REFERENCES.bib', b'@misc{Test, title={Example}}\n'),
                       ('JOURNAL_BUILD.py', (REAL / 'JOURNAL_BUILD.py').read_bytes()), ('JOURNAL/SUPPLEMENT_ANONYMOUS.pdf', supplement),
                       ('JOURNAL/MANUSCRIPT_ACM_ANONYMOUS.pdf', make_pdf('Anonymous manuscript'))):
         if data is not None:
@@ -54,6 +60,17 @@ def stops(fn):
     except SystemExit as e:
         return str(e).startswith('STOP')
     return False
+
+
+def check_real_package(out, manuscript=None, sources=False):
+    problems = pkg.check(out, manuscript)
+    if sources:
+        prefix = 'SUPPLEMENT_ANONYMOUS.pdf: missing linked file '
+        deferred = [problem for problem in problems if problem.startswith(prefix)]
+        for problem in deferred:
+            print(f'Source proposal, inherited PDF: {problem}')
+        problems = [problem for problem in problems if not problem.startswith(prefix)]
+    assert not problems, problems
 
 
 with tempfile.TemporaryDirectory() as d:
@@ -103,29 +120,86 @@ with tempfile.TemporaryDirectory() as d:
     assert [p for p in pkg.check(z) if p.startswith('JOURNAL/leak.pdf')]
 
     # A package without the anonymous supplement fails the check, and with it the check passes.
-    pkg.B = d / 'with_supplement'; tree(pkg.B, make_pdf('Anonymous supplement'))
+    pkg.B = d / 'with_supplement'
+    study_link = make_pdf('Anonymous supplement', uri=pkg.STUDY_README)
+    tree(pkg.B, study_link)
     ok = d / 'ok.zip'; pkg.build(ok)
     assert pkg.check(ok) == [] and 'SUPPLEMENT_ANONYMOUS.pdf' in zipfile.ZipFile(ok).namelist()
+    with zipfile.ZipFile(ok) as archive:
+        assert pkg.SELECTED_MAIN not in archive.namelist()
+        assert b'supplied with the submission' in archive.read(pkg.MAIN_POINTER)
+        original = (REAL / pkg.STUDY_README).read_bytes()
+        derivative = archive.read(pkg.STUDY_README)
+        archived_text = derivative.split(b'\n\n', 1)[1]
+        assert archived_text.split(b'\nDrafting contribution:')[0] == original.split(b'\nDrafting contribution:')[0]
+        assert b'jointly the author and ChatGPT/Codex, from the author' in archived_text
+        for study_record in (original, derivative):
+            assert hashlib.sha256(study_record).hexdigest().encode() in archive.read('README_PACKAGE.md')
+    supplement = pkg.B / pkg.EXTRA[0]
+    supplement.write_bytes(make_pdf('Anonymous supplement', uri='missing/study%20record.md'))
+    dangling = d / 'dangling.zip'
+    pkg.build(dangling)
+    assert 'SUPPLEMENT_ANONYMOUS.pdf: missing linked file missing/study record.md' in pkg.check(dangling)
+    supplement.write_bytes(study_link)
     lacks = d / 'lacks.zip'
     with zipfile.ZipFile(lacks, 'w') as f:
         f.writestr('README_PACKAGE.md', 'x\n'); f.writestr('SUPPLEMENT/a.csv', 'x\n')
     assert [p for p in pkg.check(lacks) if p.startswith('JOURNAL/SUPPLEMENT_ANONYMOUS.pdf')]
+    # A selected DSS manuscript is packaged and checked without relying on the ACM upload.
+    selected = d / 'pagecount.pdf'
+    assert stops(lambda: pkg.build(d / 'missing.zip', selected))
+    assert stops(lambda: pkg.build(d / 'leaking.zip', packed))
+    selected.write_bytes(make_pdf('Selected journal copy', uri=pkg.STARTER))
+    acm = pkg.B / pkg.UPLOADS[0]
+    acm.unlink()
+    chosen = d / 'selected.zip'
+    pkg.build(chosen, selected)
+    assert pkg.check(chosen, selected) == []
+    assert any(pkg.SELECTED_MAIN in problem for problem in pkg.check(ok, selected))
+    with zipfile.ZipFile(chosen) as archive:
+        assert archive.read(pkg.SELECTED_MAIN) == selected.read_bytes()
+        assert archive.read('SUPPLEMENT_ANONYMOUS.pdf') == study_link
+        assert f']({pkg.SELECTED_MAIN})'.encode() in archive.read(pkg.MAIN_POINTER)
+        assert pkg.STARTER in archive.read('README_PACKAGE.md').decode()
+    selected.write_bytes(make_pdf('Different anonymous version'))
+    assert any(pkg.SELECTED_MAIN in problem for problem in pkg.check(chosen, selected))
+    acm.write_bytes(make_pdf('Anonymous manuscript'))
     # A supplement that names the author is left out, and the check then fails for the missing file.
     (pkg.B / 'JOURNAL/SUPPLEMENT_ANONYMOUS.pdf').write_bytes(make_pdf('Prepared by J. ' + NAME))
     gone = d / 'gone.zip'; kept, left = pkg.build(gone)
     assert 'JOURNAL/SUPPLEMENT_ANONYMOUS.pdf' in left and pkg.check(gone)
     pkg.B = REAL
 
+    if '--fixtures-only' in sys.argv:
+        print('review package: synthetic package checks passed')
+        sys.exit(0)
+
     # The real package.
     out = d / 'REVIEW_PACKAGE.zip'
     kept, left = pkg.build(out)
-    assert pkg.check(out) == [], pkg.check(out)
+    sources = '--sources' in sys.argv
+    check_real_package(out, sources=sources)
     names = set(zipfile.ZipFile(out).namelist())
     assert 'README_PACKAGE.md' in names
     assert 'SUPPLEMENT/S1_CITED_SOURCE_NOTES.csv' in names and 'tools/investigation_conformance.py' in names
+    assert pkg.STARTER in names
+    with zipfile.ZipFile(out) as archive:
+        starter = archive.read(pkg.STARTER).decode()
+    for target in re.findall(r'\]\(([^)]+)\)', starter):
+        assert os.path.normpath('tools/' + target) in names, target
+    for script in ('outcome_conformance.py', 'investigation_conformance.py', 'closed_case_audit/summarize.py'):
+        assert 'tools/' + script in names
+    assert 'tools/closed_case_audit/EXAMPLE_FORM.csv' in names
     assert 'tools/build_review_package.py' in names
     assert not any('__pycache__' in n or n.endswith('.pyc') for n in names)
     readme = zipfile.ZipFile(out).read('README_PACKAGE.md').decode('utf-8')
     assert all(('- ' + r) in readme for r in left) and f'({len(left)} files)' in readme
-    assert set(left).isdisjoint(names) and len(names) == len(kept) + 1
-print('review package: ok')
+    assert (set(left) - {pkg.STUDY_README}).isdisjoint(names) and len(names) == len(kept) + 1
+    selected = d / 'selected-real.zip'
+    main = pkg.B / pkg.UPLOADS[0]
+    pkg.build(selected, main)
+    check_real_package(selected, main, sources=sources)
+if sources:
+    print('review package: source-proposal checks passed; strict navigation check on the rebuilt supplement is pending')
+else:
+    print('review package: ok')

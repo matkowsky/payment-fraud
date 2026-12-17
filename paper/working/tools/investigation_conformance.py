@@ -5,7 +5,13 @@ and claims against outcome records under XR-01.
 Usage:
   python3 tools/investigation_conformance.py                       run the conformance cases and necessity pairs
   python3 tools/investigation_conformance.py FILE.json [OUT.json]  check a file of the form {"records": [...]},
-                                                                   with XR-01 if outcome records are given
+                                                                   with both stores' rules and XR-01 if OUT.json is given
+
+For a joint export set DraftOutput.environment and put scope = {"tenant": ..., "environment": ...}
+on every outcome item reference to each joined key, including decision targets. Each negative names one
+or more sources. Each needs a qualifying run with QueryRun.environment and snapshot watermarks
+between the effective end and the cutoff.
+The bundled joint_history() applies the synthetic scope patch to the standalone example in memory.
 
 Standard library only; the schema validator is the one in outcome_conformance.py. A schema and
 passing synthetic cases do not establish operational effectiveness.
@@ -357,15 +363,50 @@ def check(records, schema):
     return found
 
 
+def covered_snapshot(run, start, end, environment):
+    """XR-01 checks gateway-supplied values, not the authenticity of the snapshot or its watermarks."""
+    cutoff = exact_instant(run['as_of'])
+    return (run.get('environment') == environment
+            and exact_instant(run['evaluated_interval']['from']) <= start <= end
+            and end <= exact_instant(run['evaluated_interval']['to'])
+            and end <= cutoff
+            and all(end <= exact_instant(source[field]) <= cutoff
+                    for source in run['sources'] for field in ('event_watermark', 'ingestion_watermark')))
+
+
+def reading_window(reading, window, known):
+    """The nominal end or a later known extension, retaining sub-microsecond precision."""
+    clock = reading['clock_start']
+    if clock['status'] == 'unknown' or 'days' not in window:
+        return None
+    start = exact_instant(clock.get('value') or clock['earliest'])
+    if 'latest' in clock and exact_instant(clock['latest']) != start:
+        return None
+    end = (start[0] + 86400 * window['days'], start[1])
+    for t in known:
+        if t['state'] == 'reopened_or_extended' and 'effective_to' in t:
+            end = max(end, exact_instant(t['effective_to']))
+    return (start, end) if end <= exact_instant(reading['read_time']) else None
+
+
 def check_joint(records, outcomes):
     """XR-01: a claim that states or relies on items' outcomes not being reported lists the items, says which of the
     two it does, and cites for each item a channel reading taken by the time of the draft. Every cited reading of a
     listed item was made with full access and shows that no report had arrived. Where the claim reads the absence as
-    a negative, every cited reading also shows a matured absence, and a cited complete run evaluated the item from
-    its clock start through the end of its reporting window and returned nothing about it."""
+    a negative, it names sources. For every matured reading, each source needs a complete run over the item from
+    its clock start through the effective window end and returned nothing about it. Local outcome keys must bind
+    unambiguously to the listed tenant and draft environment. Negative evidence needs snapshot coverage in that
+    environment. Scope is an identity check only and does not confer permission."""
     found = []
     by = {r['record_id']: r for r in records}
     out = {r['record_id']: r for r in outcomes}
+    # OR rules use local keys. A joined key must have one explicit binding throughout this export,
+    # including the transitions, reports and decision targets behind a reading.
+    bindings = {}
+    for r in outcomes:
+        for item in ([r['item']] if 'item' in r else r.get('targets', [])):
+            scope = item.get('scope', {})
+            bindings.setdefault(oc.key(item), set()).add((scope.get('tenant'), scope.get('environment')))
     windows = {(r['channel_id'], r['reporting_window'].get('rule_version')): r['reporting_window']
                for r in outcomes if r['record_type'] == 'OutcomeChannel'}
     transitions = [r for r in outcomes if r['record_type'] == 'ChannelStateTransition']
@@ -380,13 +421,26 @@ def check_joint(records, outcomes):
                 found.append(('XR-01', cid, 'does not say whether it states that no report arrived or reads that as a negative'))
                 continue
             readings = [out.get(x) for x in c.get('outcome_readings', [])]
-            if any(x is None or x['record_type'] != 'ChannelStatusReading' or ts(x['read_time']) > ts(d['created_at'])
+            if any(x is None or x['record_type'] != 'ChannelStatusReading' or exact_instant(x['read_time']) > exact_instant(d['created_at'])
                    for x in readings):
                 found.append(('XR-01', cid, 'a cited reading does not exist or was taken after the draft'))
                 continue
+            environment = d.get('environment')
+            listed = {(e['namespace'], e['id']) for e in c['outcome_items']}
+            if not environment or any(oc.key(x['item']) not in listed for x in readings):
+                found.append(('XR-01', cid, 'missing draft environment or reading of an unlisted item'))
+                continue
             runs = [by[q] for q in c['query_runs'] if by.get(q, {}).get('record_type') == 'QueryRun']
+            sources = set(c.get('sources', []))
+            if c['outcome_use'] == 'negative' and not sources:
+                found.append(('XR-01', cid, 'a negative must name at least one source'))
+                continue
             for e in c['outcome_items']:
-                mine = [x for x in readings if (x['item']['item_type'], x['item']['item_id']) == (e['namespace'], e['id'])]
+                local = (e['namespace'], e['id'])
+                if bindings.get(local) != {(e['tenant'], environment)}:
+                    found.append(('XR-01', cid, f'{local}: missing, conflicting or mismatched tenant/environment binding'))
+                    continue
+                mine = [x for x in readings if oc.key(x['item']) == local]
                 if not mine or any(x['report_presence'] != 'none_arrived' or x['query_access'] != 'full' for x in mine):
                     found.append(('XR-01', cid, f'{e["id"]}: no cited reading, or one that does not show with full access that no report arrived'))
                     continue
@@ -397,23 +451,30 @@ def check_joint(records, outcomes):
                     continue
                 for x in mine:
                     w = windows.get((x['channel_id'], x.get('matured_under_rule_version')), {})
-                    start = ts(x['clock_start']['value'])
-                    known = oc.known_transitions(outcomes, transitions, oc.key(x['item']), x['channel_id'],
-                                                 ts(x['read_time']))
-                    end = oc.effective_window_end(start, w.get('days', 0), known)
-                    if not any(q['statuses'] == ['complete'] and not q['scope_limited']
+                    known = oc.known_transitions(outcomes, transitions, local, x['channel_id'],
+                                                 exact_instant(x['read_time']), exact_instant)
+                    span = reading_window(x, w, known)
+                    # Bind the source and snapshot to the same run. Nothing here verifies that
+                    # the named source actually carries reports for this channel.
+                    covered = {s['source_id'] for q in runs
+                               if span and q['statuses'] == ['complete'] and not q['scope_limited']
                                and ent(e) in {ent(v) for v in q['evaluated_entities']}
-                               and ts(q['evaluated_interval']['from']) <= start <= end <= ts(q['evaluated_interval']['to'])
+                               and covered_snapshot(q, *span, environment)
                                and not any(ent(by[i]['entity']) == ent(e) for i in q['returned']
                                            if by.get(i, {}).get('record_type') == 'Observation')
-                               for q in runs):
-                        found.append(('XR-01', cid, f'{e["id"]}: no cited complete run covers its reporting window'))
+                               for s in q['sources'] if s['access'] == 'evaluated'}
+                    if sources - covered:
+                        found.append(('XR-01', cid, f'{e["id"]}: no qualifying reporting-window snapshot '
+                                                    f'for sources {sorted(sources - covered)}'))
     return found
 
 
 def check_both(records, outcomes, schema, outcome_schema):
     """Each store's own rules, then XR-01 across them."""
-    return check(records, schema) + oc.check(outcomes, outcome_schema) + check_joint(records, outcomes)
+    errors = check(records, schema) + oc.check(outcomes, outcome_schema)
+    if any(rule == 'SCHEMA' for rule, _, _ in errors):
+        return errors  # Do not traverse malformed cross-store fields.
+    return errors + check_joint(records, outcomes)
 
 
 def joint_history():
@@ -421,7 +482,7 @@ def joint_history():
     joint = json.loads(JOINT.read_text(encoding='utf-8'))
     records = json.loads(VALID.read_text(encoding='utf-8'))['records'] + joint['records']
     outcomes = json.loads(oc.VALID.read_text(encoding='utf-8'))['records']
-    return records, outcomes, joint['cases']
+    return records, apply_patch(outcomes, joint['outcome_patch']), joint['cases']
 
 
 def strip(records, fields):
@@ -645,12 +706,14 @@ if __name__ == '__main__':
     if len(sys.argv) > 1:
         schema = json.loads(SCHEMA.read_text(encoding='utf-8'))
         records = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))['records']
-        found = check(records, schema)
         if len(sys.argv) > 2:
-            found += check_joint(records, json.loads(Path(sys.argv[2]).read_text(encoding='utf-8'))['records'])
-        elif any(c.get('outcome_items') or c.get('outcome_readings') or 'outcome_use' in c
-                 for r in records if r.get('record_type') == 'DraftOutput' for c in r.get('claims', [])):
-            found.append(('XR-01', '-', 'a claim lists outcome items: give the outcome records as a second file'))
+            outcomes = json.loads(Path(sys.argv[2]).read_text(encoding='utf-8'))['records']
+            found = check_both(records, outcomes, schema, json.loads(oc.SCHEMA.read_text(encoding='utf-8')))
+        else:
+            found = check(records, schema)
+            if any(c.get('outcome_items') or c.get('outcome_readings') or 'outcome_use' in c
+                   for r in records if r.get('record_type') == 'DraftOutput' for c in r.get('claims', [])):
+                found.append(('XR-01', '-', 'a claim lists outcome items: give the outcome records as a second file'))
         for f in found:
             print(*f, sep='\t')
         sys.exit(1 if found else 0)

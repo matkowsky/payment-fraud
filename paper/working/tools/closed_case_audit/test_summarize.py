@@ -7,7 +7,7 @@ import summarize as audit
 
 
 def form(n, occurred=0, changed=0, impact_unknown=0, occurrence_unknown=0):
-    result = {'cases_sampled': str(n), 'I1_yes': '0'}
+    result = {'cases_sampled': str(n), 'I1_yes': '0', 'I1_unsettled': '0'}
     for failure in audit.FAILURES:
         values = {'occurred': 0, 'not_occurred': n, 'unsettled': 0,
                   'changed': 0, 'change_unsettled': 0, 'first_codes_agree': n}
@@ -17,6 +17,55 @@ def form(n, occurred=0, changed=0, impact_unknown=0, occurrence_unknown=0):
                           change_unsettled=impact_unknown)
         result.update({f'{failure}_{key}': str(value) for key, value in values.items()})
     return result
+
+
+class AuditExactIntervals(unittest.TestCase):
+    def test_beta_quantile_references(self):
+        # Independently tabulated with scipy.stats.beta.ppf and isf.
+        # The kit and its tests run with the standard library alone.
+        references = [
+            (600, 1200, 0.4713232091171471, 0.5286767908828529),
+            (1000, 2000, 0.4778505542311098, 0.5221494457688902),
+            (1200, 2000, 0.5781458987230789, 0.6215604382547548),
+            (1, 2000, 1.2658823868557889e-05, 0.002782639834658947),
+            (1999, 2000, 0.997217360165341, 0.9999873411761314),
+            (0, 2000, 0.0, 0.0018427397934059368),
+            (2000, 2000, 0.998157260206594, 1.0),
+        ]
+        for k, n, expected_lo, expected_hi in references:
+            with self.subTest(k=k, n=n):
+                lo, hi = audit.exact_interval(k, n)
+                self.assertAlmostEqual(lo, expected_lo, delta=2e-13)
+                self.assertAlmostEqual(hi, expected_hi, delta=2e-13)
+
+    def test_large_form_rounds_into_existing_fields(self):
+        row = audit.summarize(form(2000, occurred=1200, impact_unknown=100))['F1']
+        self.assertEqual(row['occurred_of_settled'],
+                         {'count': 1200, 'of': 2000, 'percent': 60.0,
+                          'interval_95': [57.8, 62.2]})
+        self.assertEqual(row['changed_of_all_range_percent'], [0.0, 5.0])
+
+
+class InventoryGapCounts(unittest.TestCase):
+    def test_unknown_and_absent_differ(self):
+        for unknown in (0, 7, 10):
+            with self.subTest(unknown=unknown):
+                row = audit.summarize(dict(form(10), I1_unsettled=str(unknown)))['inventory_gap']
+                self.assertEqual(row, {'count': 0, 'unsettled': unknown, 'no_gap': 10 - unknown,
+                                       'of': 10, 'kinds': ''})
+
+    def test_missing_blank_or_impossible(self):
+        old = form(10)
+        del old['I1_unsettled']
+        for bad in (old, dict(old, I1_unsettled=''), dict(old, I1_yes='3', I1_unsettled='8')):
+            with self.assertRaisesRegex(SystemExit, 'I1'):
+                audit.summarize(bad)
+
+    def test_example_inventory(self):
+        path = Path(__file__).with_name('EXAMPLE_FORM.csv')
+        row = audit.summarize(audit.read_form(path))['inventory_gap']
+        self.assertEqual((row['count'], row['unsettled'], row['no_gap'], row['of']),
+                         (3, 4, 193, 200))
 
 
 class AuditImpactBounds(unittest.TestCase):

@@ -6,8 +6,8 @@ Usage (from paper/working):
 Recipe, so a reported page count can be reproduced:
 - Source: SOURCE/manuscript.md with the removals in SOURCE/anonymize.txt applied and the byline
   (author and correspondence lines) removed, as in the anonymous review copy. The declarations
-  that remain (use of generative AI, data and code availability, funding, license, ethics) are counted.
-- Pandoc with citeproc, REFERENCES.json and SOURCE/references.csl; SOURCE/layout.lua and SOURCE/header.tex.
+  that remain (use of generative AI, data and code availability, funding, ethics) are counted.
+- Pandoc with citeproc, REFERENCES.json and SOURCE/references.csl; SOURCE/journal_review.lua and SOURCE/header.tex.
 - XeLaTeX, article class, US Letter, 12 pt Latin Modern, 1-inch margins.
 - Line spacing: setspace stretch 1.667 is LaTeX's standard double spacing (\\doublespacing at 12 pt);
   --stretch 2 gives a stricter reading.
@@ -60,7 +60,7 @@ def main():
     src = out / 'anonymous_manuscript.md'; src.write_text(anonymous_source(), encoding='utf-8')
     tex = out / 'pagecount.tex'
     run(['pandoc', str(src), '-f', 'markdown-implicit_figures', '--citeproc', '--bibliography=REFERENCES.json',
-         '--csl=SOURCE/references.csl', '-t', 'latex', '--standalone', '--lua-filter=SOURCE/layout.lua',
+         '--csl=SOURCE/references.csl', '-t', 'latex', '--standalone', '--lua-filter=SOURCE/journal_review.lua',
          '--include-in-header=SOURCE/header.tex', '-V', 'documentclass=article', '-V', 'papersize=letter',
          '-V', 'fontsize=12pt', '-V', 'geometry:margin=1in', '-V', 'mainfont=lmroman10-regular.otf',
          '-V', 'mainfontoptions=BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf',
