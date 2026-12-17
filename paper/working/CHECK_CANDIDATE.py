@@ -138,7 +138,12 @@ assert kit['F1']['changed_of_all_range_percent'] == [4.5, 13.5]
 blank_form = list(csv.DictReader((K / 'RESULTS_FORM.csv').open(encoding='utf-8')))
 example_form = list(csv.DictReader((K / 'EXAMPLE_FORM.csv').open(encoding='utf-8')))
 assert [(r['item'], r['what_to_enter']) for r in blank_form] == [(r['item'], r['what_to_enter']) for r in example_form]
-assert all(r['value'] == '' for r in blank_form) and len(blank_form) == 22
+assert all(r['value'] == '' for r in blank_form) and len(blank_form) == 25
+assert all(kit[f]['change_unsettled'] == 0 for f in audit_kit.FAILURES)
+# Unknown impact is retained separately from unknown failure occurrence.
+unknown_impact = audit_kit.read_form(K / 'EXAMPLE_FORM.csv')
+unknown_impact.update(F1_changed='0', F1_change_unsettled='22')
+assert audit_kit.summarize(unknown_impact)['F1']['changed_of_all_range_percent'] == [0.0, 20.0]
 assert 'invented' in (K / 'README.md').read_text(encoding='utf-8') and '../tools/closed_case_audit/README.md' in sbody
 # Supplement S10: the linked view's flag rate under faster, base and slower report delays, as stored.
 lag = json.loads((S / 'S10_REPLAYS' / 'first_data_results.json').read_text(encoding='utf-8'))['sweep_lag']

@@ -33,9 +33,11 @@ A result of no failures is a result. It would count against the need for the rec
 2. Two auditors code every case separately with [CODING_SHEET.md](CODING_SHEET.md). They do not confer until both have coded all cases.
 3. Count agreement before any discussion. Then settle differences and record the final code for each case.
 4. Fill in [RESULTS_FORM.csv](RESULTS_FORM.csv).
-5. Run `python3 summarize.py RESULTS_FORM.csv`. It checks that the counts add up and prints each share with its exact 95 percent interval, and the range each share could take if the unsettled cases were all occurrences or all none.
+5. Run `python3 summarize.py RESULTS_FORM.csv`. It checks that the counts add up and prints occurrence and confirmed-change shares among cases whose failure occurrence is settled, with exact 95 percent intervals. The confirmed-change share counts only yes judgments; its interval does not resolve unknown impacts. For all sampled cases, occurrence ranges from confirmed occurrences to those plus occurrence-unsettled cases. Conclusion-changing failures range from confirmed changes to those plus impact-unknown and occurrence-unsettled cases. These ranges describe unresolved codes, not sampling uncertainty.
 
-[EXAMPLE_FORM.csv](EXAMPLE_FORM.csv) shows a filled form. Its counts are invented.
+[EXAMPLE_FORM.csv](EXAMPLE_FORM.csv) shows a filled form. Its counts are invented; it explicitly assumes no unknown impacts. For each failure, the form now requires a separate impact-unknown count (`F1_change_unsettled`, `F2_change_unsettled`, `F3_change_unsettled`). An older form must supply these counts from its retained coding sheets before it can produce an impact range; missing counts must not be assumed zero.
+
+For example, ten confirmed failures with zero confirmed changes and ten unknown impacts give an impact range of 0 to 100 percent, even when failure occurrence is settled in every case.
 
 ## Sharing the form
 

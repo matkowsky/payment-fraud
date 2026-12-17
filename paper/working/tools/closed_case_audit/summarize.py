@@ -52,23 +52,25 @@ def summarize(form):
     out = {'identified_as': form.get('identified_as', ''), 'sampling_frame': form.get('sampling_frame', ''),
            'period': form.get('period', ''), 'fixed_in_advance': form.get('fixed_in_advance', ''), 'cases_sampled': total}
     for f in FAILURES:
-        occurred, absent, unsettled, changed, agree = (count(form, f'{f}_{k}') for k in
-                                                       ('occurred', 'not_occurred', 'unsettled', 'changed', 'first_codes_agree'))
+        occurred, absent, unsettled, changed, change_unsettled, agree = (count(form, f'{f}_{k}') for k in
+            ('occurred', 'not_occurred', 'unsettled', 'changed', 'change_unsettled', 'first_codes_agree'))
         if occurred + absent + unsettled != total:
             raise SystemExit(f'{f}: occurred, not occurred and unsettled sum to {occurred + absent + unsettled}, not {total}')
-        if changed > occurred:
-            raise SystemExit(f'{f}: more cases changed ({changed}) than occurred ({occurred})')
+        if changed + change_unsettled > occurred:
+            raise SystemExit(f'{f}: confirmed changes plus unknown impacts ({changed + change_unsettled}) exceed occurrences ({occurred})')
         if agree > total:
             raise SystemExit(f'{f}: more agreeing cases ({agree}) than cases ({total})')
         settled = occurred + absent
-        row = {'settled': settled, 'unsettled': unsettled,
+        row = {'settled': settled, 'unsettled': unsettled, 'change_unsettled': change_unsettled,
                'first_codes_agree_percent': round(100 * agree / total, 1)}
         if settled:
             row['occurred_of_settled'] = share(occurred, settled)
+            # This is the confirmed-yes share, not an estimate resolving unknown impacts.
             row['changed_conclusion_of_settled'] = share(changed, settled)
-        # Every sampled case, with the unsettled ones counted first as none and then as occurrences.
+        # Occurrence-unknown and impact-unknown cases are disjoint.
+        # These identification ranges do not include sampling uncertainty.
         row['occurred_of_all_range_percent'] = [round(100 * occurred / total, 1), round(100 * (occurred + unsettled) / total, 1)]
-        row['changed_of_all_range_percent'] = [round(100 * changed / total, 1), round(100 * (changed + unsettled) / total, 1)]
+        row['changed_of_all_range_percent'] = [round(100 * changed / total, 1), round(100 * (changed + change_unsettled + unsettled) / total, 1)]
         out[f] = row
     out['inventory_gap'] = {'count': count(form, 'I1_yes'), 'of': total, 'kinds': form.get('I1_kinds', '')}
     if out['inventory_gap']['count'] > total:
