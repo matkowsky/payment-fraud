@@ -9,14 +9,15 @@ The case records, auditor roster and coding sheets stay within the organization.
 For a random sample of closed cases, how often the index conclusion involved each failure, and how often correcting that failure would have changed the conclusion. The coding sheet defines one index conclusion per case and anchors the audit to when that version was first used.
 
 - F1. An absence claim exceeded the combined coverage of the queries it relied on because their results were partial, truncated or limited in scope (requirement C2).
-- F2. A missing report was treated as a mature negative on a closed channel, before its window ended, or on a channel documented to have no defined window. Treating silence on a channel closed by a control as evidence of benign activity also qualifies (requirement C1).
+- F2. A categorical negative used a channel that was closed, interrupted without equivalent reporting opportunity, changed in meaning for the outcome claimed, had no defined window, or had not completed its applicable window or required evaluation wait. A benign inference from silence on a closed channel also qualifies. The coding sheet distinguishes qualified model-based inference and incomplete query coverage.
+
 - F3. Records presented as independent corroboration trace to one root observation or to an earlier conclusion (requirement C3).
 
-Counting a calendar-mature negative on a documented windowless channel is a prospective refinement of F2. No historical data or runs were recoded.
+Revision 2 (17 December 2026) prospectively refines F2 and gives I1 an unresolved code. Record the instrument revision with the sampling plan. Keep earlier codes and reports under their original version. Do not pool different F2 definitions as one series.
 
 A conclusion-changing correction materially changes the proposition or the uncertainty or qualification it requires. A wording-only change does not count.
 
-The audit also records whether the conclusion needed a record that the paper's signal inventory lacks.
+I1 counts confirmed inventory gaps, settled cases without a gap and cases whose inventory needs cannot be settled, all out of the sample. It is a separate inventory check.
 
 ## What it cannot show
 
@@ -41,6 +42,8 @@ A result of no failures is a result. It would count against the need for the rec
 5. Run `python3 summarize.py RESULTS_FORM.csv`. It checks that the counts add up and prints occurrence and confirmed-change shares among cases whose failure occurrence is settled, with exact 95 percent intervals. The confirmed-change share counts only yes judgments; its interval does not resolve unknown impacts. For all sampled cases, occurrence ranges from confirmed occurrences to those plus occurrence-unsettled cases. Conclusion-changing failures range from confirmed changes to those plus impact-unknown and occurrence-unsettled cases. These ranges describe unresolved codes, not sampling uncertainty.
 
 [EXAMPLE_FORM.csv](EXAMPLE_FORM.csv) shows a filled form. Its counts are invented; it explicitly assumes no unknown impacts. For each failure, the form now requires a separate impact-unknown count (`F1_change_unsettled`, `F2_change_unsettled`, `F3_change_unsettled`). An older form must supply these counts from its retained coding sheets before it can produce an impact range; missing counts must not be assumed zero.
+
+The revision 2 form also requires `I1_unsettled`. To migrate an older inventory tally, recover the unknown count from local evidence; if it cannot be recovered, retain the earlier result under its original version. Adding an I1 count does not convert earlier F2 judgments into revision 2 codes. Use the revised instrument prospectively or explicitly recode under it and retain the prior coding.
 
 For example, ten confirmed failures with zero confirmed changes and ten unknown impacts give an impact range of 0 to 100 percent, even when failure occurrence is settled in every case.
 

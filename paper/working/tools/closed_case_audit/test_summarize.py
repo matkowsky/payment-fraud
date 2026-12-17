@@ -7,7 +7,7 @@ import summarize as audit
 
 
 def form(n, occurred=0, changed=0, impact_unknown=0, occurrence_unknown=0):
-    result = {'cases_sampled': str(n), 'I1_yes': '0'}
+    result = {'cases_sampled': str(n), 'I1_yes': '0', 'I1_unsettled': '0'}
     for failure in audit.FAILURES:
         values = {'occurred': 0, 'not_occurred': n, 'unsettled': 0,
                   'changed': 0, 'change_unsettled': 0, 'first_codes_agree': n}
@@ -44,6 +44,28 @@ class AuditExactIntervals(unittest.TestCase):
                          {'count': 1200, 'of': 2000, 'percent': 60.0,
                           'interval_95': [57.8, 62.2]})
         self.assertEqual(row['changed_of_all_range_percent'], [0.0, 5.0])
+
+
+class InventoryGapCounts(unittest.TestCase):
+    def test_unknown_and_absent_differ(self):
+        for unknown in (0, 7, 10):
+            with self.subTest(unknown=unknown):
+                row = audit.summarize(dict(form(10), I1_unsettled=str(unknown)))['inventory_gap']
+                self.assertEqual(row, {'count': 0, 'unsettled': unknown, 'no_gap': 10 - unknown,
+                                       'of': 10, 'kinds': ''})
+
+    def test_missing_blank_or_impossible(self):
+        old = form(10)
+        del old['I1_unsettled']
+        for bad in (old, dict(old, I1_unsettled=''), dict(old, I1_yes='3', I1_unsettled='8')):
+            with self.assertRaisesRegex(SystemExit, 'I1'):
+                audit.summarize(bad)
+
+    def test_example_inventory(self):
+        path = Path(__file__).with_name('EXAMPLE_FORM.csv')
+        row = audit.summarize(audit.read_form(path))['inventory_gap']
+        self.assertEqual((row['count'], row['unsettled'], row['no_gap'], row['of']),
+                         (3, 4, 193, 200))
 
 
 class AuditImpactBounds(unittest.TestCase):

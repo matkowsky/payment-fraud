@@ -34,7 +34,7 @@ The contribution is three requirements on the investigation's records:
 
 The requirements work together. C1 identifies which outcomes the platform's decisions left observable. C2 establishes what an investigation examined and could have known. C3 prevents the resulting interpretation from returning as independent support for itself. A record can satisfy one requirement and still mislead an investigation through a failure of another (Section 8.3).
 
-Draft schemas, 29 cross-record rules and two checkers make the requirements' structure and timing testable. In three rounds, language models wrote histories meant to break a requirement; they are not a sample. Revised on round 1's 15, the frozen rules let 10 of round 2's 12 through, seven through new gaps, and rejected two legitimate histories; revised again, they rejected 11 of 13 in round 3, two by outcome rules that round did not test, one passing under a stated limit and one exposing a checker fault, since fixed. The testers differ, so the gain cannot be credited to revision alone, and the rounds give the rules weak support (Supplement S4.4). Two hypothetical investigations, replays of two FTC complaints and a count of tactics alleged in 14 complaints apply the records. Three court records describe most of those tactics and mark a limit (Section 8). Supplement S12 gives further detail for each section, under headings that name it.
+Draft schemas, 29 cross-record rules and two checkers make the requirements' structure and timing testable. In three rounds, language models wrote histories meant to break a requirement; they are not a sample. Revised on round 1's 15, the frozen rules let 10 of round 2's 12 through, seven through new gaps, and falsely rejected two of three proposed valid histories; revised again, the checkers rejected 11 of 13 in round 3, two by outcome rules that round did not test, one passing under a stated limit and one exposing a checker fault, since fixed. The testers differ, so the gain cannot be credited to revision alone, and the rounds give the rules weak support (Supplement S4.4). Two hypothetical investigations, replays of two FTC complaints and a count of tactics alleged in 14 complaints apply the records. Three court records describe most of those tactics and mark a limit (Section 8). Supplement S12 gives further detail for each section, under headings that name it.
 
 ## 2. Relationship to prior work
 
@@ -122,7 +122,7 @@ The investigation must be able to retrieve an observation, its interpretation an
 
 **Evaluation time differs from decision time.** Later outcomes may evaluate a prediction with fixed features. Declare the outcome window and maturity period. Applying the decision-time cutoff to evaluation labels would wrongly exclude late outcomes. Training and model selection exclude labels unavailable at their separate cutoff.
 
-**Channel state differs from report presence and access.** For each affected item, channel and read time, distinguish open, temporarily delayed, permanently closed and unknown states. Silence can count as provisionally negative only after a defined, fully covered window open throughout under the channel's original meaning. Network or bank rules can reopen windows. Inaccessible records do not erase known channel state (Supplement S11.1).
+**Channel state differs from report presence and access.** For each affected item, channel and read time, distinguish open, temporarily delayed, permanently closed and unknown states. Silence can count as provisionally negative only after a defined, fully covered window open throughout under the channel's original meaning. Network or bank rules can reopen windows. Evaluation must also satisfy any documented additional maturity or ingestion wait; a shorter wait needs an explicit delay model. Inaccessible records do not erase known channel state (Supplement S11.1).
 
 **Entity links do not establish common control.** A shared payout destination is observed; common control is inferred. Attribution to an actor requires further support. Each link records source, strength and plausible alternatives.
 
@@ -271,14 +271,14 @@ The plan separates the records from the agent: E3 and E9 test records without it
 
 | Evaluation | Question and comparison |
 |---|---|
-| E1 | Do coverage and learned-time records reduce unsupported conclusions without losing correct, supported conclusions per case? |
+| E1 | Do coverage and learned-time records reduce unsupported conclusions without exceeding a prespecified loss in correct, supported conclusions per case? |
 | E3 | Do report linkage and cluster monitoring flag evasion earlier than account monitoring under the network's monthly rule? A third, linked-account arm separates linking from pooling. |
 | E5 | With the same information, does an agent with human review match or improve on well-equipped investigators' confirmed findings per reviewer hour without materially more errors? |
-| E8 | Does the release gate catch planted wrong drafts at realistic volume and prevalence, including drafts supported only by released items, with reviewers unaware which are planted? Measure catches, false-exoneration releases and reviewer time. |
+| E8 | Does the release gate catch planted wrong drafts at realistic volume and prevalence, including drafts supported only by released items, with reviewers unaware which are planted? Measure pipeline releases, human catches and review time. This absolute test does not isolate human release's added value. |
 | E9 | Do channel states reduce error in a prespecified metric of matured reported outcomes, with sampled truth review? The comparator uses each rail's standard window; the primary comparison excludes blocked attempts. Unreported fraud is outside this target. |
 | E2, E4, E6, E7 | Test assumptions for unobserved outcomes, harm to legitimate users, safeguards against adaptive attackers, and lesson reuse, negative transfer and poisoning. |
 
-For E8's false-exoneration endpoint alone, independent fixed-sample trials at a true 0.1 percent rate need 628 planted false exonerations for at least 93 percent power to show a rate below 1 percent: 12,560 drafts at 5 percent prevalence, or 628 days at 20 a day. The complete gate needs separate sizing for both criteria and reviewer/case clustering (S7.1).
+For E8's false-exoneration endpoint alone, independent fixed-sample trials at a true 0.1 percent rate need 628 planted false exonerations entering the gate for at least 93 percent power to show a rate below 1 percent: 12,560 gate entries at 5 percent prevalence, or 628 days at 20 entries a day. The complete gate needs separate sizing for both criteria and reviewer/case clustering (S7.1).
 
 All evaluations fix as-of cutoffs and blind outcome rules in advance, specify how they handle decision-shaped labels, and mark test records. Passing does not show benefits justify storage, query or access costs, which no test measures. E1, E5 and E8 involve identifiable staff and require prior ethics and privacy review. E8 also requires a deception protocol (Supplement S7).
 

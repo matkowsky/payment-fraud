@@ -112,9 +112,13 @@ def summarize(form):
         row['occurred_of_all_range_percent'] = [round(100 * occurred / total, 1), round(100 * (occurred + unsettled) / total, 1)]
         row['changed_of_all_range_percent'] = [round(100 * changed / total, 1), round(100 * (changed + change_unsettled + unsettled) / total, 1)]
         out[f] = row
-    out['inventory_gap'] = {'count': count(form, 'I1_yes'), 'of': total, 'kinds': form.get('I1_kinds', '')}
-    if out['inventory_gap']['count'] > total:
-        raise SystemExit('I1_yes: more cases than were sampled')
+    gaps = count(form, 'I1_yes')
+    unresolved = count(form, 'I1_unsettled')
+    if gaps + unresolved > total:
+        raise SystemExit('I1: confirmed gaps plus unsettled cases exceed cases sampled')
+    out['inventory_gap'] = {'count': gaps, 'unsettled': unresolved,
+                            'no_gap': total - gaps - unresolved, 'of': total,
+                            'kinds': form.get('I1_kinds', '')}
     return out
 
 

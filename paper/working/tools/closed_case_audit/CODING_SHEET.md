@@ -1,4 +1,4 @@
-# Coding sheet
+# Coding sheet (17 December 2026, revision 2)
 
 Use one local row per sampled case per auditor. Case closure determines eligibility for the sampling frame. Judge the records at the time the index conclusion was used.
 
@@ -20,11 +20,11 @@ Did an absence claim exceed the combined coverage of the searches it relied on? 
 - `cannot settle` if material coverage cannot be reconstructed.
 
 **F2. Missing report read as a negative.**
-Did the conclusion classify a missing report as a mature negative, or treat silence on a channel closed by a control as evidence that the activity was benign? Check the decision that affected the named channel, the applicable clock and the window as of the conclusion's use. A qualified probabilistic inference supported by an explicit reporting model is not, by itself, this failure.
+Did the conclusion classify a missing report as a mature negative, or treat silence on a channel closed by a control as evidence that the activity was benign? Identify the outcome and meaning claimed. Reconstruct the decision, applicable reporting rule, clock start, window and channel-state history as of use. For an evaluative negative, also check the applicable evaluation policy and any required wait for reports to arrive or become queryable. A qualified probabilistic inference supported by an explicit reporting model is not, by itself, this failure.
 
-- `occurred` if the conclusion made such a reading and a control had closed the channel for that item, or it treated the missing report as calendar-mature before the applicable window ended or on a channel documented to have no defined reporting window.
-- `did not occur` if there was no such reading or the records establish the channel was open through its applicable window and the window had ended by the conclusion's use.
-- `cannot settle` if the reading is present but the records cannot establish the relevant decision, channel state, clock or window and no other evidence establishes occurrence. If the records do not show whether a window exists, note the missing documentation.
+- `occurred` if silence on a closed channel was used as evidence of benign activity. For a categorical mature negative, use `occurred` if a documented fact rules it out: the channel was closed, the window had not ended or had no defined end, an interruption left part of the applicable window uncovered, or a change in meaning made the report unsuitable for the outcome claimed. For an evaluative negative, a documented additional maturity or ingestion wait still outstanding also establishes occurrence.
+- `did not occur` if no such inference was made, or if the applicable rule, including any documented restart or extension, establishes a completed window with continuous opportunity to report under the meaning claimed. For an evaluative negative, any applicable additional wait must also have been satisfied. An extension of the end date alone does not establish that an interruption was made good.
+- `cannot settle` if a material channel state, reporting rule, clock, continuity, meaning or applicable evaluation policy cannot be reconstructed and no other evidence establishes occurrence. A policy that explicitly requires no additional wait differs from an unavailable policy. Judge query completeness separately under F1; an exhaustive search of currently loaded rows does not accelerate report maturity.
 
 **F3. Dependent records treated as independent corroboration.**
 Did the conclusion present supporting records as independent confirmation? Trace their origins and whether a record was informed by an earlier conclusion, including documented exposure to it while the record was written.
@@ -40,7 +40,7 @@ For each failure, use `occurred` if any instance occurred. Otherwise use `cannot
 For each failure coded `occurred`, ask whether correcting all established instances of that failure together would change the index conclusion, using only the evidence available at the time. Enter `yes` if correction materially changes the proposition or the uncertainty or qualification it requires. Enter `no` if the conclusion would remain substantively the same, including a wording-only change. If materiality is uncertain, enter `cannot tell`. Enter one impact code per case for that failure. Use `cannot tell` when the impact cannot be determined, including when unresolved circumstances could change it. Count only `yes` as changed and retain `cannot tell` separately in `F1_change_unsettled`, `F2_change_unsettled` or `F3_change_unsettled`. Impact-unknown cases where failure occurred are separate from occurrence-unsettled cases.
 
 **I1. Missing from the inventory.**
-Did the index conclusion need a record that the paper's signal inventory (Supplement S3) does not list? Enter `yes` or `no`. For `yes`, name the kind of record in a few words, with no case detail.
+Did the index conclusion need a record that the paper's signal inventory (Supplement S3) does not list? Enter `yes` for a confirmed gap, `no` if the conclusion and its record needs can be assessed and the inventory covers them, or `cannot settle` if the index conclusion, its needs or the inventory match cannot be determined. A confirmed gap suffices for `yes` even if another need is unresolved. For `yes`, name the kind of record in a few words, with no case detail.
 
 ## Examples
 
@@ -48,6 +48,11 @@ Did the index conclusion need a record that the paper's signal inventory (Supple
 - If the channel policy specifies no reporting window and the conclusion calls silence on day 30 a mature negative, code F2 `occurred`. If the policy is missing and no other evidence settles F2, code `cannot settle`.
 - A seven-day absence claim relies on two otherwise complete searches of the same sources and entities. One covers days 1–3 and the other covers days 4–7 as of the conclusion's use. Code F1 `did not occur`. If both searches miss a required source and the gap is documented, code F1 `occurred`.
 - A prior assessment suggests a hypothesis. The conclusion explicitly uses it as dependent context and relies on direct observations for support. That use is F3 `did not occur`. If the conclusion calls two notes independent and both repeat that assessment, code F3 `occurred`.
+
+- A channel remains open but its meaning changes. Treating silence as a mature negative for the original outcome is F2 `occurred`. A conclusion explicitly restricted to the new meaning can be supported if the full applicable window and any required wait are met for it.
+- A three-day interruption leaves part of the original window uncovered. Elapsed calendar time alone is F2 `occurred` for a categorical negative. If the rule instead restarts the clock and provides a full uninterrupted reporting opportunity for that same outcome, a negative after the new window and applicable wait is F2 `did not occur`.
+- A complete search on day 61 follows a window ending on day 60. To allow for ingestion delay, the documented evaluation policy requires waiting until day 65 before calling silence negative. A categorical evaluative negative on day 61 is F2 `occurred` even when F1 is `did not occur`. An accurate statement that no report was visible on day 61 makes neither maturity inference.
+- If a missing index conclusion prevents assessment of inventory needs, enter I1 `cannot settle`. After independent coding, an unresolved I1 disagreement also remains `cannot settle`.
 
 ## Agreement
 
