@@ -13,9 +13,13 @@ function Pandoc(doc)
   -- Conventional first-line indents replace the reading copy's extra
   -- paragraph gaps. Neither the body font nor double line spacing changes.
   -- Two ems accommodate every reference number without a wide empty gutter.
+  -- Pandoc sets each reference in a box that cannot cross a page, which leaves
+  -- part-empty pages. Set each as a hanging paragraph instead.
   doc.blocks:insert(1, raw([[\setlength{\parskip}{0pt}
 \setlength{\parindent}{1.5em}
-\setlength{\csllabelwidth}{2em}]]))
+\setlength{\csllabelwidth}{2em}
+\renewcommand{\CSLLeftMargin}[1]{\noindent\hangindent=\csllabelwidth\hangafter=1\makebox[\csllabelwidth][l]{#1}}
+\renewcommand{\CSLRightInline}[1]{#1\par}]]))
   return doc
 end
 
@@ -47,6 +51,15 @@ local function journal_table(number, caption, tbl)
                 latex(caption) .. '} \\\\\n'
   return raw(tex:sub(1,first-1) .. title .. tex:sub(first,last-1) ..
              '\\endfirsthead\n' .. tex:sub(first))
+end
+
+-- A DOI printed as one unbreakable word often takes a line of its own in
+-- the double-spaced reference list. Let it break like any other URL.
+function Link(link)
+  local doi = link.target:match('^https://doi%.org/(.+)$')
+  if doi and pandoc.utils.stringify(link.content) == doi and not doi:find('[%%#\\{}~^ ]') then
+    return pandoc.RawInline('latex', '\\href{' .. link.target .. '}{\\nolinkurl{' .. doi .. '}}')
+  end
 end
 
 function Blocks(blocks)
