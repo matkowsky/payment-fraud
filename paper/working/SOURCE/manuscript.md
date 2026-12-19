@@ -185,7 +185,7 @@ Record arrival time, channel clocks and evaluation maturity. A late report may e
 
 **Observability: the decision changed the possible outcome.** A payment permanently declined before completion cannot generate a chargeback on that attempt. It may still produce a complaint or incident finding. A payout hold changes when funds move, not when a dispute can arrive.
 
-Network and bank rules specify when a reporting window starts, how long it lasts and whether the channel adjudicates a report's truth. Stripe describes bank-debit disputes honored without adjudication within a specified window [@Stripe2026SEPADebit; @Stripe2026ACHTerms]. Supplement S4.1 compares the clocks. Each channel record names the rule. Each decision records its effect per channel (closed, delayed, changed in meaning, none or unknown).
+Network and bank rules specify when a reporting window starts, how long it lasts and whether the channel adjudicates a report's truth. Stripe describes bank-debit disputes honored without adjudication within a specified window [@Stripe2026SEPADebit; @Stripe2026ACHTerms]. These rules were read from Stripe's guides, not the networks' own documents. Supplement S4.1 compares the clocks. Each channel record names the rule. Each decision records its effect per channel (closed, delayed, changed in meaning, none or unknown).
 
 **Truth: the report may be wrong.** Adversaries can supply outcome labels through bad-faith disputes and fabricated refund evidence [@Dhama2026Causal; @Zhang2026Refund]. Business decisions fed back to providers for future risk assessments [@Stripe2026CAE] may carry business errors. Labels retain report type and source. Record any judgment of falsity separately with its own provenance.
 
@@ -278,7 +278,7 @@ The plan separates the records from the agent: E3 and E9 test records without it
 | E9 | Do channel states reduce error in a prespecified metric of matured reported outcomes, with sampled truth review? The comparator uses each rail's standard window; the primary comparison excludes blocked attempts. Unreported fraud is outside this target. |
 | E2, E4, E6, E7 | Test assumptions for unobserved outcomes, harm to legitimate users, safeguards against adaptive attackers, and lesson reuse, negative transfer and poisoning. |
 
-For E8's false-exoneration endpoint alone, independent fixed-sample trials at a true 0.1 percent rate need 628 planted false exonerations entering the gate for at least 93 percent power to show a rate below 1 percent: 12,560 gate entries at 5 percent prevalence, or 628 days at 20 entries a day. The complete gate needs separate sizing for both criteria and reviewer/case clustering (S7.1).
+For E8's false-exoneration endpoint alone, independent fixed-sample trials at a true 0.1 percent rate need 628 planted false exonerations entering the gate for at least 93 percent power to show a rate below 1 percent: 12,560 gate entries at 5 percent prevalence, or 628 calendar days at 20 entries a day. The complete gate needs separate sizing for both criteria and reviewer/case clustering (S7.1).
 
 All evaluations fix as-of cutoffs and blind outcome rules in advance, specify how they handle decision-shaped labels, and mark test records. Passing does not show benefits justify storage, query or access costs, which no test measures. E1, E5 and E8 involve identifiable staff and require prior ethics and privacy review. E8 also requires a deception protocol (Supplement S7).
 
