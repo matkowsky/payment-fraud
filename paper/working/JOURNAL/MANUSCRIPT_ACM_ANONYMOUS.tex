@@ -201,8 +201,8 @@ labels from offline checks and customers, and aborted high-scoring
 transactions {[}\protect\hyperlink{ref-VanVlasselaer2015APATE}{10}{]}.
 C1 records these properties by decision and channel. Two design
 preprints come closest. The Decision Event Schema seals each decision
-record and appends later facts, such as ground truth, as linked records
-{[}\protect\hyperlink{ref-Solozobov2026DecisionTrace}{11}{]}. An
+record and appends facts learned later, such as ground truth, as linked
+records {[}\protect\hyperlink{ref-Solozobov2026DecisionTrace}{11}{]}. An
 execution-coverage model links records to decisions and distinguishes
 refused branches from late reports
 {[}\protect\hyperlink{ref-Wu2026EvidenceCoverage}{12}{]}. C1 could
@@ -256,14 +256,14 @@ automatic promotion or human review
 {[}\protect\hyperlink{ref-Qi2026GovMem}{24}{]}. Quipu requires human
 approval under some write policies
 {[}\protect\hyperlink{ref-Brown2026Quipu}{25}{]}. A data-governance
-preprint requires steward review before committing agent-proposed
-metadata decisions and admits only verified precedents. It leaves
-unspecified who authorizes promotion and what retrieved precedents
-establish {[}\protect\hyperlink{ref-Akhtar2026Contestable}{26}{]}
-(Supplement S9.4). C3 requires human release before reuse, keeps
-released conclusions as hypotheses or context, and preserves dependence
-links. Its value requires testing (E5 and E8, Section 9.1). Human
-approval cannot guarantee truth.
+preprint commits no agent-proposed metadata decision before a steward
+reviews it and admits only verified records as precedent, but does not
+say who authorizes promotion or what a retrieved precedent may establish
+{[}\protect\hyperlink{ref-Akhtar2026Contestable}{26}{]} (Supplement
+S9.4). C3 requires human release before reuse, keeps released
+conclusions as hypotheses or context, and preserves dependence links.
+Its value requires testing (E5 and E8, Section 9.1). Human approval
+cannot guarantee truth.
 
 \hypertarget{what-the-combined-specification-contributes}{%
 \subsection{What the combined specification
@@ -276,8 +276,8 @@ ones separately
 that recent dispute rates can look low and logs each scheduled query
 run's data as-of time
 {[}\protect\hyperlink{ref-Stripe2026DisputeAnalytics}{28},\protect\hyperlink{ref-Stripe2026SigmaRun}{29}{]}.
-A fraud-risk decision-system synthesis specifies no outcome channels,
-query coverage record or release rule for reuse
+A governance synthesis for fraud risk decision systems specifies no
+outcome channels, query coverage record or release rule for reuse
 {[}\protect\hyperlink{ref-Solozobov2026Synthesis}{30}{]}.
 
 Two payment-agent preprints show why an agent must be compared with
@@ -315,7 +315,7 @@ engineering accounts, incident reports and guidance supply the premises.
 The scope, read on 27 September 2026, covers 88 product and feature
 entries. Retained mechanisms target documented capabilities, serve
 plausible adversary goals and have public evidence. The inventory links
-71 signals in 12 families to 61 of 99 candidates. 20 low-priority
+71 signals in 12 families to 61 of 99 candidates; 20 low-priority
 candidates went unreviewed. Supplement S2 records every disposition and
 Stripe job postings' role in priorities. S3 lists the signals. Of 39
 comparable signals, 32 have at least partial counterparts in three
@@ -700,9 +700,10 @@ it lasts and whether the channel adjudicates a report's truth. Stripe
 describes bank-debit disputes honored without adjudication within a
 specified window
 {[}\protect\hyperlink{ref-Stripe2026SEPADebit}{42},\protect\hyperlink{ref-Stripe2026ACHTerms}{43}{]}.
-Supplement S4.1 compares the clocks. Each channel record names the rule.
-Each decision records its effect per channel (closed, delayed, changed
-in meaning, none or unknown).
+These rules were read from Stripe's guides, not the networks' own
+documents. Supplement S4.1 compares the clocks. Each channel record
+names the rule. Each decision records its effect per channel (closed,
+delayed, changed in meaning, none or unknown).
 
 \textbf{Truth: the report may be wrong.} Adversaries can supply outcome
 labels through bad-faith disputes and fabricated refund evidence
@@ -980,8 +981,8 @@ Three more models ruled on disagreements. No human coded. Agreed marks
 went unchecked; one was later corrected. Five tactics that the records
 could expose given the necessary data (split volume, front accounts,
 pooled accounts, outcome suppression and changed identity) were each
-alleged in 5 to 12 pleadings. Four alleged padding, which the records
-cannot expose. All 14 allege a defendant saw warnings and kept
+alleged in 5 to 12 pleadings. Four pleadings alleged padding, which the
+records cannot expose. All 14 allege a defendant saw warnings and kept
 processing. Allegations do not establish that the records would have
 exposed conduct.
 
@@ -1081,9 +1082,9 @@ reuse, negative transfer and poisoning. \\
 For E8's false-exoneration endpoint alone, independent fixed-sample
 trials at a true 0.1 percent rate need 628 planted false exonerations
 entering the gate for at least 93 percent power to show a rate below 1
-percent: 12,560 gate entries at 5 percent prevalence, or 628 days at 20
-entries a day. The complete gate needs separate sizing for both criteria
-and reviewer/case clustering (S7.1).
+percent: 12,560 gate entries at 5 percent prevalence, or 628 calendar
+days at 20 entries a day. The complete gate needs separate sizing for
+both criteria and reviewer/case clustering (S7.1).
 
 All evaluations fix as-of cutoffs and blind outcome rules in advance,
 specify how they handle decision-shaped labels, and mark test records.
