@@ -168,7 +168,7 @@
      }
     },
     "sources": {
-     "description": "For an absence claim, the sources in which the claim says nothing was found. Rule IR-08 requires at least one.",
+     "description": "IR-08 requires sources for an absence claim. XR-01 requires at least one named source for any claim using a negative outcome, with qualifying snapshot coverage for each listed item in each named source.",
      "type": "array",
      "items": {
       "$ref": "#/$defs/id"
@@ -213,7 +213,7 @@
      "minimum": 0
     },
     "outcome_items": {
-     "description": "Items whose outcome the claim states or relies on as not reported, matched to outcome records (Supplement S4.2) by item type (namespace) and identifier.",
+     "description": "Items whose outcome the claim states or relies on as not reported, matched under XR-01 by tenant, draft environment, item type (namespace) and local identifier.",
      "type": "array",
      "items": {
       "$ref": "#/$defs/entity"
@@ -296,6 +296,10 @@
      "$ref": "#/$defs/id"
     },
     "case_id": {
+     "$ref": "#/$defs/id"
+    },
+    "environment": {
+     "description": "Environment identifier, required by XR-01 for a run supporting a negative.",
      "$ref": "#/$defs/id"
     },
     "requested_by": {
@@ -464,6 +468,10 @@
      "$ref": "#/$defs/id"
     },
     "case_id": {
+     "$ref": "#/$defs/id"
+    },
+    "environment": {
+     "description": "Environment identifier, required by XR-01 for a draft citing an outcome.",
      "$ref": "#/$defs/id"
     },
     "agent": {

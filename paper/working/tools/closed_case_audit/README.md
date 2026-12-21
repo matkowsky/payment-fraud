@@ -2,17 +2,22 @@
 
 A way for a payment platform, processor or bank to measure, on its own closed investigation cases, how often the three failures occur that the paper's requirements target. It carries out "A first study within a quarter" in Supplement S7.1.
 
-No case data leaves the organization. The only thing shared, if the organization chooses to share, is a form of counts.
+The case records, auditor roster and coding sheets stay within the organization. The optional results form carries aggregate counts and limited descriptive information.
 
 ## What the audit measures
 
-For a random sample of closed cases, how often each of these occurred, and how often it would have changed the case's conclusion:
+For a random sample of closed cases, how often the index conclusion involved each failure, and how often correcting that failure would have changed the conclusion. The coding sheet defines one index conclusion per case and anchors the audit to when that version was first used.
 
-- F1. An absence claim rested on a query that was partial, truncated or limited in scope (requirement C2).
-- F2. A missing report was read as a negative on a channel that a decision had closed, or whose reporting window had not ended (requirement C1).
-- F3. Corroboration rested on records that trace to one root observation or to an earlier conclusion (requirement C3).
+- F1. An absence claim exceeded the combined coverage of the queries it relied on because their results were partial, truncated or limited in scope (requirement C2).
+- F2. A categorical negative used a channel that was closed, interrupted without equivalent reporting opportunity, changed in meaning for the outcome claimed, had no defined window, or had not completed its applicable window or required evaluation wait. A benign inference from silence on a closed channel also qualifies. The coding sheet distinguishes qualified model-based inference and incomplete query coverage.
 
-It also records whether the conclusion needed a record that the paper's signal inventory lacks.
+- F3. Records presented as independent corroboration trace to one root observation or to an earlier conclusion (requirement C3).
+
+Revision 2 (17 December 2026) prospectively refines F2 and gives I1 an unresolved code. Record the instrument revision with the sampling plan. Keep earlier codes and reports under their original version. Do not pool different F2 definitions as one series.
+
+A conclusion-changing correction materially changes the proposition or the uncertainty or qualification it requires. A wording-only change does not count.
+
+I1 counts confirmed inventory gaps, settled cases without a gap and cases whose inventory needs cannot be settled, all out of the sample. It is a separate inventory check.
 
 ## What it cannot show
 
@@ -24,8 +29,9 @@ A result of no failures is a result. It would count against the need for the rec
 ## Before you start
 
 - The audit reviews identifiable staff's work on real case records. Get your organization's ethics and privacy review first.
-- Fix the sampling frame, the sample size and the two auditors before any case is opened. Write them in the form.
-- Sample size: with 200 settled cases an exact 95 percent interval on any share is at most 14.3 points wide; with 160, at most 16.0.
+- Fix the sampling frame, sample size and two auditors before any sampled case is opened. Record those choices locally. In the results form enter the frame and closure period in general terms, the number sampled and whether the frame, size and auditors were fixed in advance. Keep the auditor roster local.
+- Before opening sampled cases, record where your system records the primary closing disposition, its supporting conclusion version and the first documented use of that version. Use the same index-conclusion rule for every case.
+- Sample size: under an independent binomial case model, with 200 settled cases an exact 95 percent interval on any share is at most 14.3 points wide; with 160, at most 16.0. The script uses this model. Clustered or weighted samples need design-appropriate intervals; the unresolved-code ranges still describe the sampled counts.
 
 ## Steps
 
@@ -37,17 +43,19 @@ A result of no failures is a result. It would count against the need for the rec
 
 [EXAMPLE_FORM.csv](EXAMPLE_FORM.csv) shows a filled form. Its counts are invented; it explicitly assumes no unknown impacts. For each failure, the form now requires a separate impact-unknown count (`F1_change_unsettled`, `F2_change_unsettled`, `F3_change_unsettled`). An older form must supply these counts from its retained coding sheets before it can produce an impact range; missing counts must not be assumed zero.
 
+The revision 2 form also requires `I1_unsettled`. To migrate an older inventory tally, recover the unknown count from local evidence; if it cannot be recovered, retain the earlier result under its original version. Adding an I1 count does not convert earlier F2 judgments into revision 2 codes. Use the revised instrument prospectively or explicitly recode under it and retain the prior coding.
+
 For example, ten confirmed failures with zero confirmed changes and ten unknown impacts give an impact range of 0 to 100 percent, even when failure occurrence is settled in every case.
 
 ## Sharing the form
 
 Sharing is optional. If you share:
 
-- Send the form only. It holds counts and four descriptive lines. Do not send case, account, customer or staff data.
+- Share only the aggregate results form. Describe the sampling frame and period broadly enough to avoid identifying cases, accounts, customers or staff. Review small counts and the inventory-gap descriptions for identifying detail before sharing. If the form cannot be shared without that detail, keep it local.
 - Choose how you are identified: by name, by a description you write, such as "a European acquirer", or not at all.
 - The form is added to this folder as received, and the paper's next version reports its counts. Results against the records get the same prominence as results for them.
 - You may withdraw the form at any time before that version is released.
-- Send it to the corresponding author, whose address is on the paper's first page.
+- Use the publication-stage contact supplied separately. If no contact has been supplied, retain the results locally.
 
 ## Files
 

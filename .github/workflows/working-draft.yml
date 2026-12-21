@@ -41,6 +41,8 @@ jobs:
         working-directory: paper/working
       - run: python3 tools/test_correction_cutoff.py
         working-directory: paper/working
+      - run: python3 tools/test_joint_scope.py
+        working-directory: paper/working
       - run: python3 tools/test_score_responses.py
         working-directory: paper/working
       - run: python3 tools/test_prior_work_search.py
@@ -55,7 +57,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y -o Acquire::Retries=3 -o Acquire::http::Timeout=60 -o Acquire::https::Timeout=60 poppler-utils qpdf
-      - run: python3 tools/test_review_package.py --require-tools
+      # Source proposals retain inherited PDFs; navigation on rebuilt PDFs is checked after synchronization.
+      - run: python3 tools/test_review_package.py --require-tools --sources
         working-directory: paper/working
       - run: python3 CHECK_CANDIDATE.py --sources
         working-directory: paper/working
@@ -94,7 +97,7 @@ jobs:
           sudo apt-get install -y -o Acquire::Retries=3 -o Acquire::http::Timeout=60 -o Acquire::https::Timeout=60 pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended lmodern inkscape
           # Keep the standard Ubuntu base; replace the 629 MB fonts-extra bundle
           # with content-pinned official runtime packages in RUNNER_TEMP.
-          sudo apt-get install -y -o Acquire::Retries=3 -o Acquire::http::Timeout=60 -o Acquire::https::Timeout=60 --no-install-recommends texlive-plain-generic poppler-utils
+          sudo apt-get install -y -o Acquire::Retries=3 -o Acquire::http::Timeout=60 -o Acquire::https::Timeout=60 --no-install-recommends texlive-plain-generic poppler-utils qpdf
           bash .github/scripts/install-paper-build-tools.sh
       - name: Rebuild both documents and the change record, then check
         if: steps.status.outputs.changed == 'true'
@@ -109,7 +112,9 @@ jobs:
           python3 tools/test_iterate.py
           python3 tools/test_journal_build.py
           python3 tools/test_correction_cutoff.py
+          python3 tools/test_joint_scope.py
           python3 tools/closed_case_audit/test_summarize.py
+          python3 tools/test_review_package.py --require-tools
           python3 tools/revision_status.py manifest
           python3 tools/revision_status.py check
       - name: Commit generated status and document updates

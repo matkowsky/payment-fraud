@@ -114,6 +114,16 @@
             "account"
           ]
         },
+        "scope": {
+          "description": "XR-01 requires this binding on every occurrence of a joined item key in the outcome file. A local type and identifier must refer to just one tenant and environment within that file.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tenant", "environment"],
+          "properties": {
+            "tenant": {"$ref": "#/$defs/id"},
+            "environment": {"$ref": "#/$defs/id"}
+          }
+        },
         "item_id": {
           "$ref": "#/$defs/id"
         }
