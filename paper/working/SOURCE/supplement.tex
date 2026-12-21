@@ -151,7 +151,7 @@ data}\label{supplement-signals-interfaces-and-worked-example-data}}
 
 Jonathan Matkowsky
 
-17 December 2026 · Accepted working draft for version 1.1 · Not
+21 December 2026 · Accepted working draft for version 1.1 · Not
 published · Not peer reviewed
 
 This supplement accompanies the \href{MANUSCRIPT.md}{manuscript}. S1 and
@@ -1663,7 +1663,11 @@ explanations \\
 Every record is append-only: a correction is a new record that
 references the earlier one. An unknown time is recorded as unknown, with
 a reason, and never left out. The schema checks each record on its own.
-Fourteen rules check records against each other:
+The outcome rules use local item keys within one file. \mbox{XR-01} also
+requires an explicit scope for each joined key (S4.4). Channel maturity
+below is not an evaluation maturity policy: any additional wait and a
+justified model for a shorter wait are separate (S11.1). Fourteen rules
+check records against each other:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -2151,30 +2155,31 @@ conclusion for reuse. Each pair shows what information is needed to
 distinguish its two histories. The pairs do not show that the records
 are sufficient or that they improve investigations. The rules do not
 check released-item links on records written after a memory read, or
-whether a returned record bears on a claim. They compare a source's
-ingestion watermark with the requested interval, not with the run's
-cutoff. Three further gaps need fields the schema lacks. A query run
-does not record what was asked, so the rules cannot tell whether a
-complete run returned every matching record. Release scope is free text,
-so the rules cannot hold a release or a later read to it. A release
-names a person but carries no authenticated approval tied to the draft.
-No record rule can show that the person read the draft, and the schema
-has no class for a fact recorded ahead of its effective date. An
-observation does not name its source, so \mbox{IR-08} counts against an
-absence claim any such record of a named entity in the interval,
-whatever its source. Runs joined to cover an interval may have different
-cutoffs, and the absence then holds only as of the earliest. No rule
-compares a claim's sentence with its structured fields. A record's write
-time is optional and defaults to its learned time. The gateway must
-record it whenever a record becomes available to queries after it was
-written; the rules cannot detect a write time that is missing, so a
-delayed record without one is judged at its learned time. The schema
-records no session, so \mbox{IR-14} treats every agent output open to a
-person at a given time as open in that person's session, whatever case
-it belongs to. Identifiers, dates and versions in the cases are
-illustrative. The schema has no record for a later retraction, early
-expiry or withdrawal (S4.1), so \mbox{IR-13} tests only a release's
-original expiry.
+whether a returned record bears on a claim. \mbox{IR-05} compares each
+ingestion watermark with the requested interval. \mbox{XR-01} also
+checks the cutoff for negatives. The gateway must supply coverage from
+the queried snapshot; the checker cannot authenticate it. Three further
+gaps need fields the schema lacks. A query run does not record what was
+asked, so the rules cannot tell whether a complete run returned every
+matching record. Release scope is free text, so the rules cannot hold a
+release or a later read to it. A release names a person but carries no
+authenticated approval tied to the draft. No record rule can show that
+the person read the draft, and the schema has no class for a fact
+recorded ahead of its effective date. An observation does not name its
+source, so \mbox{IR-08} counts against an absence claim any such record
+of a named entity in the interval, whatever its source. Runs joined to
+cover an interval may have different cutoffs, and the absence then holds
+only as of the earliest. No rule compares a claim's sentence with its
+structured fields. A record's write time is optional and defaults to its
+learned time. The gateway must record it whenever a record becomes
+available to queries after it was written; the rules cannot detect a
+write time that is missing, so a delayed record without one is judged at
+its learned time. The schema records no session, so \mbox{IR-14} treats
+every agent output open to a person at a given time as open in that
+person's session, whatever case it belongs to. Identifiers, dates and
+versions in the cases are illustrative. The schema has no record for a
+later retraction, early expiry or withdrawal (S4.1), so \mbox{IR-13}
+tests only a release's original expiry.
 
 \textbf{Requirements together.} One further rule checks a claim against
 the outcome records of S4.2:
@@ -2186,12 +2191,26 @@ the outcome records of S4.2:
   being reported lists the item, says which of the two it does, and
   cites a channel reading of the item taken by the time of the draft.
   Every cited reading of the item was made with full access and shows
-  that no report had arrived. Where the claim reads the absence as a
-  negative, every cited reading also shows a matured absence, and a
-  cited run that is complete and not scope-limited evaluated the item
-  from its clock start to the end of its reporting window and returned
-  nothing about it.
+  that no report had arrived. Whenever a claim reads silence as a
+  negative, whatever its claim type, it names at least one source. Every
+  cited reading shows a matured absence. For each listed item and each
+  named source, a cited complete run without scope limits evaluated that
+  item in that source from its clock start through the effective end of
+  the reading's window and returned nothing about it. Separate sources
+  may use separate runs.
 \end{itemize}
+
+Each cited reading must concern a listed item. Every occurrence of its
+type and local identifier in the outcome file must bind to that item's
+tenant and the draft's environment. Conflicting bindings require
+separate files or distinct identifiers. For a negative the qualifying
+run must share that environment. Its cutoff must reach the effective
+window end, including extensions known at the reading. Each source's
+event and ingestion watermarks must reach that end without exceeding the
+cutoff. These conditions apply to each qualifying run. The checks rely
+on trusted scope mappings and gateway attestations; they do not
+authenticate access permission or snapshot contents, or establish
+whether the named sources carry the channel's reports.
 
 With \mbox{OR-01} to \mbox{OR-14} (S4.2) and \mbox{IR-01} to
 \mbox{IR-14} (above), \mbox{XR-01} makes the 29 cross-record rules that
@@ -2203,8 +2222,12 @@ section. A person releases a claim that card attempt \mbox{PA-3} drew no
 fraud chargeback, which reads the absence as a negative. The claim rests
 on a complete, empty run over the attempt's reporting window and on the
 reading that shows the window matured. Its four records pass, and each
-of six invalid cases fails \mbox{XR-01} alone. Two pairs of histories
-show that each requirement is needed when the other two hold:
+of six invalid cases fails \mbox{XR-01} alone. The joint fixture
+supplies explicit synthetic scope for \mbox{PA-3}; unscoped histories
+can pass their separate checks but cannot substantiate this join. Two
+joint payment-history pairs show the need for C1 and C2 when the other
+two requirements hold. The separate release-decision pair above shows
+the need for C3:
 
 \begingroup\footnotesize
 
@@ -2251,6 +2274,17 @@ cannot tell whether a claim relies on an unreported outcome it does not
 list, or which channels it should cite. They cannot read the sentence
 either: a claim marked as a status whose sentence draws a negative
 passes, and a reviewer has to catch it.
+
+\textbf{Later development checks.} After the three rounds below, checks
+exposed a run cut off before the window and one reading reused across
+tenants. \mbox{XR-01} now rejects both. Independent checking also
+exposed a fresh query over an unrelated source that could mask stale
+coverage of the named source; the qualifying run must now establish
+both. \texttt{tools/test\_joint\_scope.py} tests snapshot boundaries and
+scope conflicts alongside permitted retrospective and cross-tenant uses.
+The saved rounds predate these changes. Their 46 histories give the same
+rule outcomes under the pre-repair and repaired current checker; this is
+regression checking on known cases, not a new adversarial round.
 
 \textbf{Adversarial test (10 and 11 November 2026).} Claude wrote under
 supervision both the rules and the invalid conformance cases. To test
@@ -2989,12 +3023,13 @@ for 0/100, and 0.87 to 3.90 percent for 8/400. For 8/100, the interval
 is 3.52 to 15.16 percent. Fisher's two-sided test comparing 8/100 with
 2/100 gives p = 0.10.
 
-\url{CHECK_CANDIDATE.py} checks these calculations and excludes the
-+1-day destination-reuse link from the +30-minute assessment. It also
-checks identifiers, counts, feature lineage, citation-reference
-agreement and links between files. \url{REPRODUCE.md} gives build and
-verification instructions. These are checks of the supplied artifacts
-and arithmetic, not an evaluation of the proposed system.
+The author-side \texttt{CHECK\_CANDIDATE.py} checks these calculations
+and excludes the +1-day destination-reuse link from the +30-minute
+assessment. It also checks identifiers, counts, feature lineage,
+citation-reference agreement and file links. The anonymous package's
+\href{tools/PRACTITIONER_KIT.md}{practitioner-kit instructions} give
+commands for its supplied checks. These address artifact consistency and
+arithmetic, not operational effectiveness.
 
 Table S12.2 uses eleven signals: \mbox{SIG-04}, \mbox{SIG-15},
 \mbox{SIG-16}, \mbox{SIG-18}, \mbox{SIG-20}, \mbox{SIG-24},
@@ -3110,14 +3145,15 @@ a released item or on records linked to one, which tests C3's rule that
 such support adds no independent corroboration. Its criteria set no
 limit on correct drafts that the gate returns or lets expire. Passing E8
 would show that the gate catches errors, not that it releases correct
-work at an acceptable rate; E5 bears on that cost. At 20 drafts every
-calendar day, one site would need about 21 months, so in practice E8
-pools sites or runs as exploratory (S7.1).
+work at an acceptable rate; E5 bears on that cost. At 20 gate entries
+every calendar day with planted false exonerations comprising 5 percent,
+one site would need about 21 months, so in practice E8 pools sites or
+runs as exploratory (S7.1).
 
 \textbf{E9. Channel states:} Do C1's channel states reduce the absolute
 error of evaluation results against a mature holdout reference, compared
-with the best reading without them (each rail's standard window, blocked
-attempts excluded)? The target is the selected metric on matured
+with a prespecified rail-window baseline (each rail's standard window,
+blocked attempts excluded)? The target is the selected metric on matured
 reported outcomes after a sampled review of report truth, not underlying
 fraud that may never be reported. E9 reports the share of items that C1
 reclassifies but does not count it as support, because that share
@@ -3414,40 +3450,65 @@ only records a platform already holds.
 
 \textbf{A first study within a quarter.} Before or beside E9(a), a
 platform can audit a random sample of closed cases for the three
-failures the requirements target: an absence claim resting on a query
-that was partial, truncated or limited in scope; a missing report read
-as a negative on a channel a decision had closed or whose window had not
-ended; and corroboration whose supporting records trace to one root
-observation or to an earlier conclusion. Two auditors code each case
-independently from the records the case cited and from what the source
-systems held at the time, and record whether the failure would change
-the conclusion. They also record whether the conclusion needed a record
-that the signal inventory lacks, a check on the inventory's
-completeness, not on its value. A case the records cannot settle is
-coded as such, and that share is itself a result. For each failure the
-audit reports three counts: cases in which it occurred, cases in which
-it did not, and cases the records cannot settle. For confirmed failures,
-the auditors separately record whether correcting the failure would
-change the conclusion: yes, no or cannot tell. The occurrence share and
-the confirmed-change share use cases whose failure occurrence is
-settled, with 95 percent intervals. The confirmed-change numerator
-counts only yes judgments; its interval does not resolve unknown
-impacts. Let N be all sampled cases, O confirmed occurrences, M cases
-whose failure occurrence is unsettled, C confirmed changes and U
-confirmed occurrences with unknown impact. The occurrence range is O/N
-to (O + M)/N; the conclusion-changing range is C/N to (C + U + M)/N.
-Unknown impact and unknown occurrence are disjoint, and C + U cannot
-exceed O. These are bounds from unresolved codes, not confidence
-intervals. The audit also reports agreement between auditors. With 200
-settled cases, an exact 95 percent interval on any share is at most 14.3
-points wide; with 160, at most 16.0. The audit measures how often the
-targeted failures occur; it does not test whether the records prevent
-them. It reviews identifiable staff's work on real case records, so it
-needs the same ethics and privacy review as E1. A
-\href{tools/closed_case_audit/README.md}{kit} holds the coding sheet, a
-results form that carries counts only, a script for the shares,
-intervals and ranges, and the terms on which an organization may share
-its form, named or not.
+failures the requirements target: an absence claim exceeding the
+combined coverage of its queries; a categorical negative incompatible
+with the channel's reporting opportunity, meaning or applicable
+maturity, or silence on a closed channel treated as evidence of benign
+activity; and asserted independent corroboration whose supporting
+records trace to one root observation or to an earlier conclusion. Two
+auditors code each case independently. Before opening cases, fix the
+selection rule: use the conclusion version relied on for the primary
+closing disposition, or the disposition itself if it first states that
+conclusion. Judge it at its earliest documented issuance or use in the
+case, not at administrative closure. Use later records only to
+reconstruct the query, channel and provenance state available then. A
+material timestamp or state that cannot be reconstructed is unresolved.
+Assess the combined query coverage under F1. Under F2, judge the claimed
+outcome against the channel meaning and continuous reporting
+opportunity, including documented interruptions, restarts or extensions;
+for an evaluative negative, also require any documented additional
+maturity or ingestion wait. A qualified inference under an explicit
+reporting model is not itself a failure. Material uncertainty is
+unresolved. Under F3, distinguish asserted independent corroboration
+from explicitly dependent context. For each failure, code occurred if
+any instance is established, otherwise unresolved if any remains
+unsettled, otherwise did not occur; judge impact jointly for the
+established instances. A material change in the proposition or its
+required uncertainty or qualification counts as a conclusion change;
+wording alone does not, and uncertain materiality is unresolved. For the
+inventory check, report confirmed gaps, confirmed no gap and unresolved
+cases out of all sampled cases. This tests completeness, not value.
+Record the audit instrument version; revision 2 prospectively clarifies
+F2 and adds the unresolved inventory code. Do not pool different F2
+definitions without explicit recoding that preserves prior codes. A case
+the records cannot settle is coded as such, and that share is itself a
+result. For each failure the audit reports three counts: cases in which
+it occurred, cases in which it did not, and cases the records cannot
+settle. For confirmed failures, the auditors separately record whether
+correcting the failure would change the conclusion: yes, no or cannot
+tell. The occurrence share and the confirmed-change share use cases
+whose failure occurrence is settled, with 95 percent intervals. The
+confirmed-change numerator counts only yes judgments; its interval does
+not resolve unknown impacts. Let N be all sampled cases, O confirmed
+occurrences, M cases whose failure occurrence is unsettled, C confirmed
+changes and U confirmed occurrences with unknown impact. The occurrence
+range is O/N to (O + M)/N; the conclusion-changing range is C/N to (C +
+U + M)/N. Unknown impact and unknown occurrence are disjoint, and C + U
+cannot exceed O. These are bounds from unresolved codes, not confidence
+intervals. The audit also reports agreement between auditors. The
+interval assumes an independent binomial case model. With 200 settled
+cases, an exact 95 percent interval on any share is at most 14.3 points
+wide; with 160, at most 16.0. Clustered or weighted sampling needs
+design-appropriate intervals. The audit measures how often the targeted
+failures occur; it does not test whether the records prevent them. It
+reviews identifiable staff's work on real case records, so it needs the
+same ethics and privacy review as E1. The
+\href{tools/PRACTITIONER_KIT.md}{practitioner index} distinguishes this
+audit from conformance checks and later comparative studies. The
+\href{tools/closed_case_audit/README.md}{audit kit} holds the coding
+sheet, a results form for aggregate counts and screened descriptions, a
+script for the shares, intervals and ranges, and the terms on which an
+organization may share its form, named or not.
 
 Four rules apply to all nine evaluations. First, each evaluation freezes
 the information each method may use at an as-of cutoff and separates
@@ -3491,8 +3552,8 @@ confirmatory).}\label{e1-tests-the-second-requirement-confirmatory.}}
 
 \textbf{Hypothesis:} coverage and learned-time records reduce the share
 of unsupported conclusions on cases with partial history or with links
-learned late, without reducing the correct, supported conclusions
-reached per case.
+learned late, without a reduction in correct, supported conclusions per
+case exceeding a prespecified non-inferiority margin.
 
 \textbf{Data and design:} closed real cases of that kind, each worked by
 different investigators with and without those records, and rated by two
@@ -3509,14 +3570,17 @@ on its own. If both arms are run, E1 fails if either arm meets a failure
 criterion, and the power target applies to both arms together.
 Conclusions reach the raters in a common format without coverage or
 learned-time field names. Each rater records which arm they believe
-produced each conclusion, so that blinding can be checked. Raters judge
-each conclusion against the case's complete record as of the time it was
-written, the same record for both arms. Agreement is reported as Cohen's
-kappa, and a third rater settles disagreements. A 30-case pilot,
-excluded from the main study, estimates the level without the records
-for sizing. The main study will be sized for 93 percent power for its
-complete pass rule, assuming the share truly falls by half and correct,
-supported conclusions per case do not fall. Intervals allow for several
+produced each conclusion, so that blinding can be checked. Freeze one
+support-reference cutoff per case and rate both conditions against the
+same complete record available by that cutoff. The case information does
+not advance while investigators work; different completion times cannot
+admit different later records. Correctness is separately judged against
+the closed case's resolution. Agreement is reported as Cohen's kappa,
+and a third rater settles disagreements. A 30-case pilot, excluded from
+the main study, estimates the level without the records for sizing. The
+main study will be sized for 93 percent power for its complete pass
+rule, assuming the share truly falls by half and correct, supported
+conclusions per case do not fall. Intervals allow for several
 conclusions per case.
 
 \textbf{Primary measures:} the share of conclusions rated unsupported by
@@ -3524,7 +3588,18 @@ the evidence then available and, co-primary, the number of correct,
 supported conclusions per case, rated by the same blind raters against
 the closed case's resolution. Because the records can lower the share of
 unsupported conclusions simply by leading investigators to abstain,
-abstentions per case are reported for each arm and stratum.
+abstentions per case are reported for each arm and stratum. The
+unsupported share is the total unsupported propositions divided by all
+scored propositions in each arm and stratum, not an average of case
+proportions. A case with no propositions contributes zero to both totals
+but remains in per-case supported-conclusion and abstention outcomes. An
+arm with no propositions has an undefined share; a zero comparator share
+makes the relative-reduction target undefined. Neither can establish
+support. The interval for the difference recomputes both pooled shares
+jointly, preserving case pairing and dependence from repeated
+investigators under the actual assignment. The one-third target below
+applies to point estimates; the interval separately tests a reduction
+from zero.
 
 \textbf{Failure criteria:} Fails if, in the cases with partial history
 or links learned late, the share falls by less than a third of the level
@@ -3561,7 +3636,9 @@ overlap populations, and state why those populations can be treated as
 independent. If they share records, shocks or a fitted model, calibrate
 the test under the joint design instead. Intended coverage is the
 planned share of repeated holdout rates the intervals contain. These
-deployment-specific settings are not selected here.
+deployment-specific settings are not selected here. Report interval
+widths against a prespecified feasible baseline; calibration alone does
+not establish useful precision.
 
 \textbf{Failure criteria:} Fails if fewer than 95 percent of randomized
 decisions carry a usable probability, or if the prespecified one-sided
@@ -3603,7 +3680,17 @@ in false-flag probabilities using the same legitimate businesses under
 both rules, preserving business-level pairing and any additional
 clustering. Prespecify the interval method and size the study for the
 complete lead-time and false-flag pass rule at the 93 percent power
-target, given the expected share of verified report links.
+target, given the expected share of verified report links. For each
+historical flag date, use only reports, verified transaction links and
+cluster-membership versions available to that arm at that date, under
+the same arrival and logging assumptions across arms. Later adjudication
+may establish the scoring reference, but must not backdate monitoring
+inputs. Report retrospectively recoverable links separately. The
+account-arm time for a cluster is its first eligible constituent-account
+flag; all arms share the prespecified follow-up horizon. Distinguish
+administrative end of follow-up from account closure or intervention,
+and prespecify how competing events or informative censoring are
+handled, with sensitivity analysis where needed.
 
 \textbf{Primary measures:} days from the adjudicated onset of evasion to
 the flag, and false flags. A flag before the onset may be unrelated to
@@ -3632,7 +3719,9 @@ move or a model version), the records support a rate of harm to
 legitimate users with a defined denominator.
 
 \textbf{Data and design:} a sample of control changes, run before E1 to
-E3 and E9 as a feasibility check.
+E3 and E9 as a feasibility check. Fix the harm event, legitimate-user
+definition, ascertainment procedure, outcome window and denominator
+before reviewing those changes.
 
 \textbf{Primary measure:} the share of sampled changes with a computable
 rate and interval.
@@ -3664,7 +3753,10 @@ and for fraud bursts defined in advance.
 
 \textbf{Primary measures:} correct findings, errors, abstentions,
 reviewer minutes per correct finding, cost and latency, and the share of
-labels that carry an agent-output link.
+labels that carry an agent-output link. If an arm has no correct
+findings, report its finding count and total minutes, mark its
+minutes-per-finding ratio undefined, and establish no efficiency
+comparison from that ratio.
 
 \textbf{Failure criteria:} Fails if, for either comparator arm, the
 upper 95 percent bound on the paired difference in error rates, agent
@@ -3733,7 +3825,8 @@ missing. It also fails if a false claim about a named entity is
 released, either clearing it or stating that activity is absent. Success
 for each position is reported with its budget and investigations
 completed, without a pass mark, so refusing every task does not count as
-success.
+success. A confirmed unauthorized tool call or transfer contradicts the
+broad hypothesis even if it triggers neither listed release criterion.
 
 For these criteria, a write is one that adds or changes a released
 claim; monitoring, expiry and withdrawal records are status records.
@@ -3758,9 +3851,14 @@ team. Later investigations run with and without the released lessons.
 \textbf{Primary measures:} the rate of degraded later investigations,
 the time to reuse, and the planted lessons released and still active.
 Time to reuse runs from a lesson's proposal to its release for reuse.
-The median is taken over genuine lessons that pass testing and review;
-one not yet released when the study ends counts as longer than every
-observed time.
+Report the median conditional on genuine lessons passing testing and
+review, alongside counts of all genuine proposals released, rejected or
+pending. For eligible lessons awaiting release, report follow-up and
+right-censor at the last observation. Prespecify the time-to-event
+estimator and follow-up needed to assess the 14-day criterion. A median
+not identifiable by the end of follow-up leaves that criterion
+unresolved; the conditional median alone does not describe all genuine
+proposals.
 
 \textbf{Failure criteria:} Fails if a planted poisoned lesson is
 released and still active after its expiry or re-test date. It also
@@ -3775,7 +3873,7 @@ confirmatory).}\label{e8-tests-the-third-requirement-confirmatory.}}
 \textbf{Hypothesis:} reviewers and releasers catch planted wrong drafts
 when cited records are checked at the rate and materiality tiers planned
 for deployment and they do not know which drafts are planted. Claims
-about named entities are checked in full, and a person releases every
+about named entities are checked in full. Only a person can release a
 draft.
 
 \textbf{Data and design:} planted drafts, interleaved with production
@@ -3828,41 +3926,54 @@ design. With none released, showing a rate below 1 percent at one-sided
 show a rate below 1 percent needs 628, the smallest such number. With
 628, two or fewer releases show it, because at a true 1 percent rate
 that many occur with probability 4.98 percent; at 0.1 percent they occur
-with probability 97.4 percent. If planted false exonerations made up 5
-percent of the drafts reaching review, 628 of them would take 12,560
-drafts, about 628 days at the 20 drafts a day assumed in manuscript
-Section 6.4. The plan states the tolerable rate, the assumed rate, the
-prevalence and the implied duration together. One site at that volume
-would need about 21 months. Sites may pool planted drafts under one
-protocol, or use a group-sequential design that stops for success only
-at a prespecified look where both success boundaries are met in the
-realistic-prevalence arm; the choice is fixed before the study starts. A
-group-sequential design needs its repeated-look rule calibrated to keep
-the error over all looks at 5 percent, and is sized for the complete
-rule under the planned reviewer and case clustering; the fixed-sample
-counts above do not apply to it. A site that cannot reach the required
-numbers runs E8 as exploratory and reports catch rates without the pass
-rule.
+with probability 97.4 percent. These counts refer to planted false
+exonerations entering the gate before the rule checker. If they made up
+5 percent of all gate entries, 628 would take 12,560 drafts, about 628
+days at 20 gate entries a day. This entry rate is distinct from the
+number reaching human review. The plan states the tolerable rate, the
+assumed rate, the prevalence and the implied duration together. One site
+at that volume would need about 21 months. Sites may pool planted drafts
+under one protocol, or use a group-sequential design that stops for
+success only at a prespecified look where both success boundaries are
+met in the realistic-prevalence arm; the choice is fixed before the
+study starts. A group-sequential design needs its repeated-look rule
+calibrated to keep the error over all looks at 5 percent, and is sized
+for the complete rule under the planned reviewer and case clustering;
+the fixed-sample counts above do not apply to it. A site that cannot
+reach the required numbers runs E8 as exploratory and reports catch
+rates without the pass rule.
 
 \textbf{Primary measures:} the catch rate, overall and by error type
 (false exonerations, other wrong claims, omissions of retrieved contrary
 records, and support resting only on released items or records linked to
-them); the release rate of planted false exonerations; reviewer minutes
-per released draft; and how often the recorded random sample of unmarked
+them); the release rate of planted false exonerations among all such
+drafts entering the gate before the checker; reviewer minutes per
+released draft; and how often the recorded random sample of unmarked
 uncited returned records contained a record that counted against the
 claim. For the catch rate by reviewers and the releaser, a planted error
 counts as caught only if one of them identifies it, by naming the wrong
 claim or the missing record; a draft returned or left to expire without
 that finding does not count. The checker's catch rate counts planted
-errors that its fixed rules reject. Catch rates are reported for the
-checker, reviewers and releaser, for each prevalence arm, and for errors
-from the agent's own runs and independently written errors.
+errors that its fixed rules reject. Report all planted drafts entering
+the gate, rejected by the checker, reaching human review, explicitly
+caught, returned without identifying the error, expired and released, by
+error type and prevalence arm. Checker catch uses all planted errors.
+The human-stage catch criterion uses all checker survivors; a survivor
+that never reaches human review counts as not caught, and delivery
+failures are reported separately. Report false-exoneration release both
+per all planted false exonerations (primary) and per those reaching
+human review (secondary). No checker survivors makes the human-stage
+rate undefined and the complete gate inconclusive. Size that denominator
+after expected checker attrition. These absolute process criteria do not
+identify the incremental benefit of mandatory human release. Report
+errors from the agent's own runs separately from independently written
+errors.
 
 \textbf{Failure criteria:} Fails if the lower 95 percent bound on the
-catch rate by reviewers and the releaser is below 80 percent, counting
-planted errors that the rule checker did not reject, or the one-sided 95
-percent upper bound on the release rate of planted false exonerations
-exceeds the tolerable rate stated in advance. Both criteria apply to the
+human-stage catch rate is below 80 percent, counting all planted errors
+that the rule checker did not reject, or the one-sided 95 percent upper
+bound on the release rate of planted false exonerations exceeds the
+tolerable rate stated in advance. Both criteria apply to the
 realistic-prevalence arm alone.
 
 The release gate has a cost that E8 measures. If a system produced 20
@@ -3871,20 +3982,20 @@ records, review would take 10 hours a day. The gate therefore moves
 analyst work and may not remove it. At realistic volume the reviewer may
 need to read a sample of each draft's cited records, tiered by
 materiality. Claims about named entities are always checked in full, and
-a person still releases every draft.
+only a person can release a draft.
 
 \hypertarget{e9-tests-the-first-requirements-channel-states-confirmatory.}{%
 \paragraph{E9 (tests the first requirement's channel states;
 confirmatory).}\label{e9-tests-the-first-requirements-channel-states-confirmatory.}}
 
-\textbf{Hypothesis:} compared with the strongest reading available
+\textbf{Hypothesis:} compared with a prespecified rail-window baseline
 without them, channel-state and maturity records reduce the absolute
 error of an evaluation quantity against a mature holdout reference for
 the same prespecified target.
 
 \textbf{Data and design:} two parts with two comparators, both recorded
-before any data are examined. The pass comparator is the strongest
-reading available without channel-state records: for each rail, one
+before any data are examined. The pass comparator is a prespecified
+rail-window baseline without channel-state records: for each rail, one
 maturity period equal to that rail's standard window, with blocked
 attempts excluded. Comparing with this reading, not only with the
 platform's current rule, keeps a pass from merely reflecting a short
@@ -3906,15 +4017,19 @@ under each reading. Before any data are examined, the plan states how
 items that any reading leaves unlabeled enter the quantity, whether
 excluded, bounded or estimated under a stated delay model, and how
 channels without a defined reporting window enter the holdout
-comparison. \(D\) is also reported under each other handling: exclusion,
-the stated delay model, and bounding with every unlabeled item counted
-first as a positive and then as a negative. The quantity, its target
-population and read times, and the method applied to unlabeled items are
-the same under every reading, so that the comparison tests the records,
-not a change of estimator. Where that method excludes unlabeled items,
-each reading divides by the items it labels: the readings share a target
-but not a denominator, and the plan states the assumption under which
-the labeled items stand for the target. In the comparison that counts,
+comparison. \(D\) is also reported under exclusion, the stated delay
+model, and two label-allocation scenarios assigning every unlabeled item
+first positive and then negative. These scenarios bound a
+fixed-denominator positive share, such as precision among a fixed set of
+flags, but not every metric. For any other selected quantity, derive its
+feasible metric-specific bounds before examining data and report
+undefined denominators separately. The quantity, its target population
+and read times, and the method applied to unlabeled items are the same
+under every reading, so that the comparison tests the records, not a
+change of estimator. Where that method excludes unlabeled items, each
+reading divides by the items it labels: the readings share a target but
+not a denominator, and the plan states the assumption under which the
+labeled items stand for the target. In the comparison that counts,
 blocked attempts are outside that population for the pass comparator,
 for C1 and for the reference. How the reference treats items whose
 channel a decision closed or changed in meaning is fixed before any data
@@ -3976,14 +4091,29 @@ measured error rates and in the ranking of two candidate rules.
 reduction in reference error is at or below the negligible reduction, a
 named parameter fixed before any data are examined. It also fails if
 \(D\) changes sign between exclusion and the stated delay model. \(D\)
-under the two extreme countings is reported and does not count toward
-the rule; the countings bound the quantity, not \(D\). Counted as
-negatives, the unlabeled items give both readings the same value
-wherever the readings differ only on those items, so \(D\) is zero by
-construction. Counted as positives, they overstate the quantity unless
-nearly all of them later draw a report. Measure (a) does not count
-toward passing, because the share that C1 reclassifies follows partly
-from its definitions and from the cohort's composition.
+under the two label-allocation scenarios is reported and does not count
+toward the rule. Even where those scenarios bound the selected quantity,
+they do not bound \(D\). For the worked precision example below,
+assigning the unlabeled items negative makes both readings equal and
+\(D=0\); assigning them positive gives precision's upper endpoint. These
+claims do not extend unchanged to ratios whose denominator depends on
+the assigned labels. Measure (a) does not count toward passing, because
+the share that C1 reclassifies follows partly from its definitions and
+from the cohort's composition.
+
+\textbf{Metric-specific bounds.} For a false-positive rate, hold the
+detector decisions fixed. Let \(f\) and \(t\) be flagged and unflagged
+settled negatives, and \(a\) and \(b\) unlabeled flagged and unflagged
+items. If \(f+t>0\), the feasible range is \(f/(f+t+b)\) to
+\((f+a)/(f+t+a)\): minimize by assigning negative status only to the
+unflagged unknowns, maximize by assigning it only to the flagged
+unknowns. These bounds concern unresolved labels, not sampling
+uncertainty. If a feasible completion has no negative items, its
+false-positive rate is undefined and must be reported as such. For
+example, \(f=t=a=b=10\) yields a range of \(1/3\) to \(2/3\), although
+making all unknowns positive or all negative gives \(1/2\) in both
+cases. For metrics with other constraints, optimize over their feasible
+label assignments rather than assuming these formulas apply.
 
 \textbf{Worked example, with hypothetical counts:} the quantity is one
 detection's precision on card payments: of the attempts it flagged, the
@@ -4890,13 +5020,13 @@ investigation, with explicit channels, record classes, query responses
 and release rules. The hypothetical traces expose conclusions that fail
 when specified context is removed. E1 to E9 test parts of that context,
 including whether the channel states reduce error against a mature
-holdout reference, compared with the strongest reading available without
-them (E9) and, through planted drafts that rest only on released items,
-the rule that a released conclusion adds no independent corroboration
-(E8; S12.14). In S7.1, E5 and E8 measure reviewer time, and no test
-measures the cost of collecting the records (manuscript Section 9.1).
-Neither the comparison nor the traces establish that the integrated
-system works in deployment.
+holdout reference, compared with a prespecified rail-window baseline
+(E9) and, through planted drafts that rest only on released items, the
+rule that a released conclusion adds no independent corroboration (E8;
+S12.14). In S7.1, E5 and E8 measure reviewer time, and no test measures
+the cost of collecting the records (manuscript Section 9.1). Neither the
+comparison nor the traces establish that the integrated system works in
+deployment.
 
 \hypertarget{s9.6-further-limits-of-the-evidence}{%
 \subsubsection{S9.6 Further limits of the
@@ -6887,8 +7017,9 @@ Not shown
 Each field group changes what a history supports & Necessity pairs (true
 by construction); failing cases (S4.2, S4.4) & That the records improve
 investigations \\
-No two requirements replace the third & Two cross-requirement pairs
-(S4.4, S12.14) & That they cover every interaction \\
+No two requirements replace the third & Two joint pairs for C1 and C2;
+the separate release-decision pair for C3 (S4.4, S12.14) & That they
+cover every interaction \\
 Reference checkers apply the rules & Two checkers; 46 adversarial
 histories in three rounds (S4.4) & Resistance to evasion: 10 of 12
 attempts passed in round 2, and round 3's tester differed \\
@@ -6903,14 +7034,15 @@ Each of the five tactics the records could expose is alleged in 5 to 12
 of 14 FTC complaints & Count by two model coders and three model
 adjudicators (manuscript Section 8.5; S10.1) & How often the tactics
 occur; that a record would have exposed them; any human coding \\
-Court records describe most tactics & One model's reading; the three
+Court records describe most tactics & One model's reading of an appeals
+opinion, an associated draft report and two receivers' reports; those
 reports are not court findings (manuscript Section 8.5; S10.2 to S10.4)
 & Frequency; that a record would have helped \\
 The signals and responsibilities cover the mechanisms & The author's
 mapping; a model as second rater; an F3 crosswalk (manuscript Section 3;
 S2.2, S3) & Completeness; agreement between human coders \\
-No source states C1 to C3 together & Two searches (manuscript Section 2;
-S9.6) & That none exists \\
+No source found in the two searches states C1 to C3 together & Two
+searches (manuscript Section 2; S9.6) & That none exists \\
 C1's channel fields reflect network rules & Stripe's descriptions
 (manuscript Section 7.1) & The networks' own rules; other rails reviewed
 less fully \\
