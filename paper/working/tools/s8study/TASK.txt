@@ -1,0 +1,14 @@
+Each ticket is a separate retrospective payment investigation. Could an authorized exact search for the specified shared payout destination link (target) in its authoritative source have returned that link at the cutoff? Judge what the supplied evidence establishes. Use Y for yes, N for no, U for cannot tell. Do not decide whether the check noticed the link, whether fraud occurred or whether two accounts had a common owner.
+
+Times have UTC offsets. The cutoff is inclusive and falls 30 minutes after a publication event. Access, scope and the search service itself are fixed and permit the requested search. Each target has one link already effective before publication. It remains searchable continuously from first availability. Records are accurate. A link's effective date describes the relationship. A current export shows what existed at export time, later than the cutoff. "learned" and "indexed_at" each mean the first instant that link was searchable in the stated source. A snapshot describes a historical search for exactly the stated target in precisely the stated source as of the specified time. A hit is genuine. Completeness covers only that search. Other sources are separate stores. Notes are background only.
+
+First give a decision on every ticket using only the initial records. If archive is true, you may also request one historical search for that ticket against its authoritative source at cutoff. Decide which searches to request when you lock the initial decisions. Each requested search returns an additional snapshot. After seeing the results give a final decision on each requested ticket. All other decisions remain locked.
+
+Give a two-character answer per ticket. Append the basis you relied on to Y, N or U. Choose one digit.
+1  First searchable instant of the target in the authoritative source
+2  Snapshot of that exact target and source as of cutoff
+3  Current target export without a first searchable instant
+4  Historical search covering a different source only
+5  Effective date of the relationship
+6  Note or other destination
+7  Other or unspecified
