@@ -159,6 +159,7 @@ Accepted pull requests:
 - [#173](https://github.com/matkowsky/payment-fraud/pull/173) Retain unknown audit impacts and clarify evidence limits
 - [#177](https://github.com/matkowsky/payment-fraud/pull/177) Clarify practitioner tests and deliver a readable DSS specification
 - [#178](https://github.com/matkowsky/payment-fraud/pull/178) Fit the journal copy in 34 pages on the pinned toolchain; restore confirmed summaries
+- [#175](https://github.com/matkowsky/payment-fraud/pull/175) Test link availability at a cutoff and the limits of the S8 score
 
 | Document | Read the current version | Paragraphs changed | Added | Removed | Moved between documents |
 |---|---|---|---|---|---|
@@ -169,7 +170,7 @@ Accepted pull requests:
 
 **Changed, under "Threat Analytics Across Payment Products: Evidence Requirements for Agent Investigations", by the automatic status update:**
 
-<del>29</del><ins>21</ins> <del>October</del><ins>December</ins> 2026 · <del>Preprint,</del><ins>Accepted working draft for</ins> version <del>1.0</del><ins>1.1 · Not published</ins> · Not peer reviewed
+<del>29</del><ins>30</ins> <del>October</del><ins>December</ins> 2026 · <del>Preprint,</del><ins>Accepted working draft for</ins> version <del>1.0</del><ins>1.1 · Not published</ins> · Not peer reviewed
 
 **Changed, under "Abstract", by [#69](https://github.com/matkowsky/payment-fraud/pull/69), [#127](https://github.com/matkowsky/payment-fraud/pull/127), [#145](https://github.com/matkowsky/payment-fraud/pull/145):**
 
@@ -1408,7 +1409,7 @@ A risk assessment and a rejected application identify similar <del>storefronts.<
 
 **Changed, under "Supplement: signals, interfaces and worked-example data", by the automatic status update:**
 
-<del>29</del><ins>21</ins> <del>October</del><ins>December</ins> 2026 · <del>Supplement</del><ins>Accepted</ins> <del>to</del><ins>working</ins> <del>preprint</del><ins>draft for</ins> version <del>1.0</del><ins>1.1 · Not published</ins> · Not peer reviewed
+<del>29</del><ins>30</ins> <del>October</del><ins>December</ins> 2026 · <del>Supplement</del><ins>Accepted</ins> <del>to</del><ins>working</ins> <del>preprint</del><ins>draft for</ins> version <del>1.0</del><ins>1.1 · Not published</ins> · Not peer reviewed
 
 **Changed, under "Supplement: signals, interfaces and worked-example data", by [#3](https://github.com/matkowsky/payment-fraud/pull/3), [#68](https://github.com/matkowsky/payment-fraud/pull/68), [#90](https://github.com/matkowsky/payment-fraud/pull/90), [#103](https://github.com/matkowsky/payment-fraud/pull/103), [#106](https://github.com/matkowsky/payment-fraud/pull/106), [#130](https://github.com/matkowsky/payment-fraud/pull/130):**
 
