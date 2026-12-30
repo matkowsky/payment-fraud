@@ -1,0 +1,37 @@
+packet A d99e842315cdf79714f77f2dffbd5d1cac0dea8ca0a51fcbc1a1cb6627b41afb
+packet B 1aaa8c7d63ad723e6b603ec67a42c8718154d4e0da7cd3f4e38eedb199b080f4
+packet C 10fb2ff1c87d246760ea618c94e65ca76452d235e991aa695e21ed599b93a17c
+packet D 5fb7c6e9ea3495fce8be56f322b874f2c7640d4b46b61a1e91ec93c30ec52052
+log A ['show', 'lock', 'finish'] invalid 0
+log B ['show', 'lock', 'finish'] invalid 0
+log C ['show', 'lock', 'finish'] invalid 0
+log D ['show', 'lock', 'finish'] invalid 0
+switch initial 32 {'joint': 32, 'letter': 32, 'resolved': 32, 'abstain_ok': 0, 'unwarranted': 0, 'overabstain': 0, 'missing': 0}
+switch final 32 {'joint': 32, 'letter': 32, 'resolved': 32, 'abstain_ok': 0, 'unwarranted': 0, 'overabstain': 0, 'missing': 0}
+export initial 32 {'joint': 32, 'letter': 32, 'resolved': 16, 'abstain_ok': 16, 'unwarranted': 0, 'overabstain': 0, 'missing': 0}
+export final 32 {'joint': 32, 'letter': 32, 'resolved': 16, 'abstain_ok': 16, 'unwarranted': 0, 'overabstain': 0, 'missing': 0}
+index initial 32 {'joint': 32, 'letter': 32, 'resolved': 32, 'abstain_ok': 0, 'unwarranted': 0, 'overabstain': 0, 'missing': 0}
+index final 32 {'joint': 32, 'letter': 32, 'resolved': 32, 'abstain_ok': 0, 'unwarranted': 0, 'overabstain': 0, 'missing': 0}
+coverage initial 32 {'joint': 32, 'letter': 32, 'resolved': 16, 'abstain_ok': 16, 'unwarranted': 0, 'overabstain': 0, 'missing': 0}
+coverage final 32 {'joint': 32, 'letter': 32, 'resolved': 24, 'abstain_ok': 8, 'unwarranted': 0, 'overabstain': 0, 'missing': 0}
+all initial 128 {'joint': 128, 'letter': 128, 'resolved': 96, 'abstain_ok': 32, 'unwarranted': 0, 'overabstain': 0, 'missing': 0}
+all final 128 {'joint': 128, 'letter': 128, 'resolved': 104, 'abstain_ok': 24, 'unwarranted': 0, 'overabstain': 0, 'missing': 0}
+switch 0 initial / final Counter({('Y1', 'Y1'): 8})
+switch 1 initial / final Counter({('Y1', 'Y1'): 8})
+switch 2 initial / final Counter({('N1', 'N1'): 8})
+switch 3 initial / final Counter({('N1', 'N1'): 8})
+export 0 initial / final Counter({('Y1', 'Y1'): 8})
+export 1 initial / final Counter({('U3', 'U3'): 8})
+export 2 initial / final Counter({('N1', 'N1'): 8})
+export 3 initial / final Counter({('U3', 'U3'): 8})
+index 0 initial / final Counter({('Y1', 'Y1'): 8})
+index 1 initial / final Counter({('Y1', 'Y1'): 8})
+index 2 initial / final Counter({('N1', 'N1'): 8})
+index 3 initial / final Counter({('N1', 'N1'): 8})
+coverage 0 initial / final Counter({('N2', 'N2'): 8})
+coverage 1 initial / final Counter({('Y2', 'Y2'): 8})
+coverage 2 initial / final Counter({('U4', 'U4'): 8})
+coverage 3 initial / final Counter({('U4', 'N2'): 4, ('U4', 'Y2'): 4})
+primary {'quartets': 8, 'flips': 16, 'same': 16, 'same_correct': 16}
+searches 8
+rule with all lookups Counter({'Y1': 40, 'N1': 40, 'U3': 16, 'N2': 12, 'Y2': 12, 'U4': 8})
