@@ -206,8 +206,11 @@
    "rule": "IR-06",
    "description": "A run returns a record the system learned after the run's as-of cutoff.",
    "set_fields": {
-    "Q-1": {
-     "as_of": "2026-05-03T00:00:00Z"
+    "O-2": {
+     "learned_at": "2026-05-06T00:30:00Z"
+    },
+    "O-3": {
+     "learned_at": "2026-05-06T00:40:00Z"
     }
    }
   },
@@ -1831,6 +1834,184 @@
    "set_fields": {
     "O-5": {
      "written_at": "2026-05-06T04:30:00Z"
+    }
+   }
+  },
+  {
+   "case_id": "D63",
+   "rule": "IR-01",
+   "description": "A draft gives two claims the same identifier, so a release that names it cannot say which claim it released.",
+   "set_fields": {
+    "DR-1": {
+     "claims": [
+      {
+       "claim_id": "CL-1",
+       "claim_text": "Account ACC-1 carried on the activity under review from 1 to 3 May 2026.",
+       "claim_type": "current_conduct",
+       "material": true,
+       "entities": [
+        {
+         "tenant": "T1",
+         "namespace": "account",
+         "id": "ACC-1"
+        }
+       ],
+       "interval": {
+        "from": "2026-05-01T00:00:00Z",
+        "to": "2026-05-03T12:00:00Z"
+       },
+       "confidence": "moderate",
+       "supporting": [
+        "O-1",
+        "O-2",
+        "O-3"
+       ],
+       "contradicting": [],
+       "query_runs": [
+        "Q-1"
+       ],
+       "context": [],
+       "distinct_roots": 2
+      },
+      {
+       "claim_id": "CL-1",
+       "claim_text": "The payments source held no record of that activity for ACC-1 in April 2026.",
+       "claim_type": "absence",
+       "material": true,
+       "entities": [
+        {
+         "tenant": "T1",
+         "namespace": "account",
+         "id": "ACC-1"
+        }
+       ],
+       "sources": [
+        "S-PAY"
+       ],
+       "interval": {
+        "from": "2026-04-01T00:00:00Z",
+        "to": "2026-04-30T00:00:00Z"
+       },
+       "confidence": "moderate",
+       "supporting": [],
+       "contradicting": [],
+       "query_runs": [
+        "Q-2"
+       ],
+       "context": [],
+       "distinct_roots": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "D64",
+   "rule": "IR-01",
+   "description": "A release decision lists one claim identifier twice, at two confidence levels.",
+   "set_fields": {
+    "RL-1": {
+     "claims": [
+      {
+       "claim_id": "CL-1",
+       "confidence": "moderate"
+      },
+      {
+       "claim_id": "CL-1",
+       "confidence": "low"
+      },
+      {
+       "claim_id": "CL-2",
+       "confidence": "moderate"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "D65",
+   "rule": "IR-07",
+   "description": "A derived record lists itself among its inputs. Its roots still equal its inputs' roots.",
+   "set_fields": {
+    "O-3": {
+     "inputs": [
+      "O-1",
+      "O-2",
+      "O-3"
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "D66",
+   "rule": "IR-07",
+   "description": "Two derived records are each an input of the other.",
+   "set_fields": {
+    "O-3": {
+     "inputs": [
+      "O-1",
+      "O-2",
+      "O-9"
+     ]
+    }
+   },
+   "add_records": [
+    {
+     "record_type": "Observation",
+     "record_id": "O-9",
+     "record_class": "derived_feature",
+     "entity": {
+      "tenant": "T1",
+      "namespace": "account",
+      "id": "ACC-1"
+     },
+     "event_interval": {
+      "from": "2026-05-01T00:00:00Z",
+      "to": "2026-05-03T12:00:00Z"
+     },
+     "learned_at": "2026-05-04T07:00:00Z",
+     "root_ids": [
+      "O-1",
+      "O-2"
+     ],
+     "inputs": [
+      "O-3"
+     ],
+     "agent_output_links": [],
+     "producer": "PL-1"
+    }
+   ]
+  },
+  {
+   "case_id": "D67",
+   "rule": "IR-06",
+   "description": "A run returns records learned 100 nanoseconds after its as-of cutoff.",
+   "set_fields": {
+    "O-2": {
+     "learned_at": "2026-05-06T00:00:00.0000001Z"
+    },
+    "O-3": {
+     "learned_at": "2026-05-06T00:00:00.0000001Z"
+    }
+   }
+  },
+  {
+   "case_id": "D68",
+   "rule": "IR-05",
+   "description": "A run's as-of cutoff precedes the end of the interval it was asked about, and the run is recorded as complete.",
+   "set_fields": {
+    "Q-2": {
+     "as_of": "2026-03-31T00:00:00Z"
+    }
+   }
+  },
+  {
+   "case_id": "D69",
+   "rule": "IR-11",
+   "description": "A release is decided at the instant the draft expires.",
+   "set_fields": {
+    "DR-1": {
+     "expires_at": "2026-05-07T09:00:00Z"
     }
    }
   }

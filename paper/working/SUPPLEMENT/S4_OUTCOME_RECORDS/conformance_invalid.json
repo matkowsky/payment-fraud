@@ -88,7 +88,7 @@
    "rule": "OR-03",
    "description": "A report-to-decision link cites a decision that was never recorded.",
    "set_fields": {
-    "K-1": {
+    "K-2": {
      "decision_id": "D-9"
     }
    }
@@ -212,6 +212,16 @@
      "verified": true,
      "effective_from": "2026-02-01T10:00:00Z",
      "learned_at": "2026-02-01T10:00:01Z"
+    },
+    {
+     "record_type": "LabelEventDecisionLink",
+     "record_id": "K-9",
+     "report_id": "R-9",
+     "decision_id": "D-1",
+     "role": "decision_on_reported_item",
+     "basis": "same payment attempt",
+     "verified": false,
+     "learned_at": "2026-08-05T08:00:00Z"
     }
    ]
   },
@@ -544,6 +554,177 @@
      "status": "filed",
      "adjudicated": "not_applicable",
      "truth_assessment_ids": []
+    }
+   ]
+  },
+  {
+   "case_id": "C27",
+   "rule": "OR-09",
+   "description": "A decision on the reported payment, made before the report arrived, has no link to the report.",
+   "remove_records": [
+    "K-1"
+   ]
+  },
+  {
+   "case_id": "C28",
+   "rule": "OR-06",
+   "description": "A decision records that it closed a payment's chargeback channel, but the payment's channel state stays open.",
+   "set_fields": {
+    "D-4-rec": {
+     "decision_kind": "block",
+     "channel_effects": [
+      {
+       "channel_id": "CH-CB-FRAUD",
+       "effect": "closed"
+      },
+      {
+       "channel_id": "CH-EFW",
+       "effect": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "C29",
+   "rule": "OR-12",
+   "description": "Two versions of a channel are known at a reading, and no correction links them.",
+   "add_records": [
+    {
+     "record_type": "OutcomeChannel",
+     "record_id": "CH-CB-FRAUD-v2",
+     "channel_id": "CH-CB-FRAUD",
+     "name": "card chargeback, fraud reason",
+     "rail": "card",
+     "clock_start_event": "processing date of the payment",
+     "reporting_window": {
+      "status": "defined",
+      "days": 180,
+      "source": "illustrative network rule (synthetic)",
+      "rule_version": "SYN-CB-2"
+     },
+     "window_depends_on": [
+      "claim type"
+     ],
+     "adjudicates_truth": "yes",
+     "learned_at": "2026-01-02T00:00:00Z"
+    }
+   ]
+  },
+  {
+   "case_id": "C30",
+   "rule": "OR-12",
+   "description": "A correction learned in March lengthens the reporting window to 180 days. A reading in June still reports the absence as matured under the earlier rule.",
+   "add_records": [
+    {
+     "record_type": "OutcomeChannel",
+     "record_id": "CH-CB-FRAUD-v2",
+     "channel_id": "CH-CB-FRAUD",
+     "name": "card chargeback, fraud reason",
+     "rail": "card",
+     "clock_start_event": "processing date of the payment",
+     "reporting_window": {
+      "status": "defined",
+      "days": 180,
+      "source": "illustrative network rule (synthetic)",
+      "rule_version": "SYN-CB-2"
+     },
+     "window_depends_on": [
+      "claim type"
+     ],
+     "adjudicates_truth": "yes",
+     "learned_at": "2026-03-15T00:00:00Z",
+     "corrects": "CH-CB-FRAUD-v1"
+    }
+   ]
+  },
+  {
+   "case_id": "C31",
+   "rule": "OR-12",
+   "description": "A payment's channel state is first recorded 100 nanoseconds after its clock start, and the absence is read as matured.",
+   "set_fields": {
+    "T-4": {
+     "effective_from": "2026-02-04T00:00:00.0000001Z"
+    }
+   }
+  },
+  {
+   "case_id": "C32",
+   "rule": "OR-02",
+   "description": "A correction to one channel's record is filed against another channel's record.",
+   "add_records": [
+    {
+     "record_type": "OutcomeChannel",
+     "record_id": "CH-CB-FRAUD-v2",
+     "channel_id": "CH-CB-FRAUD",
+     "name": "card chargeback, fraud reason",
+     "rail": "card",
+     "clock_start_event": "processing date of the payment",
+     "reporting_window": {
+      "status": "defined",
+      "days": 180,
+      "source": "illustrative network rule (synthetic)",
+      "rule_version": "SYN-CB-2"
+     },
+     "window_depends_on": [
+      "claim type"
+     ],
+     "adjudicates_truth": "yes",
+     "learned_at": "2026-08-07T00:00:00Z",
+     "corrects": "CH-EFW-v1"
+    }
+   ]
+  },
+  {
+   "case_id": "C33",
+   "rule": "OR-06",
+   "description": "A decision records that it delayed a payment's chargeback clock, but the payment's channel state stays open.",
+   "set_fields": {
+    "D-4-rec": {
+     "decision_kind": "hold",
+     "channel_effects": [
+      {
+       "channel_id": "CH-CB-FRAUD",
+       "effect": "delayed",
+       "expected_clock_start": {
+        "status": "unknown",
+        "reason": "held for review (synthetic)"
+       }
+      },
+      {
+       "channel_id": "CH-EFW",
+       "effect": "none"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "C34",
+   "rule": "OR-06",
+   "description": "One decision has two live records, which give different effects on a channel. Neither corrects the other.",
+   "add_records": [
+    {
+     "record_type": "ControlAction",
+     "record_id": "D-3-rec-b",
+     "decision_id": "D-3",
+     "decision_kind": "hold",
+     "targets": [
+      {
+       "item_type": "account",
+       "item_id": "ACC-1"
+      }
+     ],
+     "decided_at": "2026-02-10T15:00:00Z",
+     "learned_at": "2026-02-10T15:00:00Z",
+     "authority": "risk analyst",
+     "rule_or_model_version": "manual review",
+     "channel_effects": [
+      {
+       "channel_id": "CH-CB-FRAUD",
+       "effect": "unknown"
+      }
+     ]
     }
    ]
   }

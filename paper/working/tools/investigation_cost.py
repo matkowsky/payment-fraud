@@ -105,7 +105,7 @@ def measure(n):
         read = get(f'MR-1-{i}')
         item = get(read['item_id'])
         rel = get(item['release_id'])
-        ok = rel['decision'] == 'released' and ic.ts(item['created_at']) <= ic.ts(read['read_at']) < ic.ts(rel['expires_at'])
+        ok = rel['decision'] == 'released' and ic.exact_instant(item['created_at']) <= ic.exact_instant(read['read_at']) < ic.exact_instant(rel['expires_at'])
         reuse.append((time.perf_counter() - t) * 1e6)
         assert ok
     db.close()
