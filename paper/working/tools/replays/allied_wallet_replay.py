@@ -237,6 +237,10 @@ def build_records(seed):
             recs.append({'record_type': 'ChannelStateTransition', 'record_id': f'T-REF-{k:05d}', 'item': item, 'channel_id': CH_CB,
                          'state': 'closed', 'effective_from': iso(ref), 'cause': {'kind': 'decision', 'decision_id': f'D-REF-{k:05d}'},
                          'learned_at': iso(ref)})
+            if oc.exact_instant(iso(ref)) <= oc.exact_instant(iso(efw)):   # a refund decided by the time the fraud warning arrived: OR-09 needs the link
+                recs.append({'record_type': 'LabelEventDecisionLink', 'record_id': f'K-REF-{k:05d}', 'report_id': f'R-EFW-{k:05d}',
+                             'decision_id': f'D-REF-{k:05d}', 'role': 'decision_on_reported_item', 'basis': 'same payment attempt',
+                             'verified': True, 'learned_at': iso(efw + 5 / 1440)})
         else:
             recs.append(label(f'LE-CB-{k:05d}', 'dispute', CH_CB, item, cents, t, chb, 'network transaction identifier'))
     return recs
@@ -252,7 +256,8 @@ def wrong_stores(recs, schema):
                 'channel_id': CH_EFW, 'state': 'closed', 'effective_from': r['decided_at'],
                 'cause': {'kind': 'decision', 'decision_id': r['decision_id']}, 'learned_at': r['decided_at']} for r in refunds]
     w_omit = [r for r in recs if not (r['record_type'] == 'ChannelStateTransition' and r['record_id'].startswith('T-REF-'))
-              and not (r['record_type'] == 'ControlAction' and r['decision_id'].startswith('D-REF-'))]
+              and not (r['record_type'] == 'ControlAction' and r['decision_id'].startswith('D-REF-'))
+              and not (r['record_type'] == 'LabelEventDecisionLink' and r['decision_id'].startswith('D-REF-'))]
     w_link = [dict(r, verified=True, confidence='high') if r['record_type'] == 'EntityLink' and r['basis_kind'] == 'shared_attribute'
               else r for r in recs]
     res = {}
