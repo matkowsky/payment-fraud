@@ -425,7 +425,7 @@ for said in ('the report states two of the seven tactics as fact, and both are t
     assert said in sbody, said
 assert 'A payment record that keeps its seller and date would tell them apart' not in sbody
 assert 'Three court records were then read against the specification (S10.2 to S10.4)' in sbody  # Supplement S12.9
-assert body.count('Three court records describe most of those tactics and mark a limit') == 1 and '| Court records describe most tactics |' in sbody
+assert body.count("One receiver's report describes four of five such tactics, and three court records mark a limit") == 1 and "| One receiver's report describes four of five tactics; three court records mark a limit |" in sbody
 assert 'tactics as fact' not in body  # the reports are not court findings
 # Section 8.5's figures for the court records, against the first case's sheet and transcribed tables.
 apex = {r['tactic'].split()[0]: r['stated'] for r in csv.DictReader((B / 'tools/receiver_report/FINDINGS.csv').open(encoding='utf-8'))}
