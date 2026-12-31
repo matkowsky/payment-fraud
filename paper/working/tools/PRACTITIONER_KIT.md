@@ -1,10 +1,39 @@
 # Testing the investigation records
 
+## Who should read what
+
+The paper is written first for three groups: teams about to put an AI agent into investigations, teams buying or building one, and risk and audit staff who set its controls. A fraud team with no agent in view can still use the three requirements as a checklist.
+
+| If you are | Do this | Read | Skip |
+|---|---|---|---|
+| A fraud practitioner | Take the three requirements as a checklist | Section 1; the three rules that open Section 8; Section 8.3 | Sections 2, 3 and 9; the audit; the evaluations |
+| About to put an agent into investigations | The checklist, then check how the agent's records are kept | Also Sections 5.1, 6.2, 6.4, 6.5 and 7.3, and the traces in Sections 8.1 and 8.2 | Sections 2, 3 and 9 |
+| Buying or building an agent | Put the acceptance questions below to the design review; run the conformance suites on sample histories | Also Section 5 and Supplement S4 and S5 | Sections 2 and 3 |
+| Able to audit closed cases, or planning a study | The half-day first pass, then the full audit; later, a comparative study | Supplement S7.1 and Section 9 | Sections 2 and 3 |
+
+Section numbers are the manuscript's.
+
+### Acceptance questions for a design review
+
+Ask these of any investigation agent, built or bought. A "no" is a gap to close or to accept in writing.
+
+1. Outcomes (C1, rule OR-12). Before the system reads a missing outcome as none, does it check that the reporting window is defined and has ended, that the channel stayed open throughout with no gap in its recorded state, and that query access was full?
+2. Searches (C2, rule IR-08). Does every "nothing found" name its sources? For each entity and source, do complete, unrestricted, empty query runs cover the whole period claimed? Is that coverage recorded by a gateway outside the agent?
+3. Reuse (C3, rules IR-12 and IR-13). Is a person's release required before a conclusion enters shared memory, and is memory read only from items whose release is still in force?
+
+Supplement S4 has the full rule list. To test records and not answers, write a few sample histories in the schemas and run the two conformance suites below.
+
+### What the paper asks of you
+
+No audit results have been received yet. The paper asks for them. If you run the audit, as a half-day first pass or in full, please share the aggregate results form under "Sharing the form" in the [audit instructions](closed_case_audit/README.md). The paper's next version reports every form received, with results against the records given the same prominence as results for them, so that later readers can see how often the failures occur in practice.
+
+## Running the kit
+
 Extract the review package and keep its folders together. Run the commands below from the extracted folder with Python 3.9 or later. Open [the supplement](../SUPPLEMENT_ANONYMOUS.pdf) there for the protocols and record definitions.
 
 ## Measure a local need using closed cases
 
-An organization with access to closed investigations can estimate how often conclusions rested on incomplete searches, closed or immature reporting channels, or sources with a common origin. Start with the [audit instructions](closed_case_audit/README.md) and [coding sheet](closed_case_audit/CODING_SHEET.md). Obtain organizational ethics and privacy review before examining staff work. Fix the case frame, sample size, period and two auditors in advance. Keep their roster and case-level codes locally.
+An organization with access to closed investigations can estimate how often conclusions rested on incomplete searches, closed or immature reporting channels, or sources with a common origin. Start with the [audit instructions](closed_case_audit/README.md) and [coding sheet](closed_case_audit/CODING_SHEET.md). The instructions include a half-day first pass. Obtain organizational ethics and privacy review before examining staff work. Fix the case frame, sample size, period and two auditors in advance. Keep their roster and case-level codes locally.
 
 Try the invented example first:
 
