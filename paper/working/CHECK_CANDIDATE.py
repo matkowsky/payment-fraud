@@ -282,7 +282,8 @@ for path in [B / MS, B / 'SUPPLEMENT.md', B / 'README.md', B / 'REPRODUCE.md', B
 sys.path.insert(0, str(B / 'tools'))
 from outcome_conformance import run_conformance
 outcome = run_conformance()
-assert outcome == {'valid_records': 27, 'invalid_cases': 26, 'rules_exercised': 15}, outcome
+assert outcome == {'valid_records': 27, 'invalid_cases': 34, 'rules_exercised': 15}, outcome
+assert 'Its 27 records pass. Each of the 34 [invalid cases]' in sbody
 # Funding example (Supplement S4.2): the worked arithmetic matches the sentences that state it.
 loss = 100
 cust_a, firm_a = loss - 30 - 50, 50             # A: $30 recovered to the customer, $50 credit funded by the firm
@@ -305,13 +306,14 @@ for line in ('A customer loses $100. In history A, $30 is recovered to the custo
 # XR-01 with its two cross-requirement pairs.
 from investigation_conformance import run_conformance as run_investigation
 investigation = run_investigation()
-assert investigation == {'valid_records': 25, 'invalid_cases': 62, 'rules_exercised': 15, 'necessity_pairs': 4,
-                         'joint_records': 4, 'joint_cases': 6, 'joint_pairs': 2, 'accept_cases': 6,
-                         'wrong_type_references': 514, 'missing_references': 74, 'wrong_kind_references': 82}, investigation
-assert 'Its four records pass, and each of six invalid cases fails XR-01 alone.' in sbody and '29 cross-record rules' in body
-assert 'Its 25 records pass. Each of the 62' in sbody and 'Five [further cases]' in sbody and 'Another passing case' in sbody
+assert investigation == {'valid_records': 25, 'invalid_cases': 69, 'rules_exercised': 15, 'necessity_pairs': 4,
+                         'joint_records': 4, 'joint_cases': 7, 'joint_pairs': 2, 'accept_cases': 7,
+                         'wrong_type_references': 521, 'missing_references': 75, 'wrong_kind_references': 82}, investigation
+assert 'Its four records pass, and each of seven invalid cases fails XR-01 alone.' in sbody and '29 cross-record rules' in body
+assert 'Its 25 records pass. Each of the 69' in sbody and 'Five [further cases]' in sbody and 'Another passing case' in sbody
+assert 'A further pair has a full refund change what a chargeback on the attempt means' in sbody   # the seventh passing case
 # The reference table of S4.4 and the generated test built from it.
-assert 'They reject all 514 histories of the first sort, all 74 of the second and all 82 of the third.' in sbody
+assert 'The checkers reject all 521 histories of the first sort, all 75 of the second and all 82 of the third.' in sbody
 from investigation_conformance import REFERENCES
 table_rows = [line for line in sbody.split('**References between records.**')[1].split('The checker generates')[0].splitlines() if line.startswith('| ')][1:]   # drop the header row
 assert len(table_rows) == len(REFERENCES) + 1, (len(table_rows), len(REFERENCES))   # the readings live in the outcome store
@@ -425,7 +427,7 @@ for said in ('the report states two of the seven tactics as fact, and both are t
     assert said in sbody, said
 assert 'A payment record that keeps its seller and date would tell them apart' not in sbody
 assert 'Three court records were then read against the specification (S10.2 to S10.4)' in sbody  # Supplement S12.9
-assert body.count("One receiver's report describes four of five such tactics, and three court records mark a limit") == 1 and "| One receiver's report describes four of five tactics; three court records mark a limit |" in sbody
+assert body.count("One receiver's report describes four of the five tactics the records could expose, and three court records mark a limit") == 1 and "| One receiver's report describes four of the five tactics the records could expose; three court records mark a limit |" in sbody
 assert 'tactics as fact' not in body  # the reports are not court findings
 # Section 8.5's figures for the court records, against the first case's sheet and transcribed tables.
 apex = {r['tactic'].split()[0]: r['stated'] for r in csv.DictReader((B / 'tools/receiver_report/FINDINGS.csv').open(encoding='utf-8'))}

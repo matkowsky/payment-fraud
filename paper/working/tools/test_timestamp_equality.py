@@ -36,9 +36,10 @@ class TimestampTests(unittest.TestCase):
                 self.assertEqual(self.findings(start, end), set())
 
     def test_true_narrowing(self):
+        # Every rule compares exact instants, so the run no longer covers the claim's interval either.
         for fraction in ['0000001', '0' * 4999 + '1']:
             self.assertEqual(self.findings('2026-04-01T00:00:00.' + fraction + 'Z',
-                                           '2026-04-30T00:00:00Z'), {'IR-05'})
+                                           '2026-04-30T00:00:00Z'), {'IR-05', 'IR-08'})
         self.assertEqual(self.findings('2026-04-02T00:00:00Z', '2026-04-30T00:00:00Z'), {'IR-05', 'IR-08'})
         self.assertEqual(self.findings('2026-04-01T00:00:00Z', '2026-04-29T23:59:59.9999999Z'), {'IR-05', 'IR-08'})
 

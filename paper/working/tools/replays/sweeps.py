@@ -5,6 +5,8 @@ flagging, and how often a view flags merchants assumed legitimate.
 All data are synthetic and every parameter is an assumption. Complaint content is allegation. The generating
 processes and monitoring rules are the replays' own (ftc_first_data_replay.py, allied_wallet_replay.py); each
 point is 500 runs with seeds separate from the replays' main results, which this script leaves unchanged.
+Every First Data point uses the seeds of that replay's delay comparison, so the point at 350 captures and
+4 percent is that comparison's base cell.
 Standard library only; Python 3.12 or later.
 
 Usage: python3 tools/replays/sweeps.py [OUT_DIR]   about three minutes
@@ -31,6 +33,9 @@ SPLIT_VOLUMES = [100, 150, 200, 250, 300, 350, 400, 500, 700, 1000, 1500, 2000, 
 # assumed legitimate that share a call center (scenario L2).
 RATES = [0.005, 0.0075, 0.01, 0.0125, 0.015, 0.0175, 0.02, 0.025, 0.03, 0.035, 0.04, 0.045, 0.05, 0.06]
 GROUPS = {'8 related accounts, 350 captures each': (8, 350), '40 merchants assumed legitimate, 300 captures each': (40, 300)}
+# First Data: each group's pooled captures and rate, held by the other group's number of accounts. With one rate and
+# delay law for every account, the linked view depends on the pooled captures, not on how many accounts hold them.
+FIXED_VOLUME = [(8, 350, 0.03), (40, 70, 0.03), (40, 300, 0.0175), (8, 1500, 0.0175)]
 # Allied Wallet: one account at the complaint's fraud-report rate, and one at an assumed legitimate rate.
 AW_VOLUMES = [25, 50, 100, 185, 300, 500, 1000, 2000, 3000, 4000, 5000, 6000, 8000]
 AW_RATES = {'alleged 3.14 percent': aw.R_REPORT, 'assumed legitimate 0.3 percent': 0.003}
@@ -53,6 +58,15 @@ def first_data_rates():
             s = fd.cluster_shares([dict(id=f'X{i}', start=0, end=120, vol=v, rate=r) for i in range(k)])
             out[name].append({'rate': r, 'account_view': s[f'{RULE}:any_account'], 'linked_view': s[f'{RULE}:cluster']})
     return out
+
+
+def first_data_fixed_volume():
+    rows = []
+    for k, v, r in FIXED_VOLUME:
+        s = fd.cluster_shares([dict(id=f'X{i}', start=0, end=120, vol=v, rate=r) for i in range(k)])
+        rows.append({'accounts': k, 'captures_per_account_period': v, 'pooled_captures_per_period': k * v, 'rate': r,
+                     'linked_view': s[f'{RULE}:cluster']})
+    return rows
 
 
 def aw_tallies(rng, n, r):
@@ -161,11 +175,13 @@ def main(out_dir):
     res = {'note': 'Synthetic; every parameter is an assumption; complaint content is allegation. Share of 500 runs in '
                    'which the view flags at least once.',
            'runs_per_point': len(SEEDS), 'first_data_rule': RULE,
-           'first_data_split': first_data_split(), 'first_data_rates': first_data_rates(), 'allied_wallet': allied_wallet()}
+           'first_data_split': first_data_split(), 'first_data_rates': first_data_rates(),
+           'first_data_fixed_volume': first_data_fixed_volume(), 'allied_wallet': allied_wallet()}
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / 'sweep_results.json').write_text(json.dumps(res, indent=1) + '\n', encoding='utf-8')
     (ROOT / 'FIGURES' / 'FIG3_REPLAY_SWEEPS.svg').write_text(figure(res), encoding='utf-8')
-    print(json.dumps({'points': len(SPLIT_VOLUMES) + len(RATES) * len(GROUPS) + len(AW_VOLUMES) * len(AW_RATES)}))
+    print(json.dumps({'points': len(SPLIT_VOLUMES) + len(RATES) * len(GROUPS) + len(FIXED_VOLUME)
+                      + len(AW_VOLUMES) * len(AW_RATES)}))
 
 
 if __name__ == '__main__':
