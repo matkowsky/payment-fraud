@@ -151,7 +151,7 @@ data}\label{supplement-signals-interfaces-and-worked-example-data}}
 
 Jonathan Matkowsky
 
-30 December 2026 · Accepted working draft for version 1.1 · Not
+31 December 2026 · Accepted working draft for version 1.1 · Not
 published · Not peer reviewed
 
 This supplement accompanies the \href{MANUSCRIPT.md}{manuscript}. S1 and
@@ -2163,23 +2163,25 @@ gaps need fields the schema lacks. A query run does not record what was
 asked, so the rules cannot tell whether a complete run returned every
 matching record. Release scope is free text, so the rules cannot hold a
 release or a later read to it. A release names a person but carries no
-authenticated approval tied to the draft. No record rule can show that
-the person read the draft, and the schema has no class for a fact
-recorded ahead of its effective date. An observation does not name its
-source, so \mbox{IR-08} counts against an absence claim any such record
-of a named entity in the interval, whatever its source. Runs joined to
-cover an interval may have different cutoffs, and the absence then holds
-only as of the earliest. No rule compares a claim's sentence with its
-structured fields. A record's write time is optional and defaults to its
-learned time. The gateway must record it whenever a record becomes
-available to queries after it was written; the rules cannot detect a
-write time that is missing, so a delayed record without one is judged at
-its learned time. The schema records no session, so \mbox{IR-14} treats
-every agent output open to a person at a given time as open in that
-person's session, whatever case it belongs to. Identifiers, dates and
-versions in the cases are illustrative. The schema has no record for a
-later retraction, early expiry or withdrawal (S4.1), so \mbox{IR-13}
-tests only a release's original expiry.
+authenticated approval tied to the draft. A release decision must carry
+a reviewer-findings field, but no record or rule represents quality
+review itself, so a release with no findings passes. No record rule can
+show that the person read the draft, and the schema has no class for a
+fact recorded ahead of its effective date. An observation does not name
+its source, so \mbox{IR-08} counts against an absence claim any such
+record of a named entity in the interval, whatever its source. Runs
+joined to cover an interval may have different cutoffs, and the absence
+then holds only as of the earliest. No rule compares a claim's sentence
+with its structured fields. A record's write time is optional and
+defaults to its learned time. The gateway must record it whenever a
+record becomes available to queries after it was written; the rules
+cannot detect a write time that is missing, so a delayed record without
+one is judged at its learned time. The schema records no session, so
+\mbox{IR-14} treats every agent output open to a person at a given time
+as open in that person's session, whatever case it belongs to.
+Identifiers, dates and versions in the cases are illustrative. The
+schema has no record for a later retraction, early expiry or withdrawal
+(S4.1), so \mbox{IR-13} tests only a release's original expiry.
 
 \textbf{Requirements together.} One further rule checks a claim against
 the outcome records of S4.2:
@@ -7034,10 +7036,11 @@ Each of the five tactics the records could expose is alleged in 5 to 12
 of 14 FTC complaints & Count by two model coders and three model
 adjudicators (manuscript Section 8.5; S10.1) & How often the tactics
 occur; that a record would have exposed them; any human coding \\
-Court records describe most tactics & One model's reading of an appeals
-opinion, an associated draft report and two receivers' reports; those
-reports are not court findings (manuscript Section 8.5; S10.2 to S10.4)
-& Frequency; that a record would have helped \\
+One receiver's report describes four of five tactics; three court
+records mark a limit & One model's reading of an appeals opinion, an
+associated draft report and two receivers' reports; those reports are
+not court findings (manuscript Section 8.5; S10.2 to S10.4) & Frequency;
+that a record would have helped \\
 The signals and responsibilities cover the mechanisms & The author's
 mapping; a model as second rater; an F3 crosswalk (manuscript Section 3;
 S2.2, S3) & Completeness; agreement between human coders \\
