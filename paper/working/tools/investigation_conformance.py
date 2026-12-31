@@ -367,7 +367,7 @@ def check(records, schema):
             d = by[r['draft_id']]
             claims = {c['claim_id']: c for c in d.get('claims', [])}
             if (d['record_type'] != 'DraftOutput' or kind.get(r['decided_by']) != 'human' or r['version_hash'] != d['version_hash']
-                    or not ts(d['created_at']) <= ts(r['decided_at']) <= ts(d['expires_at'])
+                    or not ts(d['created_at']) <= ts(r['decided_at']) < ts(d['expires_at'])
                     or any(c['claim_id'] not in claims or RANK[c['confidence']] > RANK[claims[c['claim_id']]['confidence']]
                            for c in r['claims'])):
                 found.append(('IR-11', rid, 'release must be by a person, of the exact unexpired version, without raising confidence'))
@@ -739,6 +739,13 @@ def check_review_histories(valid, schema, records, outcomes, outcome_schema):
     out, run = edit(valid, 'Q-2')
     run['as_of'] = '2026-03-31T00:00:00Z'
     assert rules(out) == {'IR-08'}, ('a cutoff before the interval ends', sorted(rules(out)))
+    # A release is decided before the draft expires, not at that instant.
+    out, draft = edit(valid, 'DR-1')
+    decided = next(r for r in out if r['record_id'] == 'RL-1')['decided_at']
+    draft['expires_at'] = decided
+    assert rules(out) == {'IR-11'}, ('a release at the instant of expiry', sorted(rules(out)))
+    draft['expires_at'] = decided.replace('Z', '.0000001Z')
+    assert not rules(out), ('a release 100 ns before expiry', sorted(rules(out)))
 
     # A matured reading under a changed channel meaning supports a status, never a negative for the original outcome.
     def meaning_changed(learned_at=None):

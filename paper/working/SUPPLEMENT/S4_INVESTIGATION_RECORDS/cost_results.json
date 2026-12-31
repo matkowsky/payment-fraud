@@ -1,6 +1,6 @@
 {
  "investigations": 100000,
- "machine": "x86_64, 2 CPUs; SQLite 3.53.1; Python 3.13.18",
+ "machine": "x86_64, 2 CPUs; SQLite 3.55.0; Python 3.13.18",
  "records_by_type": {
   "Actor": 100007,
   "DraftOutput": 200000,
@@ -29,12 +29,12 @@
  "gzip_mb_per_thousand_investigations": 0.31,
  "sqlite_mb_per_thousand_investigations": 13.6,
  "absence_check_microseconds": {
-  "median": 59,
-  "p99": 144
+  "median": 73,
+  "p99": 155
  },
  "reuse_check_microseconds": {
-  "median": 33,
-  "p99": 79
+  "median": 38,
+  "p99": 99
  },
  "sample_check": "generated records pass the schema and IR-01 to IR-14"
 }
