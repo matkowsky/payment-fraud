@@ -6,7 +6,7 @@ The paper is written first for three groups: teams about to put an AI agent into
 
 | If you are | Do this | Read | Skip |
 |---|---|---|---|
-| A fraud practitioner | Take the three requirements as a checklist | Section 1; the three rules that open Section 8; Section 8.3 | Sections 2, 3 and 9; the audit; the evaluations |
+| A fraud practitioner | Take the three requirements as a checklist | Section 1; the four rules that open Section 8; Section 8.3 | Sections 2, 3 and 9; the audit; the evaluations |
 | About to put an agent into investigations | The checklist, then check how the agent's records are kept | Also Sections 5.1, 6.2, 6.4, 6.5 and 7.3, and the traces in Sections 8.1 and 8.2 | Sections 2, 3 and 9 |
 | Buying or building an agent | Put the acceptance questions below to the design review; run the conformance suites on sample histories | Also Section 5 and Supplement S4 and S5 | Sections 2 and 3 |
 | Able to audit closed cases, or planning a study | The half-day first pass, then the full audit; later, a comparative study | Supplement S7.1 and Section 9 | Sections 2 and 3 |
