@@ -62,6 +62,29 @@ function Link(link)
   end
 end
 
+-- The reference style prints the resolver before the DOI as plain text, which
+-- cannot break and can push a line past the margin. Set the pair as one URL.
+function Inlines(inlines)
+  local resolver = 'https://doi.org/'
+  local out, i = pandoc.List(), 1
+  while i <= #inlines do
+    local a, b = inlines[i], inlines[i+1]
+    if a.t == 'Str' and a.text:sub(-#resolver) == resolver and b and b.t == 'RawInline'
+       and b.text:sub(1, #resolver + 6) == '\\href{' .. resolver then
+      local before = a.text:sub(1, -#resolver - 1)
+      if #before > 0 then out:insert(pandoc.Str(before)) end
+      local opened = '}{\\nolinkurl{'
+      local at = assert(b.text:find(opened, 1, true), 'unexpected DOI link')
+      out:insert(pandoc.RawInline('latex', b.text:sub(1, at + #opened - 1) .. resolver .. b.text:sub(at + #opened)))
+      i = i + 2
+    else
+      out:insert(a)
+      i = i + 1
+    end
+  end
+  return out
+end
+
 function Blocks(blocks)
   local out, i = pandoc.List(), 1
   while i <= #blocks do
