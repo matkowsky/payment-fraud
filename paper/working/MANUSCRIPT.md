@@ -238,7 +238,7 @@ Table 2 isolates one requirement per row. Two rows add a permanently blocked pay
 
 ### 8.4 Where to start
 
-The [practitioner kit](tools/PRACTITIONER_KIT.md) separates three routes. With approved access to closed case records, two auditors can measure the three failures and their judged consequences (Supplement S7.1). Without those records, teams can run synthetic conformance examples (S4.2 and S4.4). Comparative studies then test whether the records improve decisions (Section 9). The audit measures local need, not prevention or net benefit. Storage and query costs were measured only on synthetic data on one machine; reviewer time is unmeasured, so platform costs remain unknown (S4.3 and S4.4).
+Fraud practitioners can take the three requirements as a checklist and skip the audit and the evaluations: read Section 1, the three rules that open this section and Section 8.3. Teams deploying, buying or building an investigation agent should add Sections 5.1, 6.2, 6.4, 6.5 and 7.3; the [practitioner kit](tools/PRACTITIONER_KIT.md) turns the requirements into acceptance questions for a design review and maps what each reader can skip. Two auditors with approved access to closed cases can measure the three failures (Supplement S7.1), starting with a half-day first pass on 20 cases that shows whether they occur, not how often. The paper asks for these results and will report each one received, for or against the records. The audit measures local need, not prevention or net benefit. Reviewer time is unmeasured, so platform costs remain unknown (S4.3 and S4.4).
 
 ### 8.5 Public cases: two replays, 14 complaints and three court records
 
@@ -287,7 +287,7 @@ The weakest claims concern practice: the public cases show what was alleged or d
 
 The proposed answers are record classes, a store contract, and C2’s coverage and learned-time records (RQ1); an agent that tests explanations without operational authority, governed by a gateway, checker, independent review and C3 human release (RQ2); and C1’s decision-linked outcome channels and tested, released lessons (RQ3). Analyst benefit, review cost feasibility and C3’s added value remain unestablished.
 
-Practitioners can first audit local need with the kit of Supplement S7.1, sharing approved aggregate counts and screened descriptions if they choose. Low failure counts with few unresolved cases weigh against local need; comparative studies are needed to establish benefit. A further court record can be read under the protocol of Supplement S10.3. Results against the specification are as useful as results for it.
+Section 8.4 says where each reader can start, with the kit of Supplement S7.1, and asks for audit results. Low failure counts with few unresolved cases weigh against local need. A further court record can be read under the protocol of Supplement S10.3.
 
 ## Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
 
