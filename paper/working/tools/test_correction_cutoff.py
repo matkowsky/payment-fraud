@@ -64,7 +64,9 @@ class SimultaneousTransitionsTests(unittest.TestCase):
                    for order in itertools.permutations(alternatives)]
         for findings in results:
             self.assertEqual(findings, results[0])
-            self.assertTrue(all(rule in {'OR-08', 'OR-10', 'OR-12'}
+            # These histories add a decision without its link or its second closing transition, so OR-07 and
+            # OR-09 can also fire; the tests below read the OR-08 and OR-10 findings.
+            self.assertTrue(all(rule in {'OR-07', 'OR-08', 'OR-09', 'OR-10', 'OR-12'}
                                 for rule, _, _ in findings), findings)
         return results[0]
 

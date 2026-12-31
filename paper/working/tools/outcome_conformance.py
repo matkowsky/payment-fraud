@@ -26,6 +26,12 @@ OPEN_STATES = {'open', 'reopened_or_extended'}
 
 
 def ts(value):
+    """The exact instant as a sortable key, so every comparison keeps all the digits the schema accepts."""
+    return exact_instant(value)
+
+
+def moment(value):
+    """A datetime, for the helpers that build whole-second fixture times."""
     return datetime.fromisoformat(value.replace('Z', '+00:00'))
 
 
@@ -104,16 +110,21 @@ def key(item):
     return (item['item_type'], item['item_id'])
 
 
+def known_versions(records, rows, at, time_key=ts):
+    """Return the rows learned by a time and not corrected by a record learned by then, whatever the file order."""
+    superseded = {r['corrects'] for r in records if 'corrects' in r and time_key(r['learned_at']) <= at}
+    return [r for r in rows if r['record_id'] not in superseded and time_key(r['learned_at']) <= at]
+
+
 def known_transitions(records, transitions, item, channel, at, time_key=ts):
     """Return the item's channel transitions known at the reading, before later corrections."""
-    superseded = {r['corrects'] for r in records if 'corrects' in r and time_key(r['learned_at']) <= at}
-    return [t for t in transitions if t['record_id'] not in superseded and key(t['item']) == item
-            and t['channel_id'] == channel and time_key(t['learned_at']) <= at]
+    return [t for t in known_versions(records, transitions, at, time_key)
+            if key(t['item']) == item and t['channel_id'] == channel]
 
 
 def effective_window_end(start, days, transitions):
     """Apply all known extensions without shortening the nominal reporting window."""
-    end = start + timedelta(days=days)
+    end = (start[0] + 86400 * days, start[1])
     for t in transitions:
         if t['state'] == 'reopened_or_extended' and 'effective_to' in t:
             end = max(end, ts(t['effective_to']))
@@ -165,8 +176,17 @@ def check(records, schema):
         if r['record_id'] in seen:
             add('OR-01', r['record_id'], 'record identifier used twice; a change must be a new record')
         seen[r['record_id']] = r
-    channels = {c['channel_id']: c for c in by_type.get('OutcomeChannel', [])}
-    decisions = {d['decision_id']: d for d in by_type.get('ControlAction', [])}
+    superseded_now = {r['corrects'] for r in records if 'corrects' in r}
+    channel_rows = by_type.get('OutcomeChannel', [])
+    decision_rows = by_type.get('ControlAction', [])
+    channels = {c['channel_id'] for c in channel_rows}
+    decisions = {}  # the current view: each decision's uncorrected record, whatever the file order
+    for d in decision_rows:
+        if d['record_id'] in superseded_now:
+            continue
+        if d['decision_id'] in decisions:
+            add('OR-01', d['decision_id'], 'a decision identifier has more than one uncorrected record')
+        decisions[d['decision_id']] = d
     labels = by_type.get('LabelEvent', [])
     reports = {}
     for le in labels:
@@ -248,6 +268,20 @@ def check(records, schema):
     for le in labels:
         a = exact_instant(le['arrived_at'])
         first_arrival[le['report_id']] = min(a, first_arrival.get(le['report_id'], a))
+    closing = {(key(t['item']), t['channel_id'], t['cause'].get('decision_id')) for t in live if t['state'] == 'closed'}
+    for d in decisions.values():  # OR-07 a closure a decision records has its transition, for each target
+        for e in d['channel_effects']:
+            for x in d['targets'] if e['effect'] == 'closed' else []:
+                if (key(x), e['channel_id'], d['decision_id']) not in closing:
+                    add('OR-07', d['record_id'], f"records a closure of {e['channel_id']} for {x['item_id']} "
+                        'that no closing transition cites')
+    for group in states.values():  # OR-07 after a permanent closure only a recorded reopening changes the state
+        closures = [c for c in group if c['state'] == 'closed' and 'effective_to' not in c]
+        for t in group if closures else []:
+            for c in closures if t['state'] in ('open', 'delayed_or_not_opened') else []:
+                if exact_instant(c['effective_from']) <= exact_instant(t['effective_from']):
+                    add('OR-07', t['record_id'], f"takes effect at or after the closure {c['record_id']}; "
+                        'only a reopening that cites its rule event follows a closure')
     for le in labels:  # OR-08 no report arrives while a closure of its channel for that item is in force
         arr = first_arrival[le['report_id']]  # a revision is judged by when its report first arrived
         prior = [t for t in states.get((key(le['item']), le['channel_id']), []) if exact_instant(t['effective_from']) <= arr]
@@ -282,6 +316,18 @@ def check(records, schema):
         if k['role'] == 'other' and 'role_note' not in k:
             add('OR-09', k['record_id'], 'role other needs role_note')
 
+    on_item = {}
+    for d in decisions.values():
+        for x in d['targets']:
+            on_item.setdefault(key(x), []).append(d)
+    broken = {k['report_id'] for k in by_type.get('LabelEventDecisionLink', []) if k['decision_id'] not in decisions}
+    for rid, les in reports.items():  # OR-09 a recorded decision on the reported item before the report arrived is linked
+        if rid in broken:
+            continue  # OR-03 has flagged a link of this report; its coverage cannot be judged until that is fixed
+        for d in on_item.get(key(les[0]['item']), []):
+            if exact_instant(d['decided_at']) <= first_arrival[rid] and (rid, d['decision_id']) not in pairs:
+                add('OR-09', rid, f"decision {d['decision_id']} on the reported item precedes the report and has no link to it")
+
     corrected_ids = {r['corrects'] for r in records if 'corrects' in r}
     attributions = {}
     for ia in by_type.get('ItemAttribution', []):  # OR-13 each item is attributed once
@@ -312,10 +358,24 @@ def check(records, schema):
                   and ('effective_to' not in t or when < exact_instant(t['effective_to']))]
         return latest_effects(active, lambda t: t['state'])
 
+    fixes = [(exact_instant(r['learned_at']), r['corrects']) for r in records if 'corrects' in r]
+    transitions_of, channel_versions, decisions_on = {}, {}, {}
+    for t in transitions:
+        transitions_of.setdefault((key(t['item']), t['channel_id']), []).append(t)
+    for c in channel_rows:
+        channel_versions.setdefault(c['channel_id'], []).append(c)
+    for d in decision_rows:
+        for x in d['targets']:
+            decisions_on.setdefault(key(x), []).append(d)
+
+    def known_at(rows, when):   # learned by the read time and not corrected by a record learned by then
+        superseded = {target for learned, target in fixes if learned <= when}
+        return [r for r in rows if r['record_id'] not in superseded and exact_instant(r['learned_at']) <= when]
+
     for rd in by_type.get('ChannelStatusReading', []):
         at, item, ch = ts(rd['read_time']), key(rd['item']), rd['channel_id']
         exact_read = exact_instant(rd['read_time'])
-        known = known_transitions(records, transitions, item, ch, exact_read, exact_instant)
+        known = known_at(transitions_of.get((item, ch), []), exact_read)
         effects, ids = state_at(known, exact_read)
         if len(effects) > 1:
             add('OR-10', rd['record_id'], 'ambiguous simultaneous transitions: ' + ', '.join(ids))
@@ -329,10 +389,15 @@ def check(records, schema):
             add('OR-11', rd['record_id'], 'unavailable presence requires denied or unavailable access')
         if presence != 'unavailable' and (presence == 'present') != arrived:
             add('OR-11', rd['record_id'], 'presence does not match reports learned by read time')
-        channel = channels.get(ch)  # OR-12 no-report status
-        if channel is None:
+        if ch not in channels:  # OR-12 no-report status
             continue
-        window = channel['reporting_window']
+        # The channel record as known at the read time: a later correction does not rewrite an earlier reading.
+        versions = sorted(known_at(channel_versions.get(ch, []), exact_read), key=lambda c: c['record_id'])
+        if len(versions) > 1:
+            add('OR-12', rd['record_id'], 'more than one uncorrected record of the channel was known at the read time: '
+                + ', '.join(c['record_id'] for c in versions))
+            continue
+        window = versions[0]['reporting_window'] if versions else {'status': 'unknown'}
         cs_lo, cs_hi = bounds(rd['clock_start'])
         if presence == 'present':
             expected = 'not_applicable'
@@ -365,9 +430,9 @@ def check(records, schema):
         ok = rd['no_report_status'] in expected if isinstance(expected, set) else rd['no_report_status'] == expected
         if not ok:
             add('OR-12', rd['record_id'], f'no-report status should be {expected!r}')
-        changed = {d['decision_id'] for d in decisions.values() if item in {key(x) for x in d['targets']}
-                   and ts(d['decided_at']) <= at and any(e['channel_id'] == ch and e['effect'] == 'changed_meaning'
-                                                         for e in d['channel_effects'])}
+        changed = {d['decision_id'] for d in known_at(decisions_on.get(item, []), exact_read)
+                   if ts(d['decided_at']) <= at and any(e['channel_id'] == ch and e['effect'] == 'changed_meaning'
+                                                        for e in d['channel_effects'])}
         if rd['no_report_status'] == 'matured_absent' and changed and \
                 rd.get('read_under_change', {}).get('decision_id') not in changed:
             add('OR-12', rd['record_id'], 'a matured absence on a channel whose meaning a decision changed cites it')
@@ -391,7 +456,7 @@ def apply_patch(records, case):
 def closure_after_report(valid):
     """A decision closing a reported item's channel after the report arrived, its transition, and a later revision."""
     le = next(r for r in valid if r['record_type'] == 'LabelEvent' and r['revision_kind'] == 'initial')
-    last = max(ts(r[f]) for r in valid for f in ('learned_at', 'read_time') if f in r)
+    last = max(moment(r[f]) for r in valid for f in ('learned_at', 'read_time') if f in r)
     when = (last + timedelta(days=1)).strftime('%Y-%m-%dT%H:%M:%SZ')
     after = (last + timedelta(days=2)).strftime('%Y-%m-%dT%H:%M:%SZ')
     rev = next(r for r in valid if r['record_type'] == 'LabelEvent' and r['report_id'] == le['report_id']
@@ -406,6 +471,49 @@ def closure_after_report(valid):
             {'record_type': 'ChannelStateTransition', 'record_id': 'T-LATE', 'item': copy.deepcopy(le['item']),
              'channel_id': le['channel_id'], 'state': 'closed', 'effective_from': when,
              'cause': {'kind': 'decision', 'decision_id': 'D-LATE'}, 'learned_at': when}]
+
+
+def check_review_histories(valid, schema):
+    """Histories from the review of 31 December 2026 that the earlier checker accepted or read by file order."""
+    rules = lambda records: {f[0] for f in check(records, schema)}
+
+    def changed(rid, **fields):
+        out = copy.deepcopy(valid)
+        next(r for r in out if r['record_id'] == rid).update(copy.deepcopy(fields))
+        return out
+
+    # A later correction of the channel record does not rewrite an earlier reading, in either file order.
+    channel = next(r for r in valid if r['record_id'] == 'CH-CB-FRAUD-v1')
+    longer = dict(copy.deepcopy(channel), record_id='CH-CB-FRAUD-v2', corrects='CH-CB-FRAUD-v1', learned_at='2026-08-07T00:00:00Z',
+                  reporting_window=dict(channel['reporting_window'], days=180, rule_version='SYN-CB-2'))
+    assert not check(valid + [longer], schema) and not check([longer] + valid, schema), 'a later channel correction'
+    reading = next(r for r in valid if r['record_id'] == 'RD-3')
+    after = dict(copy.deepcopy(reading), record_id='RD-8', read_time='2026-08-10T00:00:00Z')
+    for history in (valid + [longer, after], [after, longer] + valid):   # read after the correction: the corrected rule applies
+        assert rules(history) == {'OR-12'}, ('reading after a channel correction', sorted(rules(history)))
+    for history in (valid + [longer, dict(after, matured_under_rule_version='SYN-CB-2')],
+                    [dict(after, matured_under_rule_version='SYN-CB-2'), longer] + valid):
+        assert not check(history, schema), 'reading under the corrected rule'
+    rival = {k: v for k, v in longer.items() if k != 'corrects'}   # two uncorrected records of one channel
+    assert rules(valid + [rival, after]) == rules([after, rival] + valid) == {'OR-12'}, 'two live channel records'
+    # A recorded decision on the reported item must be linked. Links to related attempts and accounts rest on upstream judgment.
+    without = lambda ids: [r for r in valid if r['record_id'] not in ids]
+    assert rules(without({'K-1'})) == {'OR-09'} and not check(without({'K-2', 'K-3'}), schema), 'decision links'
+    # A decision that records a closure needs its transition, and an open state cannot follow a closure.
+    block = changed('D-4-rec', decision_kind='block', channel_effects=[{'channel_id': 'CH-CB-FRAUD', 'effect': 'closed'},
+                                                                        {'channel_id': 'CH-EFW', 'effect': 'none'}])
+    assert rules(block) == {'OR-07'}, ('closure without a transition', sorted(rules(block)))
+    closing = {'record_type': 'ChannelStateTransition', 'record_id': 'T-8', 'item': copy.deepcopy(reading['item']),
+               'channel_id': 'CH-CB-FRAUD', 'state': 'closed', 'effective_from': '2026-02-03T09:00:01Z',
+               'cause': {'kind': 'decision', 'decision_id': 'D-4'}, 'learned_at': '2026-02-03T09:00:01Z'}
+    # With the closing transition added, the open state that follows it fails OR-07, and the matured reading OR-12.
+    assert rules(block + [closing]) == {'OR-07', 'OR-12'}, ('open state after a closure', sorted(rules(block + [closing])))
+    twice = dict(copy.deepcopy(next(r for r in valid if r['record_id'] == 'D-4-rec')), record_id='D-4-again')
+    assert rules(valid + [twice]) == rules([twice] + valid) == {'OR-01'}, 'two uncorrected records of one decision'
+    # Times compare exactly at every accepted precision.
+    for fraction in ('0000001', '000001'):
+        late = changed('T-4', effective_from='2026-02-04T00:00:00.' + fraction + 'Z')
+        assert rules(late) == {'OR-12'}, ('a gap of 0.' + fraction + ' s at the clock start', sorted(rules(late)))
 
 
 def run_conformance():
@@ -429,9 +537,10 @@ def run_conformance():
     got = {f[0] for f in check(valid + undecided, schema)}
     assert got == {'OR-07'}, ('closure without a decision', sorted(got))
     early = min(r['arrived_at'] for r in valid if r['record_type'] == 'LabelEvent')
-    before = (ts(early) - timedelta(days=1)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    before = (moment(early) - timedelta(days=1)).strftime('%Y-%m-%dT%H:%M:%SZ')
     undecided_early = [dict(late[2], cause=undecided[2]['cause'], effective_from=before, learned_at=before)]
     assert 'OR-08' in {f[0] for f in check(valid + undecided_early, schema)}, 'closure without a decision before a report'
+    check_review_histories(valid, schema)
     expected_rules = {'SCHEMA'} | {f'OR-{n:02d}' for n in range(1, 15)}
     assert rules == expected_rules, ('rules without a failing case', sorted(expected_rules - rules))
     return {'valid_records': len(valid), 'invalid_cases': len(cases), 'rules_exercised': len(rules)}

@@ -54,7 +54,7 @@ def iso(day):
 
 
 def day_of(stamp):
-    return (oc.ts(stamp) - T0).total_seconds() / 86400
+    return (oc.moment(stamp) - T0).total_seconds() / 86400
 
 
 def period(day):

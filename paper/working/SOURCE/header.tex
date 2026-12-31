@@ -19,3 +19,5 @@
 \renewcommand{\floatpagefraction}{0.8}
 \setlength{\textfloatsep}{14pt plus 4pt minus 2pt}
 \AtBeginDocument{\hypersetup{breaklinks=true}}
+% A DOI that cannot break early enough otherwise runs into the margin; let the reference list set a loose line instead.
+\AddToHook{env/CSLReferences/begin}{\sloppy}

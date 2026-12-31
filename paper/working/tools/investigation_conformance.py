@@ -98,7 +98,9 @@ def derive_statuses(run):
 def supports_absence(runs, claim):
     """Cited runs support an absence claim if the claim names its sources and, for each named entity in each named
     source, the runs that are complete, not scope-limited and empty and that evaluated that entity in that source
-    cover the claim's interval between them."""
+    cover the claim's interval between them. A run cut off before the interval's end cannot show absence to that
+    end, so it does not qualify. Where the claim lists outcome items, XR-01 applies its own cutoff test to a
+    negative, and a status rests on the cited reading."""
     if not claim.get('sources'):
         return False
     start, end = ts(claim['interval']['from']), ts(claim['interval']['to'])
@@ -106,6 +108,7 @@ def supports_absence(runs, claim):
         for s in claim['sources']:
             spans = sorted((ts(q['evaluated_interval']['from']), ts(q['evaluated_interval']['to'])) for q in runs
                            if q['statuses'] == ['complete'] and not q['scope_limited'] and not q['returned']
+                           and (ts(q['as_of']) >= end or claim.get('outcome_items'))
                            and ent(e) in {ent(v) for v in q['evaluated_entities']}
                            and s in {x['source_id'] for x in q['sources']})
             reach = None
@@ -158,6 +161,11 @@ def check(records, schema):
         if r.get('record_id') in seen:
             found.append(('IR-01', r['record_id'], 'identifier used more than once'))
         seen.add(r.get('record_id'))
+    if not found:   # the schema has passed, so every claim holds an identifier
+        for r in records:
+            ids = [c['claim_id'] for c in r['claims']] if r['record_type'] in ('DraftOutput', 'ReleaseDecision') else []
+            if len(ids) != len(set(ids)):
+                found.append(('IR-01', r['record_id'], 'a claim identifier is used more than once in this record'))
     if found:
         return found
     by = {r['record_id']: r for r in records}
@@ -168,6 +176,17 @@ def check(records, schema):
 
     def plain(o):   # names a producer that is not an agent, and carries no link to an agent output
         return 'producer' in o and not agent_made(o) and not o['agent_output_links']
+
+    def own_input(start):   # reached again by following inputs: the lineage is circular
+        stack, visited = list(by[start]['inputs']), set()
+        while stack:
+            x = stack.pop()
+            if x == start:
+                return True
+            if x not in visited and by[x]['record_type'] == 'Observation':
+                visited.add(x)
+                stack += by[x]['inputs']
+        return False
 
     def refs(r):
         t = r['record_type']
@@ -240,6 +259,9 @@ def check(records, schema):
             ins = [by[i] for i in r['inputs']]
             if any(i['record_type'] != 'Observation' for i in ins):
                 found.append(('IR-07', rid, 'an input is not an observation record'))
+                continue
+            if own_input(rid):
+                found.append(('IR-07', rid, 'the record is among its own inputs, directly or through other records'))
                 continue
             if r['record_class'] == 'source_observation':
                 roots_ok = r['root_ids'] == [rid] and not ins
@@ -407,8 +429,8 @@ def check_joint(records, outcomes):
         for item in ([r['item']] if 'item' in r else r.get('targets', [])):
             scope = item.get('scope', {})
             bindings.setdefault(oc.key(item), set()).add((scope.get('tenant'), scope.get('environment')))
-    windows = {(r['channel_id'], r['reporting_window'].get('rule_version')): r['reporting_window']
-               for r in outcomes if r['record_type'] == 'OutcomeChannel'}
+    channel_rows = [r for r in outcomes if r['record_type'] == 'OutcomeChannel']
+    decision_rows = [r for r in outcomes if r['record_type'] == 'ControlAction']
     transitions = [r for r in outcomes if r['record_type'] == 'ChannelStateTransition']
     for d in records:
         for c in d['claims'] if d['record_type'] == 'DraftOutput' else []:
@@ -449,8 +471,24 @@ def check_joint(records, outcomes):
                 if any(x['no_report_status'] != 'matured_absent' for x in mine):
                     found.append(('XR-01', cid, f'{e["id"]}: a cited reading is not a matured absence'))
                     continue
+                # A decision that changed the channel's meaning before a reading, known by the draft, bars the negative.
+                known_decisions = oc.known_versions(outcomes, decision_rows, exact_instant(d['created_at']), exact_instant)
+                under_change = sorted(x['record_id'] for x in mine if 'read_under_change' in x or any(
+                    local in {oc.key(target) for target in a['targets']}
+                    and exact_instant(a['decided_at']) <= exact_instant(x['read_time'])
+                    and any(effect['channel_id'] == x['channel_id'] and effect['effect'] == 'changed_meaning'
+                            for effect in a['channel_effects']) for a in known_decisions))
+                if under_change:
+                    found.append(('XR-01', cid, f'{e["id"]}: a decision changed the channel\'s meaning before reading '
+                                                f'{", ".join(under_change)}, so its silence is no negative for the original outcome'))
+                    continue
                 for x in mine:
-                    w = windows.get((x['channel_id'], x.get('matured_under_rule_version')), {})
+                    # The channel record as known at the reading, whatever the file order.
+                    versions = [c for c in oc.known_versions(outcomes, channel_rows, exact_instant(x['read_time']), exact_instant)
+                                if c['channel_id'] == x['channel_id']]
+                    w = versions[0]['reporting_window'] if len(versions) == 1 else {}
+                    if w.get('rule_version') != x.get('matured_under_rule_version'):
+                        w = {}
                     known = oc.known_transitions(outcomes, transitions, local, x['channel_id'],
                                                  exact_instant(x['read_time']), exact_instant)
                     span = reading_window(x, w, known)
@@ -663,6 +701,72 @@ def check_current_period_coverage(valid, schema):
     assert {f[0] for f in check(seal(records), schema)} == {'IR-10'}
 
 
+def check_review_histories(valid, schema, records, outcomes, outcome_schema):
+    """Histories from the review of 31 December 2026 that the earlier checker accepted or read by file order."""
+    def rules(history, outcome_history=None):
+        if outcome_history is None:
+            return {f[0] for f in check(seal(history), schema)}
+        return {f[0] for f in check_both(seal(history), outcome_history, schema, outcome_schema)}
+
+    def edit(history, rid):
+        out = copy.deepcopy(history)
+        return out, next(r for r in out if r['record_id'] == rid)
+
+    # Two sentences under one claim identifier: a release could not say which one the person read.
+    out, draft = edit(valid, 'DR-1')
+    draft['claims'].append(dict(copy.deepcopy(draft['claims'][0]), claim_text='The opposite conclusion.'))
+    assert rules(out) == {'IR-01'}, ('a repeated claim identifier in a draft', sorted(rules(out)))
+    out, release = edit(valid, 'RL-1')
+    release['claims'].append(copy.deepcopy(release['claims'][0]))
+    assert rules(out) == {'IR-01'}, ('a repeated claim identifier in a release', sorted(rules(out)))
+    # A record among its own inputs, directly or through a second record, recycles a root it cannot reach.
+    out, feature = edit(valid, 'O-3')
+    feature.update(inputs=['O-1', 'O-3'])
+    claim = next(r for r in out if r['record_id'] == 'DR-1')['claims'][0]
+    claim.update(supporting=['O-3'], distinct_roots=1)
+    assert rules(out) == {'IR-07'}, ('a record that is its own input', sorted(rules(out)))
+    out, feature = edit(valid, 'O-3')
+    feature.update(inputs=['O-1', 'O-LOOP'])
+    out.append(dict(copy.deepcopy(feature), record_id='O-LOOP', inputs=['O-3']))
+    assert rules(out) == {'IR-07'}, ('two records that are each other\'s inputs', sorted(rules(out)))
+    # Times compare exactly at every accepted precision.
+    for fraction in ('0000001', '000001'):
+        out, run = edit(valid, 'Q-1')
+        for rid in ('O-2', 'O-3'):
+            next(r for r in out if r['record_id'] == rid)['learned_at'] = run['as_of'].replace('Z', '.' + fraction + 'Z')
+        assert rules(out) == {'IR-06'}, ('learned 0.' + fraction + ' s after the cutoff', sorted(rules(out)))
+    # A run cut off before the end of an absence claim's interval cannot support the claim.
+    out, run = edit(valid, 'Q-2')
+    run['as_of'] = '2026-03-31T00:00:00Z'
+    assert rules(out) == {'IR-08'}, ('a cutoff before the interval ends', sorted(rules(out)))
+
+    # A matured reading under a changed channel meaning supports a status, never a negative for the original outcome.
+    def meaning_changed(learned_at=None):
+        out = copy.deepcopy(outcomes)
+        decision = next(r for r in out if r['record_id'] == 'D-4-rec')
+        next(e for e in decision['channel_effects'] if e['channel_id'] == 'CH-CB-FRAUD').update(
+            effect='changed_meaning', meaning_change='liability shift (synthetic)')
+        if learned_at:   # recorded as a later correction: unknown at the reading, known by the draft
+            original = next(r for r in outcomes if r['record_id'] == 'D-4-rec')
+            out[out.index(decision)] = copy.deepcopy(original)
+            out.append(dict(decision, record_id='D-4-rec2', corrects='D-4-rec', learned_at=learned_at))
+        else:
+            next(r for r in out if r['record_id'] == 'RD-3')['read_under_change'] = {'kind': 'decision', 'decision_id': 'D-4'}
+        return out
+
+    assert rules(records, meaning_changed()) == {'XR-01'}, 'a negative under a changed meaning'
+    assert rules(records, meaning_changed('2026-07-01T00:00:00Z')) == {'XR-01'}, 'a change learned between the reading and the draft'
+    status, draft = edit(records, 'DR-3')
+    for claim in draft['claims']:
+        claim['outcome_use'] = 'status'
+    assert not rules(status, meaning_changed()), 'a status under a changed meaning'
+    # A later correction of the channel record does not change what an earlier reading supports, in either file order.
+    channel = next(r for r in outcomes if r['record_id'] == 'CH-CB-FRAUD-v1')
+    longer = dict(copy.deepcopy(channel), record_id='CH-CB-FRAUD-v2', corrects='CH-CB-FRAUD-v1', learned_at='2026-08-07T00:00:00Z',
+                  reporting_window=dict(channel['reporting_window'], days=180, rule_version='SYN-CB-2'))
+    assert not rules(records, outcomes + [longer]) and not rules(records, [longer] + outcomes), 'a later channel correction'
+
+
 def run_conformance():
     schema = json.loads(SCHEMA.read_text(encoding='utf-8'))
     valid = json.loads(VALID.read_text(encoding='utf-8'))['records']
@@ -687,6 +791,7 @@ def run_conformance():
         assert got == {case['rule']}, (case['case_id'], case['rule'], sorted(got))
     joint = joint_pairs(records, outcomes, schema, outcome_schema)
     check_extended_reporting_window(records, outcomes, schema, outcome_schema)
+    check_review_histories(valid, schema, records, outcomes, outcome_schema)
     accept = json.loads(ACCEPT.read_text(encoding='utf-8'))['cases']
     for case in accept:   # changes the requirements allow must still pass
         if 'investigation' in case or 'outcome' in case:
