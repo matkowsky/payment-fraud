@@ -26,7 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import outcome_conformance as oc  # noqa: E402
-from outcome_conformance import apply_patch, exact_instant, ts, validate  # noqa: E402
+from outcome_conformance import apply_patch, exact_instant, validate  # noqa: E402
 
 HERE = Path(__file__).resolve().parent.parent / 'SUPPLEMENT' / 'S4_INVESTIGATION_RECORDS'
 SCHEMA = HERE / 'investigation_records.schema.json'
@@ -46,6 +46,8 @@ REFERENCES = {
     ('ReleasedItem', 'release_id'): {'ReleaseDecision'}, ('ReleasedItem', 'draft_id'): {'DraftOutput'},
     ('MemoryRead', 'reader'): {'Actor'}, ('MemoryRead', 'item_id'): {'ReleasedItem'},
 }
+# The one reference into the outcome store, which XR-01 checks; the generated test covers it in a joint history.
+OUTCOME_REFERENCES = {('claim', 'outcome_readings'): {'ChannelStatusReading'}}
 # The references whose target must be, or must not be, one kind of actor.
 ACTOR_KINDS = {('QueryRun', 'requested_by'): ('not', 'gateway'), ('QueryRun', 'recorded_by'): ('is', 'gateway'),
                ('DraftOutput', 'agent'): ('is', 'agent'), ('OutputExposure', 'viewer'): ('is', 'human'),
@@ -63,11 +65,11 @@ def ent(e):
 
 
 def within(inner, outer):
-    return ts(outer['from']) <= ts(inner['from']) and ts(inner['to']) <= ts(outer['to'])
+    return exact_instant(outer['from']) <= exact_instant(inner['from']) and exact_instant(inner['to']) <= exact_instant(outer['to'])
 
 
 def overlaps(a, b):
-    return ts(a['from']) <= ts(b['to']) and ts(b['from']) <= ts(a['to'])
+    return exact_instant(a['from']) <= exact_instant(b['to']) and exact_instant(b['from']) <= exact_instant(a['to'])
 
 
 def same_interval(left, right):
@@ -75,19 +77,21 @@ def same_interval(left, right):
 
 
 def derive_statuses(run):
-    """The fixed rules of Section 6.2: statuses follow from the coverage fields alone."""
+    """The fixed rules of Section 6.2: statuses follow from the coverage fields alone. A run cut off before the end
+    of the interval it was asked about cannot have seen that interval whole, whatever its watermarks say."""
     out = set()
     req = run['requested_interval']
     if {ent(e) for e in run['evaluated_entities']} != {ent(e) for e in run['requested_entities']} \
-            or not same_interval(run['evaluated_interval'], req) or run['access_filter_removed_rows']:
+            or not same_interval(run['evaluated_interval'], req) or run['access_filter_removed_rows'] \
+            or exact_instant(run['as_of']) < exact_instant(req['to']):
         out.add('partial')
     for s in run['sources']:
         if s['access'] == 'denied':
             out.add('denied')
         elif s['access'] == 'unavailable':
             out.add('unavailable')
-        elif (ts(req['to']) > ts(s['event_watermark']) or ts(req['to']) > ts(s['ingestion_watermark'])
-              or ts(req['from']) < ts(s['retention_horizon']) or s['sampled']
+        elif (exact_instant(req['to']) > exact_instant(s['event_watermark']) or exact_instant(req['to']) > exact_instant(s['ingestion_watermark'])
+              or exact_instant(req['from']) < exact_instant(s['retention_horizon']) or s['sampled']
               or any(overlaps(g, req) for g in s['known_gaps'])):
             out.add('partial')
     if run['limits_reached']:
@@ -101,10 +105,10 @@ def supports_absence(runs, claim):
     cover the claim's interval between them."""
     if not claim.get('sources'):
         return False
-    start, end = ts(claim['interval']['from']), ts(claim['interval']['to'])
+    start, end = exact_instant(claim['interval']['from']), exact_instant(claim['interval']['to'])
     for e in claim['entities']:
         for s in claim['sources']:
-            spans = sorted((ts(q['evaluated_interval']['from']), ts(q['evaluated_interval']['to'])) for q in runs
+            spans = sorted((exact_instant(q['evaluated_interval']['from']), exact_instant(q['evaluated_interval']['to'])) for q in runs
                            if q['statuses'] == ['complete'] and not q['scope_limited'] and not q['returned']
                            and ent(e) in {ent(v) for v in q['evaluated_entities']}
                            and s in {x['source_id'] for x in q['sources']})
@@ -158,6 +162,11 @@ def check(records, schema):
         if r.get('record_id') in seen:
             found.append(('IR-01', r['record_id'], 'identifier used more than once'))
         seen.add(r.get('record_id'))
+        # A release names claims by identifier, so one identifier must mean one claim, whatever the order.
+        claim_ids = [c.get('claim_id') for c in r.get('claims', []) if isinstance(c, dict)] \
+            if r.get('record_type') in ('DraftOutput', 'ReleaseDecision') and isinstance(r.get('claims'), list) else []
+        if len(claim_ids) != len(set(claim_ids)):
+            found.append(('IR-01', r.get('record_id', '?'), 'a claim identifier is used more than once in this record'))
     if found:
         return found
     by = {r['record_id']: r for r in records}
@@ -219,19 +228,30 @@ def check(records, schema):
     if found:
         return found
 
+    def feeds_itself(rid):   # a record that is its own input, directly or through other records
+        stack, seen = list(by[rid]['inputs']), set()
+        while stack:
+            x = stack.pop()
+            if x == rid:
+                return True
+            if x not in seen and by[x]['record_type'] == 'Observation':
+                seen.add(x)
+                stack.extend(by[x]['inputs'])
+        return False
+
     for r in records:
         t, rid = r['record_type'], r['record_id']
         if t == 'QueryRun':
             if kind.get(r['recorded_by']) != 'gateway' or kind.get(r['requested_by']) == 'gateway':
                 found.append(('IR-03', rid, 'coverage must be recorded by a gateway that is not the requester'))
             if not ({ent(e) for e in r['evaluated_entities']} <= {ent(e) for e in r['requested_entities']}
-                    and within(r['evaluated_interval'], r['requested_interval']) and ts(r['as_of']) <= ts(r['issued_at'])):
+                    and within(r['evaluated_interval'], r['requested_interval']) and exact_instant(r['as_of']) <= exact_instant(r['issued_at'])):
                 found.append(('IR-04', rid, 'evaluated scope exceeds the request, or the cutoff is after the query'))
             elif r['statuses'] != derive_statuses(r):
                 found.append(('IR-05', rid, f'statuses {r["statuses"]} do not follow from coverage: {derive_statuses(r)}'))
             for x in r['returned']:
                 o = by[x]
-                if o['record_type'] != 'Observation' or ts(o['learned_at']) > ts(r['as_of']) \
+                if o['record_type'] != 'Observation' or exact_instant(o['learned_at']) > exact_instant(r['as_of']) \
                         or not overlaps(o['event_interval'], r['evaluated_interval']) \
                         or ent(o['entity']) not in {ent(e) for e in r['evaluated_entities']}:
                     found.append(('IR-06', rid, f'{x} was not learned by the cutoff, lies outside the evaluated interval '
@@ -241,31 +261,34 @@ def check(records, schema):
             if any(i['record_type'] != 'Observation' for i in ins):
                 found.append(('IR-07', rid, 'an input is not an observation record'))
                 continue
+            if feeds_itself(rid):   # the root rule below is a fixed point that a loop satisfies with any roots
+                found.append(('IR-07', rid, 'a record is its own input, directly or through other records'))
+                continue
             if r['record_class'] == 'source_observation':
                 roots_ok = r['root_ids'] == [rid] and not ins
             elif ins:
                 roots_ok = set(r['root_ids']) == {x for i in ins for x in i['root_ids']}
             else:
                 roots_ok = r['root_ids'] == [rid] and r['record_class'] in ('score', 'control_decision')
-            if not roots_ok or any(ts(r['learned_at']) < ts(i['learned_at']) for i in ins):
+            if not roots_ok or any(exact_instant(r['learned_at']) < exact_instant(i['learned_at']) for i in ins):
                 found.append(('IR-07', rid, 'roots or learned time do not follow from the inputs'))
-            elif r['record_class'] == 'source_observation' and ts(r['learned_at']) < ts(r['event_interval']['from']):
+            elif r['record_class'] == 'source_observation' and exact_instant(r['learned_at']) < exact_instant(r['event_interval']['from']):
                 found.append(('IR-07', rid, 'a source observation cannot be learned before its event began'))
             # Exposure is judged when the producer wrote the record, which can precede its learned time.
             written = r.get('written_at', r['learned_at'])
-            if ts(written) > ts(r['learned_at']):
+            if exact_instant(written) > exact_instant(r['learned_at']):
                 found.append(('IR-14', rid, 'the record was written after it was learned'))
             owed = {x for i in ins for x in i['agent_output_links']}
             for x in records:   # whatever entity the record concerns (manuscript Section 4.2: the writer's session)
                 if x['record_type'] == 'OutputExposure' and x['viewer'] == r.get('producer') \
-                        and ts(x['opened_at']) <= ts(written) <= ts(x['closed_at']):
+                        and exact_instant(x['opened_at']) <= exact_instant(written) <= exact_instant(x['closed_at']):
                     owed.add(x['output_id'])
             if not owed <= set(r['agent_output_links']):
                 found.append(('IR-14', rid, f'missing link to agent output {sorted(owed - set(r["agent_output_links"]))}'))
-            elif any(ts(by[x]['created_at']) > ts(written) for x in r['agent_output_links']):
+            elif any(exact_instant(by[x]['created_at']) > exact_instant(written) for x in r['agent_output_links']):
                 found.append(('IR-14', rid, 'a linked agent output was written after the record was written'))
         if t == 'OutputExposure':
-            if ts(r['opened_at']) < ts(by[r['output_id']]['created_at']) or ts(r['closed_at']) < ts(r['opened_at']):
+            if exact_instant(r['opened_at']) < exact_instant(by[r['output_id']]['created_at']) or exact_instant(r['closed_at']) < exact_instant(r['opened_at']):
                 found.append(('IR-14', rid, 'an agent output is open only after it was written, and closes after it opens'))
         if t == 'DraftOutput':
             if r['version_hash'] != claims_digest(r['claims']):
@@ -289,7 +312,7 @@ def check(records, schema):
 
                 def existed(x):   # when a cited record came to exist
                     o = by[x]
-                    return ts(o.get('learned_at') or o.get('issued_at') or o.get('created_at') or r['created_at'])
+                    return exact_instant(o.get('learned_at') or o.get('issued_at') or o.get('created_at') or r['created_at'])
                 sup = [by[x] for x in c['supporting']]
                 # A record is dependent if it is linked to an agent output, names no producer, or, unless it is a
                 # source observation, names no inputs: it may be cited, but it adds no root. The restriction runs
@@ -306,7 +329,7 @@ def check(records, schema):
                 if any(o['record_type'] != 'Observation' or ent(o['entity']) not in named for o in sup) \
                         or any(by[x]['record_type'] != 'Observation' for x in c['contradicting']) \
                         or any(by[x]['record_type'] not in ('Observation', 'ReleasedItem') for x in c['context']) \
-                        or any(existed(x) > ts(r['created_at']) for x in cited) \
+                        or any(existed(x) > exact_instant(r['created_at']) for x in cited) \
                         or c['distinct_roots'] != len(set().union(*(countable(o) for o in sup))) \
                         or (c['material'] and c['claim_type'] != 'absence' and not all(
                             any(ent(o['entity']) == e and overlaps(o['event_interval'], c['interval']) for o in free)
@@ -337,28 +360,28 @@ def check(records, schema):
                         continue
                     release = by.get(by[x].get('release_id'), {})
                     if not any(m['record_type'] == 'MemoryRead' and m['item_id'] == x and m['case_id'] == r['case_id']
-                               and ts(m['read_at']) <= ts(r['created_at']) for m in records) \
-                            or ts(r['created_at']) >= ts(release.get('expires_at', r['created_at'])):
+                               and exact_instant(m['read_at']) <= exact_instant(r['created_at']) for m in records) \
+                            or exact_instant(r['created_at']) >= exact_instant(release.get('expires_at', r['created_at'])):
                         found.append(('IR-13', cid, f'cites released item {x} with no read of it in this case by the time of the draft, '
                                                     'or after its release expired'))
         if t == 'ReleaseDecision':
             d = by[r['draft_id']]
             claims = {c['claim_id']: c for c in d.get('claims', [])}
             if (d['record_type'] != 'DraftOutput' or kind.get(r['decided_by']) != 'human' or r['version_hash'] != d['version_hash']
-                    or not ts(d['created_at']) <= ts(r['decided_at']) <= ts(d['expires_at'])
+                    or not exact_instant(d['created_at']) <= exact_instant(r['decided_at']) < exact_instant(d['expires_at'])
                     or any(c['claim_id'] not in claims or RANK[c['confidence']] > RANK[claims[c['claim_id']]['confidence']]
                            for c in r['claims'])):
                 found.append(('IR-11', rid, 'release must be by a person, of the exact unexpired version, without raising confidence'))
         if t == 'ReleasedItem':
             rel = by[r['release_id']]
             if (rel['record_type'] != 'ReleaseDecision' or rel['decision'] != 'released' or rel['draft_id'] != r['draft_id']
-                    or r['claim_id'] not in {c['claim_id'] for c in rel['claims']} or ts(r['created_at']) < ts(rel['decided_at'])):
+                    or r['claim_id'] not in {c['claim_id'] for c in rel['claims']} or exact_instant(r['created_at']) < exact_instant(rel['decided_at'])):
                 found.append(('IR-12', rid, 'a memory item needs a release decision that released its claim first'))
         if t == 'MemoryRead':
             item = by[r['item_id']]
             rel = by.get(item.get('release_id'), {})
             if item['record_type'] != 'ReleasedItem' or not (
-                    ts(item['created_at']) <= ts(r['read_at']) < ts(rel.get('expires_at', item['created_at']))):
+                    exact_instant(item['created_at']) <= exact_instant(r['read_at']) < exact_instant(rel.get('expires_at', item['created_at']))):
                 found.append(('IR-13', rid, 'memory may be read only from a released, unexpired item'))
     return found
 
@@ -407,8 +430,6 @@ def check_joint(records, outcomes):
         for item in ([r['item']] if 'item' in r else r.get('targets', [])):
             scope = item.get('scope', {})
             bindings.setdefault(oc.key(item), set()).add((scope.get('tenant'), scope.get('environment')))
-    windows = {(r['channel_id'], r['reporting_window'].get('rule_version')): r['reporting_window']
-               for r in outcomes if r['record_type'] == 'OutcomeChannel'}
     transitions = [r for r in outcomes if r['record_type'] == 'ChannelStateTransition']
     for d in records:
         for c in d['claims'] if d['record_type'] == 'DraftOutput' else []:
@@ -449,8 +470,16 @@ def check_joint(records, outcomes):
                 if any(x['no_report_status'] != 'matured_absent' for x in mine):
                     found.append(('XR-01', cid, f'{e["id"]}: a cited reading is not a matured absence'))
                     continue
+                # A matured absence read after the channel's meaning changed is not a negative for the original outcome.
+                if any('read_under_change' in x for x in mine):
+                    found.append(('XR-01', cid, f"{e['id']}: a cited reading was taken after the channel's meaning changed, "
+                                                'so it supports a status, not a negative'))
+                    continue
                 for x in mine:
-                    w = windows.get((x['channel_id'], x.get('matured_under_rule_version')), {})
+                    # The window is that of the one channel version known at the reading, as in OR-12.
+                    versions = [v for v in oc.known_at(outcomes, 'OutcomeChannel', exact_instant(x['read_time']))
+                                if v['channel_id'] == x['channel_id']]
+                    w = versions[0]['reporting_window'] if len(versions) == 1 else {}
                     known = oc.known_transitions(outcomes, transitions, local, x['channel_id'],
                                                  exact_instant(x['read_time']), exact_instant)
                     span = reading_window(x, w, known)
@@ -507,7 +536,7 @@ def necessity_pairs(valid, schema):
     early = copy.deepcopy(by['O-2'])
     late = dict(copy.deepcopy(early), learned_at='2026-05-09T00:00:00Z')
     assert strip([early], ('learned_at',)) == strip([late], ('learned_at',))
-    assert ts(early['learned_at']) <= ts(run['as_of']) < ts(late['learned_at'])
+    assert exact_instant(early['learned_at']) <= exact_instant(run['as_of']) < exact_instant(late['learned_at'])
     out['C2 learned time'] = 'known at the cutoff in one history only'
     # C3 dependence: a second supporting record derived from a different observation, or derived from the first.
     base = dict(copy.deepcopy(by['O-3']), record_id='N-1', learned_at='2026-05-05T00:00:00Z')
@@ -562,8 +591,10 @@ def joint_pairs(records, outcomes, schema, outcome_schema):
 def reference_sweep(records, schema, outcomes=None, outcome_schema=None):
     """Point every reference in a passing history at a record of each type it may not have, at a record that does not
     exist, and at an actor of each kind it may not have. The rules must reject every such history. Returns the three
-    counts. With the outcome records given, every history goes through all 29 rules, so the code for XR-01 meets each
-    wrong reference as well."""
+    counts. With the outcome records given, every history goes through both stores' rules and XR-01, so the code for
+    XR-01 meets each wrong reference as well, and a claim's channel readings are pointed at outcome records of each
+    other type. check() stops at the first stage that reports (the schema and IR-01, then IR-02, then the other rules),
+    so a history rejected at an early stage does not reach the later investigation rules."""
     def rejects(history):
         if outcomes is None:
             return check(history, schema)
@@ -592,14 +623,22 @@ def reference_sweep(records, schema, outcomes=None, outcome_schema=None):
         holder[field] = holder[field] + [target] if isinstance(holder[field], list) else target
         return seal(history)
 
+    first_outcome = {}
+    for r in outcomes or []:
+        first_outcome.setdefault(r['record_type'], r['record_id'])
     wrong_type = wrong_kind = missing = 0
     for index, (where, holder) in enumerate(holders(records)):
-        for (kind_of_holder, field), allowed in REFERENCES.items():
+        for (kind_of_holder, field), allowed in list(REFERENCES.items()) + list(OUTCOME_REFERENCES.items()):
             if kind_of_holder != where or field not in holder:
                 continue
+            targets = first
+            if (kind_of_holder, field) in OUTCOME_REFERENCES:
+                if outcomes is None:
+                    continue
+                targets = first_outcome
             assert rejects(mutated(index, field, 'SWEEP-NO-SUCH-RECORD')), (holder.get('record_id', holder.get('claim_id')), field)
             missing += 1
-            for record_type, target in first.items():
+            for record_type, target in targets.items():
                 if record_type not in allowed:
                     assert rejects(mutated(index, field, target)), (holder.get('record_id', holder.get('claim_id')), field, target)
                     wrong_type += 1
@@ -672,8 +711,10 @@ def run_conformance():
     check_current_period_coverage(valid, schema)
     rules = set()
     for case in cases:
-        got = {f[0] for f in check(seal(apply_patch(valid, case)), schema)}
+        history = seal(apply_patch(valid, case))
+        got = {f[0] for f in check(history, schema)}
         assert got == {case['rule']}, (case['case_id'], case['rule'], sorted(got))
+        assert set(check(history[::-1], schema)) == set(check(history, schema)), ('record order matters', case['case_id'])
         rules.add(case['rule'])
     expected = {'SCHEMA'} | {f'IR-{n:02d}' for n in range(1, 15)}
     assert rules == expected, ('rules without a failing case', sorted(expected - rules))
@@ -682,11 +723,19 @@ def run_conformance():
     outcome_schema = json.loads(oc.SCHEMA.read_text(encoding='utf-8'))
     assert not check_both(records, outcomes, schema, outcome_schema), check_both(records, outcomes, schema, outcome_schema)
     for case in joint_cases:
-        got = {f[0] for f in check_both(seal(apply_patch(records, case.get('investigation', {}))),
-                                        apply_patch(outcomes, case.get('outcome', {})), schema, outcome_schema)}
+        r2, o2 = seal(apply_patch(records, case.get('investigation', {}))), apply_patch(outcomes, case.get('outcome', {}))
+        got = {f[0] for f in check_both(r2, o2, schema, outcome_schema)}
         assert got == {case['rule']}, (case['case_id'], case['rule'], sorted(got))
+        assert set(check_both(r2[::-1], o2[::-1], schema, outcome_schema)) == set(check_both(r2, o2, schema, outcome_schema)), \
+            ('record order matters', case['case_id'])
     joint = joint_pairs(records, outcomes, schema, outcome_schema)
     check_extended_reporting_window(records, outcomes, schema, outcome_schema)
+    # A channel correction learned after the reading and the draft changes neither, wherever it sits in the file.
+    rule = next(r for r in outcomes if r['record_id'] == 'CH-CB-FRAUD-v1')
+    later = dict(copy.deepcopy(rule), record_id='CH-CB-FRAUD-v2', corrects=rule['record_id'], learned_at='2026-08-07T00:00:00Z',
+                 reporting_window=dict(rule['reporting_window'], days=180))
+    for history in (outcomes + [later], [later] + outcomes):
+        assert not check_both(records, history, schema, outcome_schema), 'a later channel correction changes an earlier reading'
     accept = json.loads(ACCEPT.read_text(encoding='utf-8'))['cases']
     for case in accept:   # changes the requirements allow must still pass
         if 'investigation' in case or 'outcome' in case:

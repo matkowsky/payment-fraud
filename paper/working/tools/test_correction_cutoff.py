@@ -107,26 +107,31 @@ class SimultaneousTransitionsTests(unittest.TestCase):
         findings = self.variants('T-4', [first, other])
         self.assertEqual({rid for rule, rid, _ in findings if rule == 'OR-10'}, {'RD-3'})
 
+    def tie_decision(self, item):
+        """A block of the reported item, recorded with the one closure it causes and linked to the report (OR-06, OR-09)."""
+        decision = dict(self.record('D-1-rec'), record_id='D-TIE-REC', decision_id='D-TIE', targets=[item],
+                        channel_effects=[{'channel_id': 'CH-CB-FRAUD', 'effect': 'closed'},
+                                         {'channel_id': 'CH-EFW', 'effect': 'none'}])
+        return [decision, dict(self.record('K-1'), record_id='K-TIE', decision_id='D-TIE')]
+
     def test_closure_begins_submicrosecond_after_report(self):
         first = self.record('T-3')
-        decision = dict(self.record('D-1-rec'), record_id='D-TIE-REC', decision_id='D-TIE',
-                        targets=[first['item']])
+        decision = self.tie_decision(first['item'])
         later = dict(first, record_id='T-LATER', state='closed',
                      effective_from='2026-02-21T08:00:00.0000001Z',
                      learned_at='2026-02-21T08:01:00Z',
                      cause={'kind': 'decision', 'decision_id': 'D-TIE'})
-        findings = self.variants('T-3', [first, later], [decision])
+        findings = self.variants('T-3', [first, later], decision)
         self.assertFalse([f for f in findings if f[0] == 'OR-08'])
 
     def test_report_conflict_even_when_closure_labels_match(self):
         first = self.record('T-3')
-        decision = dict(self.record('D-1-rec'), record_id='D-TIE-REC', decision_id='D-TIE',
-                        targets=[first['item']])
+        decision = self.tie_decision(first['item'])
         closed = dict(first, record_id='T-CLOSED', state='closed',
                       cause={'kind': 'decision', 'decision_id': 'D-TIE'})
         for other in [first, dict(closed, record_id='T-EXPIRED', effective_to='2026-02-03T00:00:00Z')]:
             with self.subTest(other=other['record_id']):
-                findings = self.variants('T-3', [closed, other], [decision])
+                findings = self.variants('T-3', [closed, other], decision)
                 reports = {(rid, message) for rule, rid, message in findings if rule == 'OR-08'}
                 ids = ', '.join(sorted([closed['record_id'], other['record_id']]))
                 self.assertEqual(reports, {(rid, 'ambiguous simultaneous transitions: ' + ids)

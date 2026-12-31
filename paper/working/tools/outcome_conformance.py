@@ -26,7 +26,26 @@ OPEN_STATES = {'open', 'reopened_or_extended'}
 
 
 def ts(value):
+    """A datetime, for arithmetic outside the rules. It drops digits past microseconds, so no rule compares with it."""
     return datetime.fromisoformat(value.replace('Z', '+00:00'))
+
+
+def exact_instant(value):
+    """UTC sort key for validated aware timestamps; retain all fractional digits. Every rule compares times with it.
+
+    The normalized fractional digit string sorts in chronological order.
+    """
+    match = re.search(r'\.(\d+)', value)
+    fraction = match.group(1).rstrip('0') if match else ''
+    whole = value[:match.start()] + value[match.end():] if match else value
+    parsed = datetime.fromisoformat(whole.replace('Z', '+00:00'))
+    offset = parsed.utcoffset()
+    if offset is None:
+        raise ValueError('timestamp must include a UTC offset')
+    seconds = ((parsed.toordinal() - 719163) * 86400
+               + parsed.hour * 3600 + parsed.minute * 60 + parsed.second
+               - (offset.days * 86400 + offset.seconds))
+    return seconds, fraction
 
 
 def json_type(value):
@@ -92,11 +111,11 @@ def validate(inst, schema, root, path='$'):
 
 
 def bounds(estimate):
-    """(earliest, latest) of a time estimate, or (None, None) when unknown."""
+    """(earliest, latest) exact instants of a time estimate, or (None, None) when unknown."""
     if estimate['status'] == 'exact':
-        t = ts(estimate['value']); return t, t
+        t = exact_instant(estimate['value']); return t, t
     if estimate['status'] == 'interval':
-        return ts(estimate['earliest']), ts(estimate['latest'])
+        return exact_instant(estimate['earliest']), exact_instant(estimate['latest'])
     return None, None
 
 
@@ -104,7 +123,16 @@ def key(item):
     return (item['item_type'], item['item_id'])
 
 
-def known_transitions(records, transitions, item, channel, at, time_key=ts):
+def known_at(records, record_type, at):
+    """Records of one type the system knew at an instant: learned by then, and not corrected by a record learned by
+    then. A later correction does not change what was known earlier, and file order plays no part."""
+    superseded = {r['corrects'] for r in records if 'corrects' in r and 'learned_at' in r
+                  and exact_instant(r['learned_at']) <= at}
+    return [r for r in records if r['record_type'] == record_type and r['record_id'] not in superseded
+            and exact_instant(r['learned_at']) <= at]
+
+
+def known_transitions(records, transitions, item, channel, at, time_key=exact_instant):
     """Return the item's channel transitions known at the reading, before later corrections."""
     superseded = {r['corrects'] for r in records if 'corrects' in r and time_key(r['learned_at']) <= at}
     return [t for t in transitions if t['record_id'] not in superseded and key(t['item']) == item
@@ -112,31 +140,13 @@ def known_transitions(records, transitions, item, channel, at, time_key=ts):
 
 
 def effective_window_end(start, days, transitions):
-    """Apply all known extensions without shortening the nominal reporting window."""
-    end = start + timedelta(days=days)
+    """Apply all known extensions without shortening the nominal reporting window. Exact instants in and out."""
+    end = (start[0] + 86400 * days, start[1])
     for t in transitions:
         if t['state'] == 'reopened_or_extended' and 'effective_to' in t:
-            end = max(end, ts(t['effective_to']))
+            end = max(end, exact_instant(t['effective_to']))
     return end
 
-
-
-def exact_instant(value):
-    """UTC sort key for validated aware timestamps; retain all fractional digits.
-
-    The normalized fractional digit string sorts in chronological order.
-    """
-    match = re.search(r'\.(\d+)', value)
-    fraction = match.group(1).rstrip('0') if match else ''
-    whole = value[:match.start()] + value[match.end():] if match else value
-    parsed = datetime.fromisoformat(whole.replace('Z', '+00:00'))
-    offset = parsed.utcoffset()
-    if offset is None:
-        raise ValueError('timestamp must include a UTC offset')
-    seconds = ((parsed.toordinal() - 719163) * 86400
-               + parsed.hour * 3600 + parsed.minute * 60 + parsed.second
-               - (offset.days * 86400 + offset.seconds))
-    return seconds, fraction
 
 
 def latest_effects(rows, effect):
@@ -147,8 +157,15 @@ def latest_effects(rows, effect):
     group = [t for when, t in timed if when == newest]
     return tuple(sorted({effect(t) for t in group})), tuple(sorted(t['record_id'] for t in group))
 
+def changed_meaning(records, item, channel, at):
+    """Decisions made and known by an instant that changed a channel's meaning for an item."""
+    return {d['decision_id'] for d in known_at(records, 'ControlAction', at)
+            if item in {key(x) for x in d['targets']} and exact_instant(d['decided_at']) <= at
+            and any(e['channel_id'] == channel and e['effect'] == 'changed_meaning' for e in d['channel_effects'])}
+
+
 def check(records, schema):
-    """Return a sorted list of (rule, record_id, message) findings."""
+    """Return a sorted list of (rule, record_id, message) findings. Rules compare exact instants."""
     findings = []
     add = lambda rule, rid, msg: findings.append((rule, rid, msg))
     for r in records:
@@ -165,13 +182,20 @@ def check(records, schema):
         if r['record_id'] in seen:
             add('OR-01', r['record_id'], 'record identifier used twice; a change must be a new record')
         seen[r['record_id']] = r
-    channels = {c['channel_id']: c for c in by_type.get('OutcomeChannel', [])}
-    decisions = {d['decision_id']: d for d in by_type.get('ControlAction', [])}
+    corrected = {r['corrects'] for r in records if 'corrects' in r}
+    channels = {c['channel_id'] for c in by_type.get('OutcomeChannel', [])}
+    decisions = {}
+    for d in sorted(by_type.get('ControlAction', []), key=lambda r: r['record_id']):  # OR-06 a decision has one live record
+        if d['record_id'] in corrected:
+            continue
+        if d['decision_id'] in decisions:   # the later rules read the first by identifier, whatever the file order
+            add('OR-06', d['record_id'], 'a decision has more than one live record')
+        decisions.setdefault(d['decision_id'], d)
     labels = by_type.get('LabelEvent', [])
     reports = {}
     for le in labels:
         reports.setdefault(le['report_id'], []).append(le)
-    learned = lambda r: ts(r['learned_at']) if 'learned_at' in r else ts(r['read_time'])
+    learned = lambda r: exact_instant(r['learned_at']) if 'learned_at' in r else exact_instant(r['read_time'])
 
     for r in records:  # OR-02 corrections and revisions point back to an earlier record
         ref = r.get('corrects') or r.get('revision_of')
@@ -180,8 +204,9 @@ def check(records, schema):
         if ref:
             prior = seen.get(ref)
             if (prior is None or prior['record_type'] != r['record_type'] or learned(prior) >= learned(r)
-                    or (r['record_type'] == 'LabelEvent' and prior.get('report_id') != r['report_id'])):
-                add('OR-02', r['record_id'], f'{ref} is not an earlier record of the same type and report')
+                    or (r['record_type'] == 'LabelEvent' and prior.get('report_id') != r['report_id'])
+                    or (r['record_type'] == 'OutcomeChannel' and prior.get('channel_id') != r['channel_id'])):
+                add('OR-02', r['record_id'], f'{ref} is not an earlier record of the same type, report and channel')
     for rid, les in reports.items():  # OR-02 one report, one initial record, one item (a report spanning payments is not yet specified)
         if len({le['record_id'] for le in les if le['revision_kind'] == 'initial'}) > 1 or len({json.dumps(le['item'], sort_keys=True) for le in les}) > 1:
             add('OR-02', rid, 'a report has more than one initial record or names more than one item')
@@ -204,12 +229,14 @@ def check(records, schema):
     for le in labels:  # OR-04 occurred <= reported <= arrived <= learned, where known
         occ_lo, _ = bounds(le['occurred_at'])
         rep_lo, rep_hi = bounds(le['reported_at'])
-        arr, lrn = ts(le['arrived_at']), ts(le['learned_at'])
+        arr, lrn = exact_instant(le['arrived_at']), exact_instant(le['learned_at'])
         if (occ_lo and rep_hi and occ_lo > rep_hi) or (rep_lo and rep_lo > arr) or arr > lrn:
             add('OR-04', le['record_id'], 'report times out of order')
         if le['status'] in ('won', 'lost') and le['adjudicated'] == 'not_applicable':  # OR-05
             add('OR-05', le['record_id'], 'a won or lost status must state whether it followed adjudication')
 
+    transitions = by_type.get('ChannelStateTransition', [])
+    live = [t for t in transitions if t['record_id'] not in corrected]
     for d in decisions.values():  # OR-06 channel effects are complete
         chans = [e['channel_id'] for e in d['channel_effects']]
         if len(chans) != len(set(chans)):
@@ -219,11 +246,18 @@ def check(records, schema):
                 add('OR-06', d['record_id'], 'a delayed effect needs expected_clock_start')
             if e['effect'] == 'changed_meaning' and 'meaning_change' not in e:
                 add('OR-06', d['record_id'], 'a changed-meaning effect needs meaning_change')
+            # A closure or delay the decision records shows in each target's channel state from the decision on.
+            # OR-07 holds the transition to its cause.
+            need = {'closed': 'closed', 'delayed': 'delayed_or_not_opened'}.get(e['effect'])
+            for x in d['targets'] if need else []:
+                if not any(key(t['item']) == key(x) and t['channel_id'] == e['channel_id'] and t['state'] == need
+                           and exact_instant(t['effective_from']) >= exact_instant(d['decided_at']) for t in live):
+                    add('OR-06', d['record_id'], f'records the effect {e["effect"]} on {e["channel_id"]}, but no live '
+                                                 f'transition puts {x["item_id"]} in that state from the decision on')
 
-    transitions = by_type.get('ChannelStateTransition', [])
     for t in transitions:  # OR-07 the cause matches the state
         c = t['cause']
-        if 'effective_to' in t and ts(t['effective_to']) <= ts(t['effective_from']):
+        if 'effective_to' in t and exact_instant(t['effective_to']) <= exact_instant(t['effective_from']):
             add('OR-07', t['record_id'], 'effective interval ends before it starts')
         if t['state'] == 'closed' and c['kind'] != 'decision':
             add('OR-07', t['record_id'], 'a permanent closure must cite the decision that caused it')
@@ -237,11 +271,9 @@ def check(records, schema):
                 add('OR-07', t['record_id'], 'the item is not a target of the cited decision')
             if need and effect != need:
                 add('OR-07', t['record_id'], f'cited decision records effect {effect!r} on this channel')
-            if ts(t['effective_from']) < ts(d['decided_at']):
+            if exact_instant(t['effective_from']) < exact_instant(d['decided_at']):
                 add('OR-07', t['record_id'], 'transition takes effect before the decision')
 
-    corrected = {r['corrects'] for r in records if 'corrects' in r}
-    live = [t for t in transitions if t['record_id'] not in corrected]
     states, first_arrival = {}, {}
     for t in live:
         states.setdefault((key(t['item']), t['channel_id']), []).append(t)
@@ -261,15 +293,16 @@ def check(records, schema):
             add('OR-08', le['record_id'], f'channel closed for this item by {causes} before the report arrived; '
                 'correct the item link or the closure')
 
+    # A report's one item. OR-02 reports a report that names several, and the checks on its item are then skipped.
+    report_item = {rid: key(les[0]['item']) for rid, les in reports.items() if len({key(le['item']) for le in les}) == 1}
     pairs = set()
     for k in by_type.get('LabelEventDecisionLink', []):  # OR-09 link roles are consistent
         if (k['report_id'], k['decision_id']) in pairs:
             add('OR-09', k['record_id'], 'duplicate link for the same report and decision')
         pairs.add((k['report_id'], k['decision_id']))
-        d, rep = decisions.get(k['decision_id']), reports.get(k['report_id'])
-        if not d or not rep:
+        d, item = decisions.get(k['decision_id']), report_item.get(k['report_id'])
+        if not d or not item:
             continue
-        item = key(rep[0]['item'])
         targets = {key(x) for x in d['targets']}
         if k['role'] == 'decision_on_reported_item' and item not in targets:
             add('OR-09', k['record_id'], 'the reported item is not a target of the decision')
@@ -281,15 +314,19 @@ def check(records, schema):
             add('OR-09', k['record_id'], 'the decision must concern an account or payout')
         if k['role'] == 'other' and 'role_note' not in k:
             add('OR-09', k['record_id'], 'role other needs role_note')
+    for rid, item in report_item.items():  # OR-09 every decision on the reported item made before the report arrived is linked
+        for d in decisions.values():
+            if item in {key(x) for x in d['targets']} and exact_instant(d['decided_at']) <= first_arrival[rid] \
+                    and (rid, d['decision_id']) not in pairs:
+                add('OR-09', d['record_id'], f'a decision on the reported item, made before report {rid} arrived, has no link to it')
 
-    corrected_ids = {r['corrects'] for r in records if 'corrects' in r}
     attributions = {}
     for ia in by_type.get('ItemAttribution', []):  # OR-13 each item is attributed once
-        if ia['record_id'] not in corrected_ids:
+        if ia['record_id'] not in corrected:
             attributions.setdefault(key(ia['item']), []).append(ia)
     for item, live_ia in attributions.items():
-        if len(live_ia) > 1:
-            add('OR-13', live_ia[1]['record_id'], 'an item has more than one live attribution')
+        for ia in sorted(live_ia, key=lambda r: r['record_id'])[1:]:
+            add('OR-13', ia['record_id'], 'an item has more than one live attribution')
     for le in labels:
         if key(le['item']) not in attributions:
             add('OR-13', le['record_id'], 'a reported item has no attribution to its accounts')
@@ -299,12 +336,12 @@ def check(records, schema):
     for el in by_type.get('EntityLink', []):  # OR-14 entity links do not overstate their basis
         if el['basis_kind'] == 'shared_attribute' and (el['verified'] or el['confidence'] == 'high'):
             add('OR-14', el['record_id'], 'a shared attribute alone cannot verify a link or give it high confidence')
-        if 'effective_to' in el and ts(el['effective_to']) <= ts(el['effective_from']):
+        if 'effective_to' in el and exact_instant(el['effective_to']) <= exact_instant(el['effective_from']):
             add('OR-14', el['record_id'], 'effective interval ends before it starts')
         if el['link_type'] == 'suspected_successor_account':
             closure = closed_accounts.get(el['from']['entity_id'])
             if el['from']['entity_type'] != 'account' or closure is None or \
-                    ts(closure['learned_at']) > ts(el['learned_at']):
+                    exact_instant(closure['learned_at']) > exact_instant(el['learned_at']):
                 add('OR-14', el['record_id'], 'a successor link starts from an account with a recorded closure')
 
     def state_at(ts_list, when):
@@ -313,7 +350,7 @@ def check(records, schema):
         return latest_effects(active, lambda t: t['state'])
 
     for rd in by_type.get('ChannelStatusReading', []):
-        at, item, ch = ts(rd['read_time']), key(rd['item']), rd['channel_id']
+        item, ch = key(rd['item']), rd['channel_id']
         exact_read = exact_instant(rd['read_time'])
         known = known_transitions(records, transitions, item, ch, exact_read, exact_instant)
         effects, ids = state_at(known, exact_read)
@@ -329,10 +366,14 @@ def check(records, schema):
             add('OR-11', rd['record_id'], 'unavailable presence requires denied or unavailable access')
         if presence != 'unavailable' and (presence == 'present') != arrived:
             add('OR-11', rd['record_id'], 'presence does not match reports learned by read time')
-        channel = channels.get(ch)  # OR-12 no-report status
-        if channel is None:
+        if ch not in channels:  # OR-12 no-report status
             continue
-        window = channel['reporting_window']
+        # The channel version the system knew at the read. A correction learned later does not change this reading.
+        versions = [c for c in known_at(records, 'OutcomeChannel', exact_read) if c['channel_id'] == ch]
+        if len(versions) != 1:
+            add('OR-12', rd['record_id'], f'{len(versions)} versions of channel {ch} were known at the read time; one is needed')
+            continue
+        window = versions[0]['reporting_window']
         cs_lo, cs_hi = bounds(rd['clock_start'])
         if presence == 'present':
             expected = 'not_applicable'
@@ -346,18 +387,18 @@ def check(records, schema):
             expected = 'unknown'
         else:
             end = effective_window_end(cs_lo, window['days'], known)
-            if at < end:
+            if exact_read < end:
                 expected = 'pending'
             else:
-                covering = [t for t in known if ts(t['effective_from']) < end
-                            and ('effective_to' not in t or ts(t['effective_to']) > cs_lo)]
+                covering = [t for t in known if exact_instant(t['effective_from']) < end
+                            and ('effective_to' not in t or exact_instant(t['effective_to']) > cs_lo)]
                 # Open throughout: every known transition in the window is open, and together they cover the window
                 # from the clock start to its end with no gap. A gap is a period of unknown state.
                 reach = cs_lo
-                for t in sorted(covering, key=lambda t: ts(t['effective_from'])):
-                    if ts(t['effective_from']) > reach:
+                for t in sorted(covering, key=lambda t: exact_instant(t['effective_from'])):
+                    if exact_instant(t['effective_from']) > reach:
                         break
-                    reach = max(reach, ts(t['effective_to'])) if 'effective_to' in t else end
+                    reach = max(reach, exact_instant(t['effective_to'])) if 'effective_to' in t else end
                 open_all = reach >= end and all(t['state'] in OPEN_STATES for t in covering)
                 expected = 'matured_absent' if open_all else 'unknown'
                 if open_all and rd.get('matured_under_rule_version') != window['rule_version']:
@@ -365,9 +406,7 @@ def check(records, schema):
         ok = rd['no_report_status'] in expected if isinstance(expected, set) else rd['no_report_status'] == expected
         if not ok:
             add('OR-12', rd['record_id'], f'no-report status should be {expected!r}')
-        changed = {d['decision_id'] for d in decisions.values() if item in {key(x) for x in d['targets']}
-                   and ts(d['decided_at']) <= at and any(e['channel_id'] == ch and e['effect'] == 'changed_meaning'
-                                                         for e in d['channel_effects'])}
+        changed = changed_meaning(records, item, ch, exact_read)
         if rd['no_report_status'] == 'matured_absent' and changed and \
                 rd.get('read_under_change', {}).get('decision_id') not in changed:
             add('OR-12', rd['record_id'], 'a matured absence on a channel whose meaning a decision changed cites it')
@@ -422,6 +461,7 @@ def run_conformance():
     for case in cases:
         got = {f[0] for f in check(apply_patch(valid, case), schema)}
         assert got == {case['rule']}, (case['case_id'], case['rule'], sorted(got))
+        assert check(apply_patch(valid, case)[::-1], schema) == check(apply_patch(valid, case), schema), ('record order matters', case['case_id'])
         rules.add(case['rule'])
     late = closure_after_report(valid)  # a closure after a report arrived leaves that report and its revisions valid
     assert not check(valid + late, schema), ('closure after a report fails', check(valid + late, schema))
@@ -432,6 +472,14 @@ def run_conformance():
     before = (ts(early) - timedelta(days=1)).strftime('%Y-%m-%dT%H:%M:%SZ')
     undecided_early = [dict(late[2], cause=undecided[2]['cause'], effective_from=before, learned_at=before)]
     assert 'OR-08' in {f[0] for f in check(valid + undecided_early, schema)}, 'closure without a decision before a report'
+    # A correction learned after every reading changes none of them, wherever it sits in the file.
+    rule = next(r for r in valid if r['record_id'] == 'CH-CB-FRAUD-v1')
+    later = dict(copy.deepcopy(rule), record_id='CH-CB-FRAUD-v2', corrects=rule['record_id'], learned_at='2026-08-07T00:00:00Z',
+                 reporting_window=dict(rule['reporting_window'], days=180, rule_version='SYN-CB-2'))
+    hold = next(r for r in valid if r['record_id'] == 'D-3-rec')
+    restated = dict(copy.deepcopy(hold), record_id='D-3-rec-v2', corrects=hold['record_id'], learned_at='2026-08-07T00:00:00Z')
+    for extra in ([later], [restated]):
+        assert not check(valid + extra, schema) and not check(extra + valid, schema), ('order or a later correction matters', extra[0]['record_id'])
     expected_rules = {'SCHEMA'} | {f'OR-{n:02d}' for n in range(1, 15)}
     assert rules == expected_rules, ('rules without a failing case', sorted(expected_rules - rules))
     return {'valid_records': len(valid), 'invalid_cases': len(cases), 'rules_exercised': len(rules)}

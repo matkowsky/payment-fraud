@@ -29,11 +29,15 @@ class JointScopeTests(unittest.TestCase):
         self.source.update(event_watermark=cutoff, ingestion_watermark=cutoff)
 
     def test_before_window_and_status(self):
+        # A run cut off before the end of its interval is partial (IR-05). It supports no absence claim (IR-08)
+        # and no negative (XR-01).
         self.q['as_of'] = '2026-02-01T00:00:00Z'
-        self.assert_rules('XR-01')
-        # A status statement relies on the reading itself. The historical query remains admissible.
+        self.assert_rules('IR-05', 'XR-01')  # still recorded as complete
+        self.q['statuses'] = ic.derive_statuses(self.q)
+        self.assert_rules('IR-08', 'XR-01')
+        # A status statement adds no XR-01 run requirement, but an absence claim still needs its runs.
         self.claim.update(outcome_use='status', claim_text='No report had arrived by the reading.')
-        self.assert_rules()
+        self.assert_rules('IR-08')
 
     def test_end_and_snapshot_consistency(self):
         # This retrospective query was issued in August. August coverage cannot certify its June snapshot.
@@ -48,7 +52,9 @@ class JointScopeTests(unittest.TestCase):
         self.q['as_of'] = '2026-06-04T01:00:00+01:00'
         self.assert_rules()
         self.q['as_of'] = '2026-06-03T23:59:59.9999999Z'
-        self.assert_rules('XR-01')
+        self.assert_rules('IR-05', 'XR-01')  # 100 ns short of the interval's end: partial, though recorded as complete
+        self.q['statuses'] = ic.derive_statuses(self.q)
+        self.assert_rules('IR-08', 'XR-01')
 
     def test_each_named_source_needs_its_own_snapshot_coverage(self):
         other = copy.deepcopy(self.q)
@@ -56,7 +62,7 @@ class JointScopeTests(unittest.TestCase):
         other['sources'][0]['source_id'] = 'OTHER'
         self.records.append(other)
         self.claim['query_runs'].append('Q-extra')
-        self.q['as_of'] = '2026-01-15T00:00:00Z'
+        self.q['as_of'] = self.end  # a June cutoff with August watermarks: not a usable snapshot for S-LABEL
         self.assert_rules('XR-01')  # A fresh run on an unnamed source cannot rescue S-LABEL.
         self.claim['sources'].append('OTHER')
         self.assert_rules('XR-01')  # One of two named sources still lacks a usable snapshot.
@@ -91,7 +97,7 @@ class JointScopeTests(unittest.TestCase):
         for field in ('requested_interval', 'evaluated_interval'):
             self.q[field]['to'] = extension['effective_to']
         self.q['as_of'] = self.end
-        self.assert_rules('XR-01')
+        self.assert_rules('IR-05', 'XR-01')  # the cutoff stops short of the extended interval
         self.set_snapshot(extension['effective_to'])
         self.assert_rules()
 
