@@ -1678,11 +1678,11 @@ check records against each other:
   prevent edits.
 \item
   \mbox{OR-02}: a correction or revision references an earlier record of
-  the same type and, for a report, of the same report. A report has one
-  initial record and names one item. A dispute covering several
-  payments, such as one issuer dispute for three recurring charges, is
-  not yet specified, so \mbox{OR-02} rejects it; a partial amount and
-  several reports on one payment are allowed.
+  the same type and, for a report or a channel, of the same report or
+  channel. A report has one initial record and names one item. A dispute
+  covering several payments, such as one issuer dispute for three
+  recurring charges, is not yet specified, so \mbox{OR-02} rejects it; a
+  partial amount and several reports on one payment are allowed.
 \item
   \mbox{OR-03}: every channel, decision and report that a record cites
   exists.
@@ -1693,8 +1693,10 @@ check records against each other:
   \mbox{OR-05}: a won or lost report states whether that result followed
   adjudication.
 \item
-  \mbox{OR-06}: a decision gives one effect per channel. A delay gives
-  its expected clock start, and a change in meaning says what changed.
+  \mbox{OR-06}: a decision has one live record and gives one effect per
+  channel. A delay gives its expected clock start, and a change in
+  meaning says what changed. A closure or delay it records shows in each
+  target's channel state from the decision on.
 \item
   \mbox{OR-07}: a permanent closure cites the decision that caused it,
   and a reopening or extension cites the rule event. A cited decision
@@ -1710,7 +1712,8 @@ check records against each other:
 \item
   \mbox{OR-09}: a link's role fits the decision: a decision on the
   reported item, on an earlier related attempt, or on an account or
-  payout that contains the item.
+  payout that contains the item. Every decision on the reported item
+  made before the report first arrived is linked to it.
 \item
   \mbox{OR-10}: a reading's channel state is computed only from the
   transitions and corrections the system had learned by the read time.
@@ -1727,7 +1730,9 @@ check records against each other:
   ended, the channel was open throughout it, with no gap in its recorded
   state, and query access was full. A matured absence records the rule
   version it matured under and cites any decision that changed the
-  channel's meaning.
+  channel's meaning. The window is that of the one version of the
+  channel record known at the read time; a correction learned later
+  leaves an earlier reading as it was.
 \item
   \mbox{OR-13}: each reported item has exactly one live attribution to
   its accounts, so a measure counts it once.
@@ -1744,10 +1749,14 @@ a hold on the account that received the payment, and a payment that
 draws no report. An earlier account with the same principal name was
 closed; the new account is linked to it as a suspected successor on that
 name alone, and a storefront is linked to the new account by its
-checkout identifier. Its 27 records pass. Each of the 26
+checkout identifier. Its 27 records pass. Each of the 34
 \href{SUPPLEMENT/S4_OUTCOME_RECORDS/conformance_invalid.json}{invalid
 cases} changes that history in one way and must fail exactly one check;
-together they exercise the schema check and all fourteen rules.
+together they exercise the schema check and all fourteen rules. The
+rules compare times exactly, to any number of decimal places, and each
+case gives the same findings with its records in reverse order. The
+rules cannot tell whether a decision on an earlier attempt or on a
+containing account should have been linked to a report.
 \texttt{tools/outcome\_conformance.py} runs the cases using only the
 Python standard library, and \texttt{CHECK\_CANDIDATE.py} also runs it.
 The same tool checks any records file in this format.
@@ -1909,7 +1918,8 @@ Fourteen rules check records against each other:
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \mbox{IR-01}: a record identifier is used once.
+  \mbox{IR-01}: a record identifier is used once, and a claim identifier
+  once within a draft and within a release decision.
 \item
   \mbox{IR-02}: every record a record cites exists and has a type its
   reference allows (the reference table below). A cited query run is a
@@ -1927,19 +1937,20 @@ Fourteen rules check records against each other:
   Section 6.2's source rules, a run is partial when a source was
   sampled, has a known gap in the requested interval, or does not reach
   from its retention horizon to its event watermark across that
-  interval, and truncated when a limit was reached. Three rules are
-  added here: a narrower evaluated scope, access filtering, or a source
-  whose loading has not reached the end of the requested interval (its
-  ingestion watermark) also gives partial. A denied or unavailable
-  source gives that status. A run is complete only when nothing else
-  applies.
+  interval, and truncated when a limit was reached. Four rules are added
+  here: a narrower evaluated scope, access filtering, an as-of cutoff
+  before the end of the requested interval, or a source whose loading
+  has not reached that end (its ingestion watermark) also gives partial.
+  A denied or unavailable source gives that status. A run is complete
+  only when nothing else applies.
 \item
   \mbox{IR-06}: a run returns only records about the entities it
   evaluated, learned by its as-of cutoff, whose event intervals overlap
   the evaluated interval.
 \item
   \mbox{IR-07}: a derived record is learned no earlier than its inputs,
-  and its root observations are exactly its inputs' roots. Only a source
+  and its root observations are exactly its inputs' roots. No record is
+  its own input, directly or through other records. Only a source
   observation, score or decision can be its own root. A source
   observation is not learned before its event began.
 \item
@@ -2082,9 +2093,13 @@ The checker generates a test from this table. In the joint history
 described below, it points each reference at a record of every type the
 table does not allow and at a record that does not exist, and each
 reference that requires a kind of actor at an actor of every other kind.
-All 29 rules run on each history. They reject all 514 histories of the
-first sort, all 74 of the second and all 82 of the third. Named invalid
-cases test the entity and time columns.
+A claim's channel readings are pointed at outcome records of every other
+type. Each history goes to both checkers and \mbox{XR-01}. The
+investigation checker stops at the first stage that reports (the schema
+and \mbox{IR-01}, then \mbox{IR-02}, then the other rules), so a history
+rejected early does not reach its later rules. The checkers reject all
+521 histories of the first sort, all 75 of the second and all 82 of the
+third. Named invalid cases test the entity and time columns.
 
 The
 \href{SUPPLEMENT/S4_INVESTIGATION_RECORDS/conformance_valid.json}{valid
@@ -2092,7 +2107,7 @@ conformance case} builds one synthetic history: an investigation with
 three query runs, a draft with a current-conduct claim and an absence
 claim, a note written while the draft was open, a release by a second
 person, and a later case that reads the released conclusion as context
-and cites a new observation. Its 25 records pass. Each of the 62
+and cites a new observation. Its 25 records pass. Each of the 69
 \href{SUPPLEMENT/S4_INVESTIGATION_RECORDS/conformance_invalid.json}{invalid
 cases} changes that history in one way and fails exactly one check;
 together they exercise the schema and all fourteen rules. Five
@@ -2104,7 +2119,8 @@ source it does not name, a linked note written while the draft was open
 and learned after it closed, and an unlinked note written before the
 draft was open and learned while it was open. Where a case changes a
 draft's claims, the draft is first given its new digest, so that only
-the intended check fails. Run
+the intended check fails. The rules compare times exactly, and each case
+gives the same findings with its records in reverse order. Run
 \href{tools/investigation_conformance.py}{\texttt{tools/\allowbreak investigation\_conformance.py}}
 to repeat the checks.
 
@@ -2156,32 +2172,33 @@ distinguish its two histories. The pairs do not show that the records
 are sufficient or that they improve investigations. The rules do not
 check released-item links on records written after a memory read, or
 whether a returned record bears on a claim. \mbox{IR-05} compares each
-ingestion watermark with the requested interval. \mbox{XR-01} also
-checks the cutoff for negatives. The gateway must supply coverage from
-the queried snapshot; the checker cannot authenticate it. Three further
-gaps need fields the schema lacks. A query run does not record what was
-asked, so the rules cannot tell whether a complete run returned every
-matching record. Release scope is free text, so the rules cannot hold a
-release or a later read to it. A release names a person but carries no
-authenticated approval tied to the draft. A release decision must carry
-a reviewer-findings field, but no record or rule represents quality
-review itself, so a release with no findings passes. No record rule can
-show that the person read the draft, and the schema has no class for a
-fact recorded ahead of its effective date. An observation does not name
-its source, so \mbox{IR-08} counts against an absence claim any such
-record of a named entity in the interval, whatever its source. Runs
-joined to cover an interval may have different cutoffs, and the absence
-then holds only as of the earliest. No rule compares a claim's sentence
-with its structured fields. A record's write time is optional and
-defaults to its learned time. The gateway must record it whenever a
-record becomes available to queries after it was written; the rules
-cannot detect a write time that is missing, so a delayed record without
-one is judged at its learned time. The schema records no session, so
-\mbox{IR-14} treats every agent output open to a person at a given time
-as open in that person's session, whatever case it belongs to.
-Identifiers, dates and versions in the cases are illustrative. The
-schema has no record for a later retraction, early expiry or withdrawal
-(S4.1), so \mbox{IR-13} tests only a release's original expiry.
+ingestion watermark and the cutoff with the requested interval.
+\mbox{XR-01} also requires, for negatives, that no watermark exceed the
+cutoff. The gateway must supply coverage from the queried snapshot; the
+checker cannot authenticate it. Three further gaps need fields the
+schema lacks. A query run does not record what was asked, so the rules
+cannot tell whether a complete run returned every matching record.
+Release scope is free text, so the rules cannot hold a release or a
+later read to it. A release names a person but carries no authenticated
+approval tied to the draft. A release decision must carry a
+reviewer-findings field, but no record or rule represents quality review
+itself, so a release with no findings passes. No record rule can show
+that the person read the draft, and the schema has no class for a fact
+recorded ahead of its effective date. An observation does not name its
+source, so \mbox{IR-08} counts against an absence claim any such record
+of a named entity in the interval, whatever its source. Runs joined to
+cover an interval may have different cutoffs, and the absence then holds
+only as of the earliest. No rule compares a claim's sentence with its
+structured fields. A record's write time is optional and defaults to its
+learned time. The gateway must record it whenever a record becomes
+available to queries after it was written; the rules cannot detect a
+write time that is missing, so a delayed record without one is judged at
+its learned time. The schema records no session, so \mbox{IR-14} treats
+every agent output open to a person at a given time as open in that
+person's session, whatever case it belongs to. Identifiers, dates and
+versions in the cases are illustrative. The schema has no record for a
+later retraction, early expiry or withdrawal (S4.1), so \mbox{IR-13}
+tests only a release's original expiry.
 
 \textbf{Requirements together.} One further rule checks a claim against
 the outcome records of S4.2:
@@ -2195,11 +2212,13 @@ the outcome records of S4.2:
   Every cited reading of the item was made with full access and shows
   that no report had arrived. Whenever a claim reads silence as a
   negative, whatever its claim type, it names at least one source. Every
-  cited reading shows a matured absence. For each listed item and each
-  named source, a cited complete run without scope limits evaluated that
-  item in that source from its clock start through the effective end of
-  the reading's window and returned nothing about it. Separate sources
-  may use separate runs.
+  cited reading shows a matured absence, and none carries a decision or
+  rule event that changed the channel's meaning: a reading that does
+  supports a status, not a negative. For each listed item and each named
+  source, a cited complete run without scope limits evaluated that item
+  in that source from its clock start through the effective end of the
+  reading's window and returned nothing about it. Separate sources may
+  use separate runs.
 \end{itemize}
 
 Each cited reading must concern a listed item. Every occurrence of its
@@ -2207,7 +2226,10 @@ type and local identifier in the outcome file must bind to that item's
 tenant and the draft's environment. Conflicting bindings require
 separate files or distinct identifiers. For a negative the qualifying
 run must share that environment. Its cutoff must reach the effective
-window end, including extensions known at the reading. Each source's
+window end, under the channel version and including the extensions known
+at the reading. \mbox{XR-01} judges each reading by what the system knew
+when it was taken, so a draft that cites an old reading does not see a
+closure, extension or change of meaning learned later. Each source's
 event and ingestion watermarks must reach that end without exceeding the
 cutoff. These conditions apply to each qualifying run. The checks rely
 on trusted scope mappings and gateway attestations; they do not
@@ -2224,7 +2246,7 @@ section. A person releases a claim that card attempt \mbox{PA-3} drew no
 fraud chargeback, which reads the absence as a negative. The claim rests
 on a complete, empty run over the attempt's reporting window and on the
 reading that shows the window matured. Its four records pass, and each
-of six invalid cases fails \mbox{XR-01} alone. The joint fixture
+of seven invalid cases fails \mbox{XR-01} alone. The joint fixture
 supplies explicit synthetic scope for \mbox{PA-3}; unscoped histories
 can pass their separate checks but cannot substantiate this join. Two
 joint payment-history pairs show the need for C1 and C2 when the other
@@ -2266,10 +2288,13 @@ and \mbox{XR-01} reject the stalled read. Another passing case blocks
 the attempt and changes the claim to one that only states that no report
 had arrived by the reading. \mbox{XR-01} accepts it: the statement is
 true of a blocked attempt, and only its use as a negative is barred
-(manuscript Section 6.4). Until 22 November 2026 no claim field told the
-two apart, and \mbox{XR-01} rejected both. Since that date each claim
-also holds its sentence (\texttt{claim\_text}, as the
-\href{SUPPLEMENT/S4_DRAFT_SCHEMA.csv}{draft schema} requires), and a
+(manuscript Section 6.4). A further pair has a full refund change what a
+chargeback on the attempt means, with the reading citing that decision:
+\mbox{XR-01} rejects the claim that reads the absence as a negative and
+accepts the one that states it as a status. Until 22 November 2026 no
+claim field told the two apart, and \mbox{XR-01} rejected both. Since
+that date each claim also holds its sentence (\texttt{claim\_text}, as
+the \href{SUPPLEMENT/S4_DRAFT_SCHEMA.csv}{draft schema} requires), and a
 draft's version identifier is a digest of its claims with their
 sentences, so a release names the sentence the releaser read. The rules
 cannot tell whether a claim relies on an unreported outcome it does not
@@ -2287,6 +2312,33 @@ scope conflicts alongside permitted retrospective and cross-tenant uses.
 The saved rounds predate these changes. Their 46 histories give the same
 rule outcomes under the pre-repair and repaired current checker; this is
 regression checking on known cases, not a new adversarial round.
+
+\textbf{Review of 31 December 2026.} A review the author commissioned
+from OpenAI's Codex, whose exact model version was not verified, built
+histories that showed faults in both checkers. A reading that cited the
+decision that had changed its channel's meaning still supported a
+negative. A history with no link from a report to the decision on its
+own item passed, and so did a decision recorded as closing a channel
+whose state stayed open. A channel correction learned in August changed
+the ruling on a June reading when it stood last in the file and not when
+it stood first. With two claims under one identifier, the check that a
+release does not raise a claim's confidence passed or failed by the
+claims' order. A derived record that listed itself as an input kept a
+root none of its other inputs had. A record 100 nanoseconds past a
+boundary passed where one a microsecond past failed. A release decided
+at the instant of expiry passed. A run cut off before the interval it
+was asked about was recorded as complete and supported an absence claim.
+The rules above and both checkers are changed to reject each of these,
+and the generated reference test now covers a claim's channel readings.
+Each changed rule has a matched invalid case. The change to \mbox{XR-01}
+also has a passing control, and later corrections of a channel and of a
+decision are checked to pass in either file order. Three existing cases
+and seven development tests relied on behavior the repair removes; each
+is changed so that it still isolates the rule it tests. The 46 saved
+histories give the same rule outcomes before and after. Claude wrote the
+repairs and their cases, so these are development checks. No outside
+tester has challenged the repaired checkers; the three rounds below
+tested earlier ones.
 
 \textbf{Adversarial test (10 and 11 November 2026).} Claude wrote under
 supervision both the rules and the invalid conformance cases. To test
@@ -2484,11 +2536,11 @@ checker's code.
 The fault is fixed. The code for \mbox{XR-01} now reads an entity only
 from a returned observation. The generated reference test had run the
 fourteen rules without \mbox{XR-01}, which is why it missed the fault;
-it now runs every history through all 29 rules and adds references that
-name no record. Under the fixed checker the history is rejected by
-\mbox{IR-06} and \mbox{IR-08}, and no other outcome in any round
-changes. The 16 histories are kept as regression tests with the earlier
-rounds'.
+it now sends every history to both checkers and \mbox{XR-01} and adds
+references that name no record. Under the fixed checker the history is
+rejected by \mbox{IR-06} and \mbox{IR-08}, and no other outcome in any
+round changes. The 16 histories are kept as regression tests with the
+earlier rounds'.
 
 This is weak support for the revised rules. Round 2's tester got 10 of
 12 histories past the rules of its day and this tester got one of 13
@@ -2523,11 +2575,12 @@ and memory records. A thousand copies take 0.31 MB compressed and 13.6
 MB in SQLite; repeated text makes the compressed figure a best case. The
 SQLite figure was 9.8 MB before each claim held its sentence: the longer
 of the two drafts, about 1,200 bytes, now exceeds what this table stores
-inline, about 1,000 bytes, and takes an overflow page. On the two-core
-machine of S4.3, checking that an absence claim's runs are complete and
-cover it took a median of 59 microseconds (99th percentile 144), and
-checking that a memory read used a released, unexpired item took 33
-(79). \href{SUPPLEMENT/S4_INVESTIGATION_RECORDS/cost_results.json}{The
+inline, about 1,000 bytes, and takes an overflow page. On a two-core
+x86-64 virtual machine with Python 3.13.18 and SQLite 3.55.0, checking
+that an absence claim's runs are complete and cover it took a median of
+69 microseconds (99th percentile 192), and checking that a memory read
+used a released, unexpired item took 37 (86).
+\href{SUPPLEMENT/S4_INVESTIGATION_RECORDS/cost_results.json}{The
 results} come from one run. Real coverage records list more sources per
 run, and reviewer time is not measured.
 
@@ -3603,18 +3656,19 @@ the evidence then available and, co-primary, the number of correct,
 supported conclusions per case, rated by the same blind raters against
 the closed case's resolution. Because the records can lower the share of
 unsupported conclusions simply by leading investigators to abstain,
-abstentions per case are reported for each arm and stratum. The
-unsupported share is the total unsupported propositions divided by all
-scored propositions in each arm and stratum, not an average of case
-proportions. A case with no propositions contributes zero to both totals
-but remains in per-case supported-conclusion and abstention outcomes. An
-arm with no propositions has an undefined share; a zero comparator share
-makes the relative-reduction target undefined. Neither can establish
-support. The interval for the difference recomputes both pooled shares
-jointly, preserving case pairing and dependence from repeated
-investigators under the actual assignment. The one-third target below
-applies to point estimates; the interval separately tests a reduction
-from zero.
+abstentions per case are reported for each arm and stratum, as are
+unsupported conclusions per case, which enter the failure rule as a
+guard. The unsupported share is the total unsupported propositions
+divided by all scored propositions in each arm and stratum, not an
+average of case proportions. A case with no propositions contributes
+zero to both totals but remains in per-case supported-conclusion and
+abstention outcomes. An arm with no propositions has an undefined share;
+a zero comparator share makes the relative-reduction target undefined.
+Neither can establish support. The interval for the difference
+recomputes both pooled shares jointly, preserving case pairing and
+dependence from repeated investigators under the actual assignment. The
+one-third target below applies to point estimates; the interval
+separately tests a reduction from zero.
 
 \textbf{Failure criteria:} Fails if, in the cases with partial history
 or links learned late, the share falls by less than a third of the level
@@ -3622,7 +3676,12 @@ without the records, or the 95 percent interval on the paired difference
 includes zero. It also fails if, in those cases or in the
 complete-history stratum, the lower 95 percent bound on the difference
 in correct, supported conclusions per case (with the records minus
-without) is at or below minus the non-inferiority margin.
+without) is at or below minus the non-inferiority margin. It also fails
+if, in either group of cases, the lower 95 percent bound on the paired
+difference in unsupported conclusions per case (with the records minus
+without) is above zero. The pooled share can fall while unsupported
+conclusions per case rise, when the records also add supported ones;
+this guard was added after the review of 31 December 2026.
 
 \hypertarget{e2-tests-the-first-requirement-exploratory.}{%
 \paragraph{E2 (tests the first requirement;
@@ -3979,7 +4038,9 @@ failures are reported separately. Report false-exoneration release both
 per all planted false exonerations (primary) and per those reaching
 human review (secondary). No checker survivors makes the human-stage
 rate undefined and the complete gate inconclusive. Size that denominator
-after expected checker attrition. These absolute process criteria do not
+after expected checker attrition. For correct drafts, report the share
+returned or left to expire and the time from draft to release; the
+criteria set no limit on either. These absolute process criteria do not
 identify the incremental benefit of mandatory human release. Report
 errors from the agent's own runs separately from independently written
 errors.
@@ -4386,7 +4447,11 @@ time of a query. The search log says ``data current as of the search;
 results returned'' and gives no coverage. The reports record says
 ``victim reports 0; incident findings 0'' and gives no reporting window.
 The B1 record keeps the link: each dispute stores the payment it
-disputes.
+disputes. The Case B record gives 12 pre-dispute alerts, the
+transactions with an alert resolution and no chargeback; the trace has
+14 alert resolutions, two on chargebacked transactions (S6.2). The
+record does not state that restriction, and its effect on answers was
+not tested.
 
 \begin{table}[tp]
 \textbf{Table S8.2. Second run: counted errors without records, with the
@@ -5221,31 +5286,41 @@ account. Verified links are correct by assumption.
 \textbf{Sweeps (Figure S12.1).}
 \href{tools/replays/sweeps.py}{\texttt{tools/replays/sweeps.py}} varies
 one parameter at a time with the replays' generating processes and
-rules, 500 runs a point, and seeds separate from the runs above
-(\href{SUPPLEMENT/S10_REPLAYS/sweep_results.json}{results}). First Data
-uses the previous period's captures. For eight related accounts at 4
-percent, the account view flags in 5.4 percent of runs at 2,000 captures
-each a period and 98.8 percent at 2,500; the linked view flags in 27.6
-percent at 300, 89.4 percent at 350 and 99.8 percent at 400. At the base
-values the sweep's 89.4 percent compares with 91.6 in the 1,000 runs
-above. At 350 captures each, the linked view flags the eight accounts in
-2.2 percent of runs at a 3 percent report rate, 33.2 percent at 3.5 and
-89.4 percent at 4. It flags the 40 legitimate merchants, at 300 each, in
-0.6 percent at 1.25, 35.0 percent at 1.5 and 98.4 percent at 1.75. For
-one Allied Wallet account at 3.14 percent, the chargeback rule flags in
-2.6 percent of runs at 3,000 payments a month and 96.2 percent at 4,000.
-The fraud-report rule flags in at least 98.8 percent at every volume
-from 25 to 8,000. At an assumed legitimate 0.3 percent, the fraud-report
-rule flags in 38.8 to 54.4 percent of runs from 25 to 185 payments a
-month, 17.2 percent at 500, 2.8 percent at 1,000 and none from 2,000.
-The swept account is steady for eight months; the replay's three linked
-accounts are not. The Allied Wallet sweep also approximates the replay:
-it draws each report's amount afresh from the ticket-size distribution,
-where the replay uses the reported payment's own amount, so a report's
-dollars are not tied to its payment's. A First Data group whose report
-rate equals the threshold flags only by chance: reports arrive over up
-to four periods while the accounts are active for four, so a period's
-expected monitored ratio is 55 to 97 percent of the report rate.
+rules, 500 runs a point, with seeds separate from the replays' main runs
+(\href{SUPPLEMENT/S10_REPLAYS/sweep_results.json}{results}). Every First
+Data point uses the delay comparison's 500 seeds, so the point at 350
+captures and 4 percent is that comparison's base cell, not a second
+sample. First Data uses the previous period's captures. For eight
+related accounts at 4 percent, the account view flags in 5.4 percent of
+runs at 2,000 captures each a period and 98.8 percent at 2,500; the
+linked view flags in 27.6 percent at 300, 89.4 percent at 350 and 99.8
+percent at 400. At the base values the sweep's 89.4 percent compares
+with 91.6 in the 1,000 runs above. At 350 captures each, the linked view
+flags the eight accounts in 2.2 percent of runs at a 3 percent report
+rate, 33.2 percent at 3.5 and 89.4 percent at 4. It flags the 40
+legitimate merchants, at 300 each, in 0.6 percent at 1.25, 35.0 percent
+at 1.5 and 98.4 percent at 1.75. The two groups differ in pooled
+captures, 2,800 and 12,000 a period, as well as in rate. With one report
+rate and delay law for every account, the linked view depends on the
+pooled captures, not on how many accounts hold them: at 2,800 captures
+and 3 percent it flags in 2.2 percent of runs for eight accounts and 3.8
+percent for 40, and at 12,000 and 1.75 percent in 98.4 percent for 40
+accounts and 98.8 percent for eight. The comparison shows the effect of
+pooled volume, not of account count or abuse. For one Allied Wallet
+account at 3.14 percent, the chargeback rule flags in 2.6 percent of
+runs at 3,000 payments a month and 96.2 percent at 4,000. The
+fraud-report rule flags in at least 98.8 percent at every volume from 25
+to 8,000. At an assumed legitimate 0.3 percent, the fraud-report rule
+flags in 38.8 to 54.4 percent of runs from 25 to 185 payments a month,
+17.2 percent at 500, 2.8 percent at 1,000 and none from 2,000. The swept
+account is steady for eight months; the replay's three linked accounts
+are not. The Allied Wallet sweep also approximates the replay: it draws
+each report's amount afresh from the ticket-size distribution, where the
+replay uses the reported payment's own amount, so a report's dollars are
+not tied to its payment's. A First Data group whose report rate equals
+the threshold flags only by chance: reports arrive over up to four
+periods while the accounts are active for four, so a period's expected
+monitored ratio is 55 to 97 percent of the report rate.
 
 \textbf{Limits of the records.} Padding sales with self-funded purchases
 is arithmetic, not simulated: with the assumed fees, holding the
@@ -5258,12 +5333,17 @@ shell companies and dummy websites leave nothing for an outcome record
 to test.
 
 \textbf{Conformance.} The records written for seed 1, 144,574 for First
-Data and 4,240 for Allied Wallet, pass the schema and rules. A refund
+Data and 4,256 for Allied Wallet, pass the schema and rules. A refund
 recorded as also closing the fraud-report channel fails \mbox{OR-08},
-and a shared-attribute link marked verified fails \mbox{OR-14}. Neither
-replay writes a report-to-decision link record, so the replays exercise
-C1's channels, control actions, channel states, attributions and entity
-links, not its links from reports to decisions.
+and a shared-attribute link marked verified fails \mbox{OR-14}. The
+Allied Wallet records hold 16 report-to-decision links, one for each
+refund decided by the time its fraud warning arrived. \mbox{OR-09} has
+required such a link since the review of 31 December 2026 (S4.4); before
+it the replay wrote none, and 16 of its reports would now fail without
+them. First Data's records need no link and hold none. The replays
+therefore exercise C1's channels, control actions, channel states,
+attributions and entity links, and its links from reports to decisions
+in that one form only.
 
 \hypertarget{s10.1-tactics-alleged-in-14-ftc-complaints}{%
 \subsubsection{S10.1 Tactics alleged in 14 FTC
@@ -6510,9 +6590,9 @@ in a single-file SQLite store, and reading one payment's
 fraud-chargeback state and counting its reports took a median of 17
 microseconds. In a separate synthetic test, a query run's coverage
 record took about 900 bytes, and checking an absence claim against its
-runs took a median of 59 microseconds (S4.4). These tests ran on one
-machine and do not estimate a platform's costs. Reviewer time is not
-measured.
+runs took a median of 69 microseconds (S4.4). Each test ran on one
+two-core virtual machine and does not estimate a platform's costs.
+Reviewer time is not measured.
 
 A platform that already logs decisions, payments and disputes can start
 with the records behind Table S12.2: each decision's effect on each
@@ -6542,7 +6622,7 @@ monthly fraud ratios, or at 0.3 percent.
 
 \end{figure}
 
-In the first replay, the account view flags only when each account alone
+In the first replay, the account view flags only when an account alone
 reaches the floor, at about 2,500 captures a period; a view over
 recorded links flags the group from about 350 (Figure S12.1A). The
 linked view also flags legitimate groups, in at least 98 percent of runs
@@ -7049,11 +7129,11 @@ Each of the five tactics the records could expose is alleged in 5 to 12
 of 14 FTC complaints & Count by two model coders and three model
 adjudicators (manuscript Section 8.5; S10.1) & How often the tactics
 occur; that a record would have exposed them; any human coding \\
-One receiver's report describes four of five tactics; three court
-records mark a limit & One model's reading of an appeals opinion, an
-associated draft report and two receivers' reports; those reports are
-not court findings (manuscript Section 8.5; S10.2 to S10.4) & Frequency;
-that a record would have helped \\
+One receiver's report describes four of the five tactics the records
+could expose; three court records mark a limit & One model's reading of
+an appeals opinion, an associated draft report and two receivers'
+reports; those reports are not court findings (manuscript Section 8.5;
+S10.2 to S10.4) & Frequency; that a record would have helped \\
 The signals and responsibilities cover the mechanisms & The author's
 mapping; a model as second rater; an F3 crosswalk (manuscript Section 3;
 S2.2, S3) & Completeness; agreement between human coders \\

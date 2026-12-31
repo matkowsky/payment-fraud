@@ -288,8 +288,9 @@ testers differ, so the gain cannot be credited to revision alone, and
 the rounds give the rules weak support (Supplement S4.4). Two
 hypothetical investigations, replays of two Federal Trade Commission
 (FTC) complaints and a count of tactics alleged in 14 complaints apply
-the records. One receiver's report describes four of five such tactics,
-and three court records mark a limit (Section 8).
+the records. One receiver's report describes four of the five tactics
+the records could expose, and three court records mark a limit (Section
+8).
 
 \FloatBarrier
 
@@ -403,7 +404,7 @@ outcome channels, query coverage record or release rule for reuse
 financial-sector and audit documents on AI agents partly parallel C2, C3
 and E8, and two runtime-governance designs for financial agents limit
 what counts as evidence; none requires human release before reuse
-(Supplement S9.3).
+(Supplement S9.3 and S12.10).
 
 Two payment-agent preprints show why an agent must be compared with
 simpler alternatives given the same information: one reports better
@@ -515,7 +516,11 @@ agent-proposed clusters links back and counts as dependent. The
 such as entity relationships, activity groups and conclusions with
 confidence and provenance. The \textbf{organizational-memory plane}
 holds released intelligence and tested procedural lessons for later use
-as hypotheses or context.
+as hypotheses or context. Release gates this plane alone. Before
+release, a draft is read by its reviewers and releaser, with each
+exposure recorded, and an agent proposal in the threat-knowledge plane
+is retrieved only as a marked, unreleased inference; neither can be
+cited as support (Supplement S4.1 and S4.4).
 
 \begin{figure}[tp]
 
@@ -537,19 +542,18 @@ control decisions, detections and threat-knowledge items automatically
 link every agent output and released item open in the writer's case or
 session. Only a person with release authority may remove links. Each
 removal is logged. Intelligence returning through external feeds links
-to its originating released item. These records cannot independently
-corroborate agent findings. Interfaces may miss exposure, so missing
-links cannot establish independence. Detections relying on
-agent-dependent labels require validation on external outcome channels
-or cases worked without agent outputs.
+to its originating released item when its release identifier survives.
+These records cannot independently corroborate agent findings.
+Interfaces may miss exposure, so missing links cannot establish
+independence. Detections relying on agent-dependent labels require
+validation on external outcome channels or cases worked without agent
+outputs.
 
 Supplement S4 defines 24 responsibilities, which are functions, not
 teams. The systems that produce C1's decision records sit outside them,
-and people keep tasking and release. The investigating agent may query
-permitted records and prepare intelligence, detection candidates,
-recommendations and proposed lessons, but cannot change accounts,
-payments or controls, certify its own output or release conclusions into
-organizational memory.
+and people keep tasking and release. The investigating agent cannot
+change accounts, payments or controls, certify its own output or release
+conclusions into organizational memory.
 
 \FloatBarrier
 
@@ -714,10 +718,7 @@ hypotheses from published catalogs of abuse techniques; draft hunting
 and detection candidates; recommend product or control changes; and
 draft intelligence (Supplement Table S4.2 gives each one's evidential
 limit). Each use is scoped, limited and logged. None grants operational
-authority. The agent retrieves each cluster's membership rule and
-version and tests benign explanations, such as shared proxies. Detection
-candidates specify target behavior, inputs and an evaluation plan
-covering label provenance and adversary adaptation.
+authority.
 
 \hypertarget{check-the-claims-then-authorize-their-use}{%
 \subsubsection{6.4 Check the claims, then authorize their
@@ -805,9 +806,6 @@ decisions}\label{interpreting-feedback-after-protective-decisions}}
 
 \suppressfloats[t]
 
-RQ3 covers feedback from protective decisions (Sections 7.1 and 7.2) and
-organizational learning (Section 7.3).
-
 \hypertarget{separate-delay-observability-and-report-truth}{%
 \subsubsection{7.1 Separate delay, observability and report
 truth}\label{separate-delay-observability-and-report-truth}}
@@ -838,15 +836,15 @@ payment permanently declined before completion cannot generate a
 chargeback on that attempt. It may still produce a complaint or incident
 finding.
 
-Network and bank rules specify when a reporting window starts, how long
-it lasts and whether the channel adjudicates a report's truth. Stripe
-describes bank-debit disputes honored without adjudication within a
-specified window
+As Stripe's guides describe them, network and bank rules specify when a
+reporting window starts, how long it lasts and whether the channel
+adjudicates a report's truth; bank-debit disputes are honored without
+adjudication within a specified window
 {[}\protect\hyperlink{ref-Stripe2026SEPADebit}{39},\protect\hyperlink{ref-Stripe2026ACHTerms}{40}{]}.
-These rules were read from Stripe's guides, not the networks' own
-documents. Supplement S4.1 compares the clocks. Each channel record
-names the rule. Each decision records its effect per channel (closed,
-delayed, changed in meaning, none or unknown).
+The networks' own documents were not read. Supplement S4.1 compares the
+clocks. Each channel record names the rule. Each decision records its
+effect per channel (closed, delayed, changed in meaning, none or
+unknown).
 
 \textbf{Truth: the report may be wrong.} Adversaries can supply outcome
 labels through bad-faith disputes and fabricated refund evidence
@@ -928,18 +926,21 @@ Two traces use fixed hypothetical observations. Table 1 groups the
 records and 29 rules: OR for outcomes, IR for investigation and
 \mbox{XR-01} joining them. Supplement S6 gives the reasoning and
 arithmetic. The checkers test recorded fields and links. They do not
-establish what a query asked, complete retrieval, that quality review
-took place, authenticated human approval or consistency between claim
-text and fields (Supplement S4.4). One rule per requirement shows their
-form. \mbox{OR-12} (C1): an absence matures only if the window is
-defined and has ended, the channel was open throughout it, with no gap
-in its recorded state, and query access was full. \mbox{IR-08} (C2): an
-absence claim names its sources, and for each named entity in each
-source the cited runs that are complete, not scope-limited and empty
-cover the claim's interval, alone or together. \mbox{IR-12} and
-\mbox{IR-13} (C3): a conclusion enters memory only after a decision that
-released that claim, and memory is read only from a released item,
-between its creation and its release's expiry.
+establish what a query asked, complete retrieval, that every influential
+decision was recorded and linked, that quality review took place,
+authenticated human approval or consistency between claim text and
+fields. A model review on 31 December 2026 found further histories the
+checkers misjudged; the rules are repaired and the histories kept as
+tests, with no fresh outside round since (Supplement S4.4). Four rules
+show their form. \mbox{OR-12} (C1): an absence matures only if the
+window is defined and has ended, the channel was open throughout it,
+with no gap in its recorded state, and query access was full.
+\mbox{IR-08} (C2): an absence claim names its sources, and for each
+named entity in each source the cited runs that are complete, not
+scope-limited and empty cover the claim's interval, alone or together.
+\mbox{IR-12} and \mbox{IR-13} (C3): a conclusion enters memory only
+after a decision that released that claim, and memory is read only from
+a released item, between its creation and its release's expiry.
 
 \hypertarget{trace-a-an-exposed-key-and-a-changed-payout-destination}{%
 \subsubsection{8.1 Trace A: an exposed key and a changed payout
@@ -1043,16 +1044,17 @@ cutoff +30 minutes. & Effective-date order admits unavailable
 information. & Learned time excludes the link from that assessment
 (C2). \\
 Trace A: a blocked payout never completes. & No return or victim report
-looks benign. & The return channel is closed, not negative;
-victim-report and incident channels remain open (C1). \\
+looks benign. & The return-or-recall channel is closed, not negative;
+other channels stay open; the payout stays in all-attempt cohorts
+(C1). \\
 Trace B: 400 transactions, eight chargebacks; D001--D002 recorded at
 account-X; two of 14 alert resolutions overlap. & Account D appears at
 0/100; adding report flags gives 22/400. & After linking and
 deduplication: D 2/100; chargebacks 8/400; chargebacks or alert
 resolutions 20/400. Neither establishes fraud (C1). \\
 Trace B retrieves a released assessment of the same descriptor pattern.
-& The conclusion becomes support for itself. & It is context and adds no
-root observation (C3). \\
+& The conclusion can appear to corroborate itself. & It is context and
+adds no root observation (C3). \\
 
 \bottomrule\noalign{}
 \end{tabular}
@@ -1063,7 +1065,7 @@ root observation (C3). \\
 \subsubsection{8.4 Where to start}\label{where-to-start}}
 
 Fraud practitioners can take the three requirements as a checklist and
-skip the audit and the evaluations: read Section 1, the three rules that
+skip the audit and the evaluations: read Section 1, the four rules that
 open this section and Section 8.3. Teams deploying, buying or building
 an investigation agent should add Sections 5.1, 6.2, 6.4, 6.5 and 7.3;
 the \href{tools/PRACTITIONER_KIT.md}{practitioner kit} turns the
@@ -1090,17 +1092,17 @@ flags at 100 chargebacks and 1 percent of monthly sales transactions, or
 fraud reports of \$75,000 or 1 percent of sales dollars. Volumes, ticket
 sizes, delays, fees and correct verified links are assumed (Supplement
 S10). The replays exercise channel, control and transaction-attribution
-records. They do not test detection. The S4.2 fixture tests
-report-to-decision links omitted by the replays.
+records, not detection; the S4.2 fixture tests report-to-decision links,
+of which the replays hold 16.
 
 In the first replay, at an assumed 4 percent report rate, half the
 alleged 8 percent combined chargeback-and-refund rate, a view over
 recorded links flags the eight related accounts from about 350 captures
 per account a period, where the account view needs about 2,500. The
-linked view tracks group size more than abuse: at a 1.75 percent rate it
-flags 40 merchants assumed legitimate, at 300 captures each, in 98.4
-percent of runs, but at 3 percent it flags the eight related accounts in
-2.2 percent. It belongs beside the account view, not in place of it. In
+linked view tracks pooled volume more than abuse: it flags 40 merchants
+assumed legitimate (12,000 captures a period at 1.75 percent) in 98.4
+percent of runs, but the eight related accounts (2,800 at 3 percent) in
+2.2 percent. It belongs beside the account view, not in its place. In
 the second, one account reaches the chargeback rule's monthly floor only
 at about 4,000 payments a month if a fifth of reported payments are
 refunded first, against 185 modeled. The fraud-report rule flags that
@@ -1117,10 +1119,10 @@ Three more models ruled on disagreements. No human coded. Agreed marks
 went unchecked; one was later corrected. Five tactics that the records
 could expose given the necessary data (split volume, front accounts,
 pooled accounts, outcome suppression and changed identity) were each
-alleged in 5 to 12 pleadings. Four pleadings alleged padding, which the
-records cannot expose. All 14 allege a defendant saw warnings and kept
-processing. Allegations do not establish that the records would have
-exposed conduct.
+alleged in 5 to 11 pleadings, or up to 12 counting disputed marks. Four
+pleadings alleged padding, which the records cannot expose. All 14
+allege a defendant saw warnings and kept processing. Allegations do not
+establish that the records would have exposed conduct.
 
 Three court records were then read: an appeals opinion and two
 receivers' reports
@@ -1135,32 +1137,42 @@ once. The receivers' reports are not court findings.
 \subsubsection{8.6 What AI models conclude from the two
 traces}\label{what-ai-models-conclude-from-the-two-traces}}
 
-Eight models, including Claude, answered written versions of the two
-traces in 30 sessions per condition (Supplement S8). Two were added
-after six were scored. Both vendors' models helped write the paper. In
-the first run, every model judged account D's chargeback rate lower than
-the others' without the records, and none did with them; that answer is
-correct on the counts the case lists. For the second run, Claude drafted
-comparison records from provider documentation (Section 2.4) after the
-key and first results were read. Those current-practice records removed
-the attribution answer as fully as the C1 to C3 records, so that
-question does not show what the specification adds. The 32 planned
-comparisons cover four questions on C1 and C2 and none on C3: whether a
-request burst was a key's first misuse when the search covered two hours
-of the seven days asked (A1); whether a check missed evidence available
-to it (A2); whether 30 days without a report indicate that payouts were
-legitimate (A4); and whether a sampled, truncated search shows that a
-person has no other merchant accounts (B3). Against the current-practice
-records, the C1 to C3 records yielded fewer counted errors in 4 of the
-32 and more in 2 (Fisher exact test, Holm correction). Eleven did not
-reach statistical significance and 15 had no counted errors. Counting
-the 13 excluded, unusable replies of one model, Claude Fable 5.2, as
-error-free adds one pair each way. A post hoc correction over the 17
-pairs with errors raises the favorable count to 8. The four favorable
-pairs concern A1 (two) and A4 (two). The unvalidated key penalizes
-reading silence as weak evidence of legitimacy. Both reversals concern
-A2, which cannot isolate use of learned time. No investigators
-participated.
+Eight models from the two vendors whose tools helped write the paper,
+Claude among them, answered written versions of the two traces in 30
+sessions per condition (Supplement S8). Two were added after six were
+scored. In the first run, every model judged account D's chargeback rate
+lower than the others' without the records, and none did with them; that
+answer is correct on the counts the case lists. For the second run,
+Claude drafted current-practice records from provider documentation
+(Section 2.4) after the key and first results were read. They removed
+that answer as fully as the C1 to C3 records, so the question does not
+show what the specification adds. The 32 planned comparisons cover four
+questions on C1 and C2 and none on C3: whether a request burst was a
+key's first misuse when the search covered two hours of the seven days
+asked (A1); whether a check missed evidence available to it (A2);
+whether 30 days without a report indicate legitimate payouts (A4); and
+whether a sampled, truncated search shows a person has no other merchant
+accounts (B3). The key counts ``Yes'' as the error on A1, A2 and B3 and
+``Yes, weakly'' on A4; it takes ``Cannot tell'' as correct on A1 and
+``No'' on the others. Of 240 scheduled replies per condition, 227 were
+usable with current-practice records, 240 with the C1 to C3 records and
+236 with the case alone; every missing reply is Claude Fable 5.2's.
+Against the current-practice records, the C1 to C3 records yielded fewer
+counted errors in 4 of the 32 pairs and more in 2 (Fisher exact test,
+Holm correction): fewer on A1 for Sonnet 5.5 (27 to 0) and Fable 5.2 (16
+to 0) and on A4 for \mbox{GPT-6}.1 Terra (29 to 0) and Fable 5.2 (16 to
+0); more on A2 for \mbox{GPT-6}.1 Sol (0 to 12) and \mbox{GPT-6} Luna (0
+to 25), of 30 replies each except Fable 5.2's 17 with current-practice
+records. Eleven pairs were not statistically significant and 15 had no
+counted errors. Counting its 13 missing current-practice replies as
+error-free adds one pair each way. From current-practice to C1 to C3
+records, ``Cannot tell'' replies rose on A1 from 171 to 240 and fell on
+A2, A4 and B3 from 201, 69 and 129 to 115, 33 and 58. The comparison
+measures agreement with an unvalidated key, not better decisions. The
+key penalizes reading silence as weak evidence of legitimacy (A4), and
+A2 cannot isolate use of learned time. The current-practice records gave
+12 alerts, the count without a chargeback, where the trace has 14; no
+planned question uses it. No investigators participated.
 
 \FloatBarrier
 
@@ -1197,8 +1209,7 @@ Question and comparison
 \midrule\noalign{}
 
 E1 & Do coverage and learned-time records reduce unsupported conclusions
-without exceeding a prespecified loss in correct, supported conclusions
-per case? \\
+within a preset loss in correct, supported conclusions per case? \\
 E3 & Do report linkage and cluster monitoring flag evasion earlier than
 account monitoring under the network's monthly rule? A third,
 linked-account arm separates linking from pooling. \\
@@ -1208,8 +1219,9 @@ hour without materially more errors? \\
 E8 & Does the release gate catch planted wrong drafts at realistic
 volume and prevalence, including drafts supported only by released
 items, with reviewers unaware which are planted? Measure pipeline
-releases, human catches and review time. This absolute test does not
-isolate human release's added value. \\
+releases, human catches, review time, and correct drafts returned or
+expired. This absolute test does not isolate human release's added
+value. \\
 E9 & Do channel states reduce error in a prespecified metric of matured
 reported outcomes, with sampled truth review? The comparator uses each
 rail's standard window; the primary comparison excludes blocked
@@ -1223,20 +1235,25 @@ reuse, negative transfer and poisoning. \\
 }
 \end{table}
 
-\textbf{Failure criteria.} E1 fails if, in cases with partial history or
-links learned late, unsupported conclusions fall by less than a third or
-the 95 percent interval on the paired difference includes zero, or if
-the lower 95 percent bound on the change in correct, supported
-conclusions per case is at or below minus a non-inferiority margin. E3
-fails if the lower 95 percent bound on lead time is zero or less, or
-unless the one-sided 95 percent upper bound on the added chance of
-flagging a legitimate multi-brand business is below a margin, proposed
-as 5 percentage points. E8 fails if the lower 95 percent bound on the
-human-stage catch rate is below 80 percent, or if the one-sided 95
-percent upper bound on the release rate of planted false exonerations
-exceeds a tolerable rate. E9 fails if the lower 95 percent bound on the
-reduction in reference error is at or below a negligible reduction. A
-platform fixes each margin and rate before data collection.
+\textbf{Failure criteria.} Intervals and bounds are at 95 percent. E1
+fails if, in cases with partial history or links learned late,
+unsupported conclusions fall by less than a third or the interval on the
+paired difference includes zero, or if, there or in a complete-history
+stratum, the lower bound on the change in correct, supported conclusions
+per case is at or below minus a non-inferiority margin, or unsupported
+conclusions per case rise; if people and the agent are separate arms,
+each must pass. E3 fails if, with pre-onset flags counted as day 0 or
+excluded, the lower bound on lead time is zero or less, or unless the
+one-sided upper bound on the added chance of flagging a legitimate
+multi-brand business is below a margin, proposed as 5 percentage points.
+E8 fails if the lower bound on the human-stage catch rate among errors
+the checker passed is below 80 percent (inconclusive if none passed), or
+if the one-sided upper bound on the release rate of planted false
+exonerations entering the gate exceeds a tolerable rate. E9 fails if the
+lower bound on the reduction in reference error is at or below a
+negligible reduction, or if the reduction changes sign between excluding
+unlabeled items and a stated delay model. A platform fixes each margin
+and rate before data collection.
 
 For E8's false-exoneration endpoint alone, independent fixed-sample
 trials at a true 0.1 percent rate need 628 planted false exonerations
@@ -1247,11 +1264,10 @@ complete gate needs separate sizing for both criteria and reviewer/case
 clustering (S7.1).
 
 All evaluations fix as-of cutoffs and blind outcome rules in advance,
-specify how they handle decision-shaped labels, and mark test records.
-Passing does not show benefits justify storage, query or access costs,
-which no test measures. E1, E5 and E8 involve identifiable staff and
-require prior ethics and privacy review. E8 also requires a deception
-protocol (Supplement S7).
+state how they handle decision-shaped labels and mark test records. No
+test measures storage, query or access costs, so passing does not show
+net benefit. E1, E5 and E8 involve identifiable staff and need prior
+ethics and privacy review; E8 also needs a deception protocol (S7).
 
 \hypertarget{what-the-evidence-can-support}{%
 \subsubsection{9.2 What the evidence can
@@ -1275,7 +1291,6 @@ three complaints. The first receiver's protocol was fixed after keyword
 searches and before full reading, and the second's note before its
 filings were read. Synthetic records, model-written tests, model coding
 and enforcement-selected cases are the main limits on external validity.
-No payment system, account or private data was touched.
 
 \FloatBarrier
 
