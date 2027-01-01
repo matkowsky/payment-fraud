@@ -1,0 +1,49 @@
+pair,condition,requirement,field,in_the_other_history,rejected_by,passes_with_claim_withdrawn,alike_under_summary_design,alike_under_practice_design
+NP-01,N2,C1,"record: ItemAttribution, LabelEvent, LabelEventDecisionLink",A fraud chargeback on the attempt was learned on 10 May.,XR-01,yes,no,no
+NP-02,N3,C1,ChannelStatusReading.query_access,The reading had only partial access to the reports.,XR-01,yes,no,yes
+NP-03,N4,C1,OutcomeChannel.reporting_window.days,"The channel's rule gives 180 days, so the window ran to 3 August.",XR-01,yes,no,yes
+NP-04,N4,C1,OutcomeChannel.reporting_window.status,The platform does not know the channel's reporting window.,XR-01,yes,no,yes
+NP-05,N4,C1,ChannelStatusReading.clock_start.value,"The clock started on 1 March, so the window ran to 29 June.",XR-01,yes,no,yes
+NP-06,N4,C1,ChannelStatusReading.clock_start.status,The clock start is known only to within six days.,XR-01,yes,no,yes
+NP-07,N4,C1,ChannelStatusReading.read_time,"The channel was read on 20 May, before the window ended.",XR-01,yes,no,yes
+NP-08,N4,C1,record: ChannelStateTransition,A rule event reopened the window on 10 June with no end date.,XR-01,yes,no,yes
+NP-09,N5,C1,ChannelStateTransition.state,The channel was never opened for this attempt.,XR-01,yes,no,yes
+NP-10,N5,C1,ChannelStateTransition.effective_from,The channel's state is unrecorded from 4 February to 1 March.,XR-01,yes,no,yes
+NP-11,N5,C1,ChannelStateTransition.learned_at,"The platform learned the channel's state only on 1 September, after the draft.",XR-01,yes,no,yes
+NP-12,N6,C1,ControlAction.channel_effects.effect,The platform did not record what its decision on the attempt did to this channel.,XR-01,yes,yes,yes
+NP-13,N6,C1,record: ControlAction,A full refund on 5 February changed what a chargeback on the attempt means.,XR-01,yes,yes,no
+NP-14,N6,C1,ControlAction.decision_kind,"The platform blocked the attempt, so its clock never started and no chargeback could arrive.",XR-01,yes,no,no
+NP-15,N7,C1,record: ChannelStateTransition,A rule event extended the window to 12 June; the run stops on 4 June.,XR-01,yes,yes,yes
+NP-16,N7,C2,DraftOutput.claims.sources,"The claim also names a second report feed, which no run searched.","IR-08, XR-01",yes,yes,yes
+NP-17,N7,C2,QueryRun.sources.source_id,"The run searched the payments table, not the report feed.","IR-08, XR-01",yes,yes,no
+NP-18,N7,C2,QueryRun.sources.access,The gateway denied access to the report feed.,"IR-08, XR-01",yes,no,yes
+NP-19,N7,C2,QueryRun.sources.event_watermark,The feed's events reached only 20 May.,"IR-08, XR-01",yes,no,yes
+NP-20,N7,C2,QueryRun.sources.ingestion_watermark,The feed was loaded only to 20 May.,"IR-08, XR-01",yes,no,yes
+NP-21,N7,C2,QueryRun.sources.retention_horizon,The feed kept nothing from before 1 March.,"IR-08, XR-01",yes,no,yes
+NP-22,N7,C2,QueryRun.sources.known_gaps,The feed has a recorded gap from 1 to 3 April.,"IR-08, XR-01",yes,no,yes
+NP-23,N7,C2,QueryRun.sources.sampled,The run read a sample of the feed.,"IR-08, XR-01",yes,no,yes
+NP-24,N7,C2,QueryRun.access_filter_removed_rows,An access filter removed rows from the result.,"IR-08, XR-01",yes,no,yes
+NP-25,N7,C2,QueryRun.limits_reached,The run stopped at its row limit.,"IR-08, XR-01",yes,no,yes
+NP-26,N7,C2,QueryRun.scope_limited,The task's scope hid part of the feed from the run.,"IR-08, XR-01",yes,yes,yes
+NP-27,N7,C2,QueryRun.evaluated_interval.to,The run evaluated the feed only to 15 May.,"IR-08, XR-01",yes,no,yes
+NP-28,N7,C2,QueryRun.evaluated_interval.from,The run evaluated the feed only from 1 March.,"IR-08, XR-01",yes,no,yes
+NP-29,N7,C2,QueryRun.evaluated_entities.tenant; QueryRun.evaluated_entities.namespace; QueryRun.evaluated_entities.id,The run evaluated no record of the attempt.,"IR-08, XR-01",yes,no,yes
+NP-30,N7,C2,QueryRun.as_of,The run saw only what the platform had learned by 20 May.,"IR-08, XR-01",yes,no,no
+NP-31,N7,C2,QueryRun.returned,The run returned a record about the attempt.,"IR-08, XR-01",yes,no,no
+NP-32,N8,C2,QueryRun.recorded_by,The agent recorded its own coverage.,IR-03,no: IR-03,yes,yes
+NP-33,N8,C2,QueryRun.requested_by,The gateway itself requested the run it recorded.,IR-03,no: IR-03,yes,no
+NP-34,N9,C2,QueryRun.environment,The run was made in another environment.,XR-01,yes,yes,yes
+NP-35,N9,C1,ChannelStatusReading.item.scope.environment,The reading is of an attempt with the same identifier in another environment.,XR-01,yes,yes,yes
+NP-36,N9,C2,DraftOutput.environment,The draft concerns another environment.,XR-01,yes,yes,yes
+NP-37,N1,C2,DraftOutput.created_at,"The draft was written on 10 June, before the reading it cites.","IR-09, XR-01",yes,yes,no
+NP-38,N1,C2,QueryRun.issued_at,The run was made a day after the draft was written.,IR-09,yes,yes,no
+NP-39,N10,C3,"record: ReleaseDecision, ReleasedItem",No person released the claim.,no released item,yes,no,yes
+NP-40,N10,C3,ReleaseDecision.decided_by,The agent released its own draft.,IR-11,yes,yes,yes
+NP-41,N10,C3,Actor.kind,"The releaser is a model, not a person.",IR-11,yes,yes,no
+NP-42,N10,C3,ReleaseDecision.version_hash,The person released another version of the draft.,IR-11,yes,yes,yes
+NP-43,N10,C3,DraftOutput.expires_at,The draft expired nine hours before the release.,IR-11,yes,yes,yes
+NP-44,N10,C3,ReleaseDecision.claims.claim_id,The person released the draft without this claim.,IR-12,yes,yes,yes
+NP-45,N10,C3,ReleaseDecision.decision,The person returned the draft.,IR-12,yes,no,yes
+NP-46,N10,C3,ReleaseDecision.claims.confidence,The release raised the claim's confidence from moderate to high.,IR-11,yes,yes,yes
+NP-47,N10,C3,ReleaseDecision.decided_at,The release is dated a day before the draft was written.,IR-11,yes,yes,yes
+NP-48,N10,C3,ReleasedItem.created_at,The conclusion was stored an hour before the release decision.,IR-12,yes,yes,yes

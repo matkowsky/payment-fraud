@@ -282,8 +282,8 @@ for path in [B / MS, B / 'SUPPLEMENT.md', B / 'README.md', B / 'REPRODUCE.md', B
 sys.path.insert(0, str(B / 'tools'))
 from outcome_conformance import run_conformance
 outcome = run_conformance()
-assert outcome == {'valid_records': 27, 'invalid_cases': 34, 'rules_exercised': 15}, outcome
-assert 'Its 27 records pass. Each of the 34 [invalid cases]' in sbody
+assert outcome == {'valid_records': 27, 'invalid_cases': 35, 'rules_exercised': 15}, outcome
+assert 'Its 27 records pass. Each of the 35 [invalid cases]' in sbody
 # Funding example (Supplement S4.2): the worked arithmetic matches the sentences that state it.
 loss = 100
 cust_a, firm_a = loss - 30 - 50, 50             # A: $30 recovered to the customer, $50 credit funded by the firm
@@ -307,11 +307,41 @@ for line in ('A customer loses $100. In history A, $30 is recovered to the custo
 from investigation_conformance import run_conformance as run_investigation
 investigation = run_investigation()
 assert investigation == {'valid_records': 25, 'invalid_cases': 69, 'rules_exercised': 15, 'necessity_pairs': 4,
-                         'joint_records': 4, 'joint_cases': 7, 'joint_pairs': 2, 'accept_cases': 7,
+                         'joint_records': 4, 'joint_cases': 11, 'joint_pairs': 2, 'accept_cases': 8,
                          'wrong_type_references': 521, 'missing_references': 75, 'wrong_kind_references': 82}, investigation
-assert 'Its four records pass, and each of seven invalid cases fails XR-01 alone.' in sbody and '29 cross-record rules' in body
+assert 'Its four records pass, and each of eleven invalid cases fails XR-01 alone.' in sbody and '29 cross-record rules' in body
 assert 'Its 25 records pass. Each of the 69' in sbody and 'Five [further cases]' in sbody and 'Another passing case' in sbody
 assert 'A further pair has a full refund change what a chargeback on the attempt means' in sbody   # the seventh passing case
+assert 'A matched passing case gives the run the longer window, and the negative stands.' in sbody   # the eighth
+# The released negative (manuscript Section 8.6; Supplement S4.4): the statement written without the rules, the 48 pairs,
+# the class of every field of the base history, the two smaller designs and the search over 10,000 generated histories.
+from negative_property import run as run_negative
+negative = run_negative(10000)
+assert negative == {'base_records': 13, 'fields': 141, 'pairs': 48,
+                    'pairs_by_condition': {'N2': 1, 'N3': 1, 'N4': 6, 'N5': 3, 'N6': 3, 'N7': 17, 'N8': 2, 'N9': 3, 'N1': 2, 'N10': 10},
+                    'census': {'has a pair': 45, 'derived by a rule': 6, 'identifier or reference': 45,
+                               'read, no single change breaks a condition': 24, 'not read by any rule': 21},
+                    'pairs_alike_under_summary_design': 21, 'pairs_alike_under_practice_design': 38,
+                    'search': {'generated': 10000, 'accepted': 861, 'rejected_breaking_a_condition': 8866,
+                               'rejected_meeting_all_ten': 273, 'accepted_breaking_a_condition': 0}}, negative
+for text in ('They hold 141 fields.', 'holds 48 pairs', 'The pairs cover 45 of the 141 fields. Of the other 96, the rules derive 6, and 45 are identifiers, references and scopes. A rule reads 24 more',
+             'No rule reads the last 21 when this history is checked', 'It stores 21 of the 48 pairs alike. For the other 27', 'It stores 38 of the 48 pairs alike. The ten it tells apart',
+             'The checkers accept 861, and all 861 meet the ten conditions. They reject 8,866 that break a condition and 273 that meet all ten',
+             'Sixteen pairs change outcome records (C1), 22 the query run or the draft (C2) and ten the release (C3).'):
+    assert text in sbody, text
+# The same counts as manuscript Section 8.6 states them.
+pair_counts = [negative['pairs_by_condition'][f'N{k}'] for k in range(1, 11)]
+assert 'N1 to N10 have ' + ', '.join(map(str, pair_counts[:-1])) + f' and {pair_counts[-1]} pairs.' in body
+for text in ('The example of Section 1 rests on 13 records with 141 fields. Each of 48 pairs',
+             'The pairs cover 45 fields. Of the other 96, the rules derive 6, 45 identify or refer, 24 are read but have no such pair and 21 are unread.',
+             'stores 21 of the 48 pairs alike', 'read generously, store 38 alike', 'generates 10,000 histories by random changes to the example',
+             'The checkers accept 861, each of which meets all ten, and reject 273 that meet all ten',
+             'gives a detection a precision of 0.240, where leaving them unlabeled gives 0.300'):
+    assert text in body, text
+assert 'accepted 209 of these histories that break a condition' in body and 'include 209 that those checkers accepted while a condition failed' in sbody
+assert '$q_0=240/1000=0.240$' in sbody and '$q_1=240/800=0.300$' in sbody   # the worked example Section 8.6 cites
+negative_rows = {r.split('|')[1].strip().split(':')[0]: int(r.split('|')[2]) for r in sbody.split('The table counts the 48 pairs')[1].split('The pairs cover 45')[0].splitlines() if r.startswith('| N')}
+assert negative_rows == negative['pairs_by_condition'], negative_rows
 # The reference table of S4.4 and the generated test built from it.
 assert 'The checkers reject all 521 histories of the first sort, all 75 of the second and all 82 of the third.' in sbody
 from investigation_conformance import REFERENCES
@@ -350,6 +380,20 @@ import hashlib
 packet3 = (B / 'tools/adversarial_cases/PACKET_ROUND3.md').read_bytes()
 plan3 = (B / 'tools/adversarial_cases/round3/PLAN.md').read_text(encoding='utf-8')
 assert hashlib.sha256(packet3).hexdigest() in plan3 and f'{len(packet3):,} bytes' in plan3
+# Round 4 is planned and not yet run. Its plan names the packet by its digest and the frozen files by their git blob hashes.
+# The packet the builder writes from the current files must be the packet the plan names, so the statement, the rules'
+# text, the pairs and the histories stay as they are until the round is closed.
+from build_packet import packet4
+plan4 = (B / 'tools/adversarial_cases/round4/PLAN.md').read_text(encoding='utf-8')
+packet4_file = (B / 'tools/adversarial_cases/PACKET_ROUND4.md').read_bytes()
+assert packet4().encode('utf-8') == packet4_file, 'PACKET_ROUND4.md is not what build_packet.py 4 writes from the current files'
+assert hashlib.sha256(packet4_file).hexdigest() in plan4 and f'{len(packet4_file):,} bytes' in plan4
+frozen4 = re.findall(r'^  - `([^`]+)`: `([0-9a-f]{40})`$', plan4, re.M)
+assert len(frozen4) == 10, len(frozen4)
+for path4, blob4 in frozen4:
+    data4 = (B / path4).read_bytes()
+    assert hashlib.sha1(b'blob %d\0' % len(data4) + data4).hexdigest() == blob4, ('frozen for round 4', path4)
+assert 'no outside tester has yet tried to break them' in body and 'No outside tester has tried to break the statement or the changed rules.' in sbody
 # Round 3 (Supplement S4.4) is closed. What the frozen checkers did is in round3/RESULTS.md, a saved record; the run
 # record names each saved file by its digest. The plan's freeze ended with the author's confirmation of the rulings.
 R3 = B / 'tools/adversarial_cases/round3'

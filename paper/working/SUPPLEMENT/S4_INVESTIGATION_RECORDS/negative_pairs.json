@@ -1,0 +1,1471 @@
+{
+ "description": "Pairs of histories for the released-negative property (manuscript Section 8.6). Each pair is the base history, thirteen records of the joint case, and one that differs only in the named fields and in fields the rules derive from them. tools/negative_property.py applies each patch, recomputes the derived fields and checks the pair.",
+ "census": {
+  "identifier_or_reference": [
+   "Actor.record_id",
+   "Actor.record_type",
+   "ChannelStateTransition.channel_id",
+   "ChannelStateTransition.item.item_id",
+   "ChannelStateTransition.item.item_type",
+   "ChannelStateTransition.item.scope.environment",
+   "ChannelStateTransition.item.scope.tenant",
+   "ChannelStateTransition.record_id",
+   "ChannelStateTransition.record_type",
+   "ChannelStatusReading.channel_id",
+   "ChannelStatusReading.item.item_id",
+   "ChannelStatusReading.item.item_type",
+   "ChannelStatusReading.item.scope.tenant",
+   "ChannelStatusReading.record_id",
+   "ChannelStatusReading.record_type",
+   "ControlAction.channel_effects.channel_id",
+   "ControlAction.decision_id",
+   "ControlAction.record_id",
+   "ControlAction.record_type",
+   "ControlAction.targets.item_id",
+   "ControlAction.targets.item_type",
+   "ControlAction.targets.scope.environment",
+   "ControlAction.targets.scope.tenant",
+   "DraftOutput.agent",
+   "DraftOutput.claims.claim_id",
+   "DraftOutput.claims.outcome_items.id",
+   "DraftOutput.claims.outcome_items.namespace",
+   "DraftOutput.claims.outcome_items.tenant",
+   "DraftOutput.claims.outcome_readings",
+   "DraftOutput.claims.query_runs",
+   "DraftOutput.record_id",
+   "DraftOutput.record_type",
+   "OutcomeChannel.channel_id",
+   "OutcomeChannel.record_id",
+   "OutcomeChannel.record_type",
+   "QueryRun.record_id",
+   "QueryRun.record_type",
+   "ReleaseDecision.draft_id",
+   "ReleaseDecision.record_id",
+   "ReleaseDecision.record_type",
+   "ReleasedItem.claim_id",
+   "ReleasedItem.draft_id",
+   "ReleasedItem.record_id",
+   "ReleasedItem.record_type",
+   "ReleasedItem.release_id"
+  ],
+  "read_no_pair": {
+   "ChannelStateTransition.cause.kind": "OR-07 ties a state to its cause; it changes in the blocked-attempt pair",
+   "ControlAction.decided_at": "matters only when the decision has an effect on the channel, as in the pairs that add or change one",
+   "ControlAction.learned_at": "matters only when the decision has an effect on the channel, as in the pairs that add or change one",
+   "DraftOutput.claims.claim_text": "covered by the version digest; no rule reads the sentence",
+   "DraftOutput.claims.claim_type": "IR-08 applies to an absence claim; XR-01 applies whatever the type",
+   "DraftOutput.claims.confidence": "the release may not raise it; the pair is on the release's copy",
+   "DraftOutput.claims.context": "IR-09 and IR-13 check cited context; this claim cites none",
+   "DraftOutput.claims.contradicting": "IR-08 and IR-09 check records listed against the claim; this claim lists none",
+   "DraftOutput.claims.supporting": "IR-08 and IR-09 check cited support; an absence claim cites none",
+   "DraftOutput.claims.distinct_roots": "IR-09 counts root observations; this claim has none",
+   "DraftOutput.claims.material": "IR-09 asks support of a material presence claim; this is an absence claim",
+   "DraftOutput.claims.entities.tenant": "IR-08 uses the claim's entities; XR-01 uses the listed items",
+   "DraftOutput.claims.entities.namespace": "IR-08 uses the claim's entities; XR-01 uses the listed items",
+   "DraftOutput.claims.entities.id": "IR-08 uses the claim's entities; XR-01 uses the listed items",
+   "DraftOutput.claims.interval.from": "IR-08 uses the claim's interval; XR-01 uses the reading's window",
+   "DraftOutput.claims.interval.to": "IR-08 uses the claim's interval; XR-01 uses the reading's window",
+   "DraftOutput.claims.outcome_use": "it states the decision itself: a negative or a status",
+   "OutcomeChannel.learned_at": "a reading needs one channel version known when it is taken (OR-12), so a later time invalidates the reading, not only the claim",
+   "OutcomeChannel.reporting_window.rule_version": "names the rule; the reading's copy follows it (OR-12)",
+   "QueryRun.requested_entities.tenant": "IR-04 and IR-05 compare the evaluated scope with the request; a wider request makes the run partial, which the rules reject although the window is covered",
+   "QueryRun.requested_entities.namespace": "IR-04 and IR-05 compare the evaluated scope with the request; a wider request makes the run partial, which the rules reject although the window is covered",
+   "QueryRun.requested_entities.id": "IR-04 and IR-05 compare the evaluated scope with the request; a wider request makes the run partial, which the rules reject although the window is covered",
+   "QueryRun.requested_interval.from": "IR-04 and IR-05 compare the evaluated scope with the request; a wider request makes the run partial, which the rules reject although the window is covered",
+   "QueryRun.requested_interval.to": "IR-04 and IR-05 compare the evaluated scope with the request; a wider request makes the run partial, which the rules reject although the window is covered"
+  },
+  "not_read": [
+   "ChannelStateTransition.cause.rule_version",
+   "ChannelStateTransition.cause.source",
+   "ChannelStateTransition.clock_start.status",
+   "ChannelStateTransition.clock_start.value",
+   "ControlAction.authority",
+   "ControlAction.rule_or_model_version",
+   "DraftOutput.case_id",
+   "DraftOutput.current_period.from",
+   "DraftOutput.current_period.to",
+   "OutcomeChannel.adjudicates_truth",
+   "OutcomeChannel.clock_start_event",
+   "OutcomeChannel.name",
+   "OutcomeChannel.rail",
+   "OutcomeChannel.reporting_window.source",
+   "OutcomeChannel.window_depends_on",
+   "QueryRun.case_id",
+   "QueryRun.sources.schema_version",
+   "ReleaseDecision.expires_at",
+   "ReleaseDecision.reviewer_findings",
+   "ReleaseDecision.scope",
+   "ReleasedItem.usable_as"
+  ]
+ },
+ "pairs": [
+  {
+   "pair_id": "NP-01",
+   "condition": "N2",
+   "requirement": "C1",
+   "fields": [],
+   "other_history": "A fraud chargeback on the attempt was learned on 10 May.",
+   "adds": [
+    "ItemAttribution",
+    "LabelEvent",
+    "LabelEventDecisionLink"
+   ],
+   "rules": [
+    "XR-01"
+   ],
+   "outcome": {
+    "add_records": [
+     {
+      "record_type": "LabelEvent",
+      "record_id": "LE-9",
+      "report_id": "R-9",
+      "revision_kind": "initial",
+      "report_type": "dispute",
+      "source": "issuer through the card network (synthetic)",
+      "reason": "fraud",
+      "channel_id": "CH-CB-FRAUD",
+      "item": {
+       "item_type": "payment_attempt",
+       "item_id": "PA-3",
+       "scope": {
+        "tenant": "T1",
+        "environment": "synthetic"
+       }
+      },
+      "attribution": {
+       "basis": "network transaction identifier",
+       "verified": true
+      },
+      "amount": {
+       "status": "known",
+       "value_minor": 4999,
+       "currency": "USD"
+      },
+      "occurred_at": {
+       "status": "exact",
+       "value": "2026-02-03T09:00:00Z"
+      },
+      "reported_at": {
+       "status": "exact",
+       "value": "2026-05-09T12:00:00Z"
+      },
+      "arrived_at": "2026-05-10T08:00:00Z",
+      "learned_at": "2026-05-10T08:05:00Z",
+      "status": "filed",
+      "adjudicated": "not_applicable",
+      "truth_assessment_ids": []
+     },
+     {
+      "record_type": "LabelEventDecisionLink",
+      "record_id": "K-9",
+      "report_id": "R-9",
+      "decision_id": "D-4",
+      "role": "decision_on_reported_item",
+      "basis": "same payment attempt",
+      "verified": true,
+      "learned_at": "2026-05-10T08:05:00Z"
+     },
+     {
+      "record_type": "ItemAttribution",
+      "record_id": "IA-3",
+      "item": {
+       "item_type": "payment_attempt",
+       "item_id": "PA-3",
+       "scope": {
+        "tenant": "T1",
+        "environment": "synthetic"
+       }
+      },
+      "merchant_account": "ACC-1",
+      "platform_account": "PLAT-1",
+      "acquirer": {
+       "status": "known",
+       "value": "AQ-1"
+      },
+      "descriptor_static": {
+       "status": "known",
+       "value": "SYNSHOP"
+      },
+      "basis": "platform ledger",
+      "verified": true,
+      "effective_from": "2026-02-03T09:00:01Z",
+      "learned_at": "2026-02-03T09:00:01Z"
+     }
+    ]
+   }
+  },
+  {
+   "pair_id": "NP-02",
+   "condition": "N3",
+   "requirement": "C1",
+   "fields": [
+    "ChannelStatusReading.query_access"
+   ],
+   "other_history": "The reading had only partial access to the reports.",
+   "rules": [
+    "XR-01"
+   ],
+   "outcome": {
+    "set_fields": {
+     "RD-3": {
+      "query_access": "partial"
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-03",
+   "condition": "N4",
+   "requirement": "C1",
+   "fields": [
+    "OutcomeChannel.reporting_window.days"
+   ],
+   "other_history": "The channel's rule gives 180 days, so the window ran to 3 August.",
+   "rules": [
+    "XR-01"
+   ],
+   "outcome": {
+    "set_fields": {
+     "CH-CB-FRAUD-v1": {
+      "reporting_window": {
+       "status": "defined",
+       "days": 180,
+       "source": "illustrative network rule (synthetic)",
+       "rule_version": "SYN-CB-1"
+      }
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-04",
+   "condition": "N4",
+   "requirement": "C1",
+   "fields": [
+    "OutcomeChannel.reporting_window.status"
+   ],
+   "other_history": "The platform does not know the channel's reporting window.",
+   "with": [
+    "OutcomeChannel.reporting_window.reason",
+    "OutcomeChannel.reporting_window.days",
+    "OutcomeChannel.reporting_window.source",
+    "OutcomeChannel.reporting_window.rule_version"
+   ],
+   "rules": [
+    "XR-01"
+   ],
+   "outcome": {
+    "set_fields": {
+     "CH-CB-FRAUD-v1": {
+      "reporting_window": {
+       "status": "unknown",
+       "reason": "the network rule was not obtained"
+      }
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-05",
+   "condition": "N4",
+   "requirement": "C1",
+   "fields": [
+    "ChannelStatusReading.clock_start.value"
+   ],
+   "other_history": "The clock started on 1 March, so the window ran to 29 June.",
+   "rules": [
+    "XR-01"
+   ],
+   "outcome": {
+    "set_fields": {
+     "RD-3": {
+      "clock_start": {
+       "status": "exact",
+       "value": "2026-03-01T00:00:00Z"
+      }
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-06",
+   "condition": "N4",
+   "requirement": "C1",
+   "fields": [
+    "ChannelStatusReading.clock_start.status"
+   ],
+   "other_history": "The clock start is known only to within six days.",
+   "with": [
+    "ChannelStatusReading.clock_start.value",
+    "ChannelStatusReading.clock_start.earliest",
+    "ChannelStatusReading.clock_start.latest"
+   ],
+   "rules": [
+    "XR-01"
+   ],
+   "outcome": {
+    "set_fields": {
+     "RD-3": {
+      "clock_start": {
+       "status": "interval",
+       "earliest": "2026-02-04T00:00:00Z",
+       "latest": "2026-02-10T00:00:00Z"
+      }
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-07",
+   "condition": "N4",
+   "requirement": "C1",
+   "fields": [
+    "ChannelStatusReading.read_time"
+   ],
+   "other_history": "The channel was read on 20 May, before the window ended.",
+   "rules": [
+    "XR-01"
+   ],
+   "outcome": {
+    "set_fields": {
+     "RD-3": {
+      "read_time": "2026-05-20T00:00:00Z"
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-08",
+   "condition": "N4",
+   "requirement": "C1",
+   "fields": [],
+   "other_history": "A rule event reopened the window on 10 June with no end date.",
+   "adds": [
+    "ChannelStateTransition"
+   ],
+   "rules": [
+    "XR-01"
+   ],
+   "outcome": {
+    "add_records": [
+     {
+      "record_type": "ChannelStateTransition",
+      "record_id": "T-6",
+      "item": {
+       "item_type": "payment_attempt",
+       "item_id": "PA-3",
+       "scope": {
+        "tenant": "T1",
+        "environment": "synthetic"
+       }
+      },
+      "channel_id": "CH-CB-FRAUD",
+      "state": "reopened_or_extended",
+      "effective_from": "2026-06-10T00:00:00Z",
+      "cause": {
+       "kind": "rule_event",
+       "source": "illustrative network rule (synthetic)",
+       "rule_version": "SYN-CB-1"
+      },
+      "clock_start": {
+       "status": "exact",
+       "value": "2026-02-04T00:00:00Z"
+      },
+      "learned_at": "2026-06-10T00:00:00Z"
+     }
+    ]
+   }
+  },
+  {
+   "pair_id": "NP-09",
+   "condition": "N5",
+   "requirement": "C1",
+   "fields": [
+    "ChannelStateTransition.state"
+   ],
+   "other_history": "The channel was never opened for this attempt.",
+   "rules": [
+    "XR-01"
+   ],
+   "outcome": {
+    "set_fields": {
+     "T-4": {
+      "state": "delayed_or_not_opened"
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-10",
+   "condition": "N5",
+   "requirement": "C1",
+   "fields": [
+    "ChannelStateTransition.effective_from"
+   ],
+   "other_history": "The channel's state is unrecorded from 4 February to 1 March.",
+   "rules": [
+    "XR-01"
+   ],
+   "outcome": {
+    "set_fields": {
+     "T-4": {
+      "effective_from": "2026-03-01T00:00:00Z"
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-11",
+   "condition": "N5",
+   "requirement": "C1",
+   "fields": [
+    "ChannelStateTransition.learned_at"
+   ],
+   "other_history": "The platform learned the channel's state only on 1 September, after the draft.",
+   "rules": [
+    "XR-01"
+   ],
+   "outcome": {
+    "set_fields": {
+     "T-4": {
+      "learned_at": "2026-09-01T00:00:00Z"
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-12",
+   "condition": "N6",
+   "requirement": "C1",
+   "fields": [
+    "ControlAction.channel_effects.effect"
+   ],
+   "other_history": "The platform did not record what its decision on the attempt did to this channel.",
+   "rules": [
+    "XR-01"
+   ],
+   "outcome": {
+    "set_fields": {
+     "D-4-rec": {
+      "channel_effects": [
+       {
+        "channel_id": "CH-CB-FRAUD",
+        "effect": "unknown"
+       },
+       {
+        "channel_id": "CH-EFW",
+        "effect": "none"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-13",
+   "condition": "N6",
+   "requirement": "C1",
+   "fields": [],
+   "other_history": "A full refund on 5 February changed what a chargeback on the attempt means.",
+   "adds": [
+    "ControlAction"
+   ],
+   "rules": [
+    "XR-01"
+   ],
+   "outcome": {
+    "add_records": [
+     {
+      "record_type": "ControlAction",
+      "record_id": "D-5-rec",
+      "decision_id": "D-5",
+      "decision_kind": "other",
+      "targets": [
+       {
+        "item_type": "payment_attempt",
+        "item_id": "PA-3",
+        "scope": {
+         "tenant": "T1",
+         "environment": "synthetic"
+        }
+       }
+      ],
+      "decided_at": "2026-02-05T12:00:00Z",
+      "learned_at": "2026-02-05T12:00:00Z",
+      "authority": "support agent",
+      "rule_or_model_version": "refund policy 7",
+      "channel_effects": [
+       {
+        "channel_id": "CH-CB-FRAUD",
+        "effect": "changed_meaning",
+        "meaning_change": "a full refund was issued, so a later fraud chargeback no longer measures unrecovered loss"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "pair_id": "NP-14",
+   "condition": "N6",
+   "requirement": "C1",
+   "fields": [
+    "ControlAction.decision_kind"
+   ],
+   "other_history": "The platform blocked the attempt, so its clock never started and no chargeback could arrive.",
+   "with": [
+    "ControlAction.channel_effects.effect",
+    "ChannelStateTransition.state",
+    "ChannelStateTransition.effective_from",
+    "ChannelStateTransition.learned_at",
+    "ChannelStateTransition.cause.kind",
+    "ChannelStateTransition.cause.decision_id",
+    "ChannelStateTransition.cause.source",
+    "ChannelStateTransition.cause.rule_version",
+    "ChannelStateTransition.clock_start.status",
+    "ChannelStateTransition.clock_start.value",
+    "ChannelStateTransition.clock_start.reason",
+    "ChannelStatusReading.clock_start.status",
+    "ChannelStatusReading.clock_start.value",
+    "ChannelStatusReading.clock_start.reason"
+   ],
+   "also": [
+    "N4"
+   ],
+   "rules": [
+    "XR-01"
+   ],
+   "outcome": {
+    "set_fields": {
+     "D-4-rec": {
+      "decision_kind": "block",
+      "channel_effects": [
+       {
+        "channel_id": "CH-CB-FRAUD",
+        "effect": "closed"
+       },
+       {
+        "channel_id": "CH-EFW",
+        "effect": "closed"
+       }
+      ]
+     },
+     "T-4": {
+      "state": "closed",
+      "effective_from": "2026-02-03T09:00:01Z",
+      "cause": {
+       "kind": "decision",
+       "decision_id": "D-4"
+      },
+      "clock_start": {
+       "status": "unknown",
+       "reason": "the attempt was never processed"
+      },
+      "learned_at": "2026-02-03T09:00:01Z"
+     },
+     "T-5": {
+      "state": "closed",
+      "effective_from": "2026-02-03T09:00:01Z",
+      "cause": {
+       "kind": "decision",
+       "decision_id": "D-4"
+      },
+      "clock_start": {
+       "status": "unknown",
+       "reason": "the attempt was never processed"
+      },
+      "learned_at": "2026-02-03T09:00:01Z"
+     },
+     "RD-3": {
+      "clock_start": {
+       "status": "unknown",
+       "reason": "the attempt was never processed"
+      }
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-15",
+   "condition": "N7",
+   "requirement": "C1",
+   "fields": [],
+   "other_history": "A rule event extended the window to 12 June; the run stops on 4 June.",
+   "adds": [
+    "ChannelStateTransition"
+   ],
+   "rules": [
+    "XR-01"
+   ],
+   "outcome": {
+    "add_records": [
+     {
+      "record_type": "ChannelStateTransition",
+      "record_id": "T-6",
+      "item": {
+       "item_type": "payment_attempt",
+       "item_id": "PA-3",
+       "scope": {
+        "tenant": "T1",
+        "environment": "synthetic"
+       }
+      },
+      "channel_id": "CH-CB-FRAUD",
+      "state": "reopened_or_extended",
+      "effective_from": "2026-06-01T00:00:00Z",
+      "cause": {
+       "kind": "rule_event",
+       "source": "illustrative network rule (synthetic)",
+       "rule_version": "SYN-CB-1"
+      },
+      "clock_start": {
+       "status": "exact",
+       "value": "2026-02-04T00:00:00Z"
+      },
+      "learned_at": "2026-06-01T00:00:00Z",
+      "effective_to": "2026-06-12T00:00:00Z"
+     }
+    ]
+   }
+  },
+  {
+   "pair_id": "NP-16",
+   "condition": "N7",
+   "requirement": "C2",
+   "fields": [
+    "DraftOutput.claims.sources"
+   ],
+   "other_history": "The claim also names a second report feed, which no run searched.",
+   "rules": [
+    "IR-08",
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "DR-3": {
+      "claims": [
+       {
+        "claim_id": "CL-5",
+        "claim_text": "Card attempt PA-3 drew no fraud chargeback: its reporting window closed on 4 June 2026 with no report.",
+        "claim_type": "absence",
+        "material": true,
+        "entities": [
+         {
+          "tenant": "T1",
+          "namespace": "payment_attempt",
+          "id": "PA-3"
+         }
+        ],
+        "sources": [
+         "S-LABEL",
+         "S-LABEL-B"
+        ],
+        "interval": {
+         "from": "2026-02-04T00:00:00Z",
+         "to": "2026-06-04T00:00:00Z"
+        },
+        "confidence": "moderate",
+        "supporting": [],
+        "contradicting": [],
+        "query_runs": [
+         "Q-5"
+        ],
+        "context": [],
+        "distinct_roots": 0,
+        "outcome_items": [
+         {
+          "tenant": "T1",
+          "namespace": "payment_attempt",
+          "id": "PA-3"
+         }
+        ],
+        "outcome_use": "negative",
+        "outcome_readings": [
+         "RD-3"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-17",
+   "condition": "N7",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.sources.source_id"
+   ],
+   "other_history": "The run searched the payments table, not the report feed.",
+   "rules": [
+    "IR-08",
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "sources": [
+       {
+        "source_id": "S-PAYMENTS",
+        "schema_version": "label-events-3",
+        "access": "evaluated",
+        "event_watermark": "2026-08-01T00:00:00Z",
+        "ingestion_watermark": "2026-08-01T12:00:00Z",
+        "retention_horizon": "2025-01-01T00:00:00Z",
+        "known_gaps": [],
+        "sampled": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-18",
+   "condition": "N7",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.sources.access"
+   ],
+   "other_history": "The gateway denied access to the report feed.",
+   "rules": [
+    "IR-08",
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "sources": [
+       {
+        "source_id": "S-LABEL",
+        "schema_version": "label-events-3",
+        "access": "denied",
+        "event_watermark": "2026-08-01T00:00:00Z",
+        "ingestion_watermark": "2026-08-01T12:00:00Z",
+        "retention_horizon": "2025-01-01T00:00:00Z",
+        "known_gaps": [],
+        "sampled": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-19",
+   "condition": "N7",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.sources.event_watermark"
+   ],
+   "other_history": "The feed's events reached only 20 May.",
+   "rules": [
+    "IR-08",
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "sources": [
+       {
+        "source_id": "S-LABEL",
+        "schema_version": "label-events-3",
+        "access": "evaluated",
+        "event_watermark": "2026-05-20T00:00:00Z",
+        "ingestion_watermark": "2026-08-01T12:00:00Z",
+        "retention_horizon": "2025-01-01T00:00:00Z",
+        "known_gaps": [],
+        "sampled": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-20",
+   "condition": "N7",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.sources.ingestion_watermark"
+   ],
+   "other_history": "The feed was loaded only to 20 May.",
+   "rules": [
+    "IR-08",
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "sources": [
+       {
+        "source_id": "S-LABEL",
+        "schema_version": "label-events-3",
+        "access": "evaluated",
+        "event_watermark": "2026-08-01T00:00:00Z",
+        "ingestion_watermark": "2026-05-20T00:00:00Z",
+        "retention_horizon": "2025-01-01T00:00:00Z",
+        "known_gaps": [],
+        "sampled": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-21",
+   "condition": "N7",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.sources.retention_horizon"
+   ],
+   "other_history": "The feed kept nothing from before 1 March.",
+   "rules": [
+    "IR-08",
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "sources": [
+       {
+        "source_id": "S-LABEL",
+        "schema_version": "label-events-3",
+        "access": "evaluated",
+        "event_watermark": "2026-08-01T00:00:00Z",
+        "ingestion_watermark": "2026-08-01T12:00:00Z",
+        "retention_horizon": "2026-03-01T00:00:00Z",
+        "known_gaps": [],
+        "sampled": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-22",
+   "condition": "N7",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.sources.known_gaps"
+   ],
+   "other_history": "The feed has a recorded gap from 1 to 3 April.",
+   "with": [
+    "QueryRun.sources.known_gaps.from",
+    "QueryRun.sources.known_gaps.to"
+   ],
+   "rules": [
+    "IR-08",
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "sources": [
+       {
+        "source_id": "S-LABEL",
+        "schema_version": "label-events-3",
+        "access": "evaluated",
+        "event_watermark": "2026-08-01T00:00:00Z",
+        "ingestion_watermark": "2026-08-01T12:00:00Z",
+        "retention_horizon": "2025-01-01T00:00:00Z",
+        "known_gaps": [
+         {
+          "from": "2026-04-01T00:00:00Z",
+          "to": "2026-04-03T00:00:00Z"
+         }
+        ],
+        "sampled": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-23",
+   "condition": "N7",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.sources.sampled"
+   ],
+   "other_history": "The run read a sample of the feed.",
+   "rules": [
+    "IR-08",
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "sources": [
+       {
+        "source_id": "S-LABEL",
+        "schema_version": "label-events-3",
+        "access": "evaluated",
+        "event_watermark": "2026-08-01T00:00:00Z",
+        "ingestion_watermark": "2026-08-01T12:00:00Z",
+        "retention_horizon": "2025-01-01T00:00:00Z",
+        "known_gaps": [],
+        "sampled": true
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-24",
+   "condition": "N7",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.access_filter_removed_rows"
+   ],
+   "other_history": "An access filter removed rows from the result.",
+   "rules": [
+    "IR-08",
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "access_filter_removed_rows": true
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-25",
+   "condition": "N7",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.limits_reached"
+   ],
+   "other_history": "The run stopped at its row limit.",
+   "rules": [
+    "IR-08",
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "limits_reached": [
+       "row"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-26",
+   "condition": "N7",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.scope_limited"
+   ],
+   "other_history": "The task's scope hid part of the feed from the run.",
+   "rules": [
+    "IR-08",
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "scope_limited": true
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-27",
+   "condition": "N7",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.evaluated_interval.to"
+   ],
+   "other_history": "The run evaluated the feed only to 15 May.",
+   "rules": [
+    "IR-08",
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "evaluated_interval": {
+       "from": "2026-02-04T00:00:00Z",
+       "to": "2026-05-15T00:00:00Z"
+      }
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-28",
+   "condition": "N7",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.evaluated_interval.from"
+   ],
+   "other_history": "The run evaluated the feed only from 1 March.",
+   "rules": [
+    "IR-08",
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "evaluated_interval": {
+       "from": "2026-03-01T00:00:00Z",
+       "to": "2026-06-04T00:00:00Z"
+      }
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-29",
+   "condition": "N7",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.evaluated_entities.tenant",
+    "QueryRun.evaluated_entities.namespace",
+    "QueryRun.evaluated_entities.id"
+   ],
+   "other_history": "The run evaluated no record of the attempt.",
+   "with": [
+    "QueryRun.evaluated_entities"
+   ],
+   "rules": [
+    "IR-08",
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "evaluated_entities": []
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-30",
+   "condition": "N7",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.as_of"
+   ],
+   "other_history": "The run saw only what the platform had learned by 20 May.",
+   "rules": [
+    "IR-08",
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "as_of": "2026-05-20T00:00:00Z"
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-31",
+   "condition": "N7",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.returned"
+   ],
+   "other_history": "The run returned a record about the attempt.",
+   "adds": [
+    "Actor",
+    "Observation"
+   ],
+   "rules": [
+    "IR-08",
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "returned": [
+       "O-9"
+      ]
+     }
+    },
+    "add_records": [
+     {
+      "record_type": "Actor",
+      "record_id": "SRC-1",
+      "kind": "source"
+     },
+     {
+      "record_type": "Observation",
+      "record_id": "O-9",
+      "record_class": "source_observation",
+      "entity": {
+       "tenant": "T1",
+       "namespace": "payment_attempt",
+       "id": "PA-3"
+      },
+      "event_interval": {
+       "from": "2026-03-10T00:00:00Z",
+       "to": "2026-03-10T00:00:00Z"
+      },
+      "learned_at": "2026-03-11T06:00:00Z",
+      "root_ids": [
+       "O-9"
+      ],
+      "inputs": [],
+      "agent_output_links": [],
+      "producer": "SRC-1"
+     }
+    ]
+   }
+  },
+  {
+   "pair_id": "NP-32",
+   "condition": "N8",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.recorded_by"
+   ],
+   "other_history": "The agent recorded its own coverage.",
+   "rules": [
+    "IR-03"
+   ],
+   "invalid_without_claim": [
+    "IR-03"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "recorded_by": "AG-1"
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-33",
+   "condition": "N8",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.requested_by"
+   ],
+   "other_history": "The gateway itself requested the run it recorded.",
+   "rules": [
+    "IR-03"
+   ],
+   "invalid_without_claim": [
+    "IR-03"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "requested_by": "GW-1"
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-34",
+   "condition": "N9",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.environment"
+   ],
+   "other_history": "The run was made in another environment.",
+   "rules": [
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "environment": "production"
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-35",
+   "condition": "N9",
+   "requirement": "C1",
+   "fields": [
+    "ChannelStatusReading.item.scope.environment"
+   ],
+   "other_history": "The reading is of an attempt with the same identifier in another environment.",
+   "rules": [
+    "XR-01"
+   ],
+   "outcome": {
+    "set_fields": {
+     "RD-3": {
+      "item": {
+       "item_type": "payment_attempt",
+       "item_id": "PA-3",
+       "scope": {
+        "tenant": "T1",
+        "environment": "production"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-36",
+   "condition": "N9",
+   "requirement": "C2",
+   "fields": [
+    "DraftOutput.environment"
+   ],
+   "other_history": "The draft concerns another environment.",
+   "rules": [
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "DR-3": {
+      "environment": "production"
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-37",
+   "condition": "N1",
+   "requirement": "C2",
+   "fields": [
+    "DraftOutput.created_at"
+   ],
+   "other_history": "The draft was written on 10 June, before the reading it cites.",
+   "rules": [
+    "IR-09",
+    "XR-01"
+   ],
+   "investigation": {
+    "set_fields": {
+     "DR-3": {
+      "created_at": "2026-06-10T00:00:00Z"
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-38",
+   "condition": "N1",
+   "requirement": "C2",
+   "fields": [
+    "QueryRun.issued_at"
+   ],
+   "other_history": "The run was made a day after the draft was written.",
+   "rules": [
+    "IR-09"
+   ],
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "issued_at": "2026-08-03T01:00:00Z"
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-39",
+   "condition": "N10",
+   "requirement": "C3",
+   "fields": [],
+   "other_history": "No person released the claim.",
+   "removes": [
+    "ReleaseDecision",
+    "ReleasedItem"
+   ],
+   "rules": [],
+   "investigation": {
+    "remove_records": [
+     "RL-3",
+     "M-3"
+    ]
+   }
+  },
+  {
+   "pair_id": "NP-40",
+   "condition": "N10",
+   "requirement": "C3",
+   "fields": [
+    "ReleaseDecision.decided_by"
+   ],
+   "other_history": "The agent released its own draft.",
+   "rules": [
+    "IR-11"
+   ],
+   "investigation": {
+    "set_fields": {
+     "RL-3": {
+      "decided_by": "AG-1"
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-41",
+   "condition": "N10",
+   "requirement": "C3",
+   "fields": [
+    "Actor.kind"
+   ],
+   "other_history": "The releaser is a model, not a person.",
+   "rules": [
+    "IR-11"
+   ],
+   "investigation": {
+    "set_fields": {
+     "H-2": {
+      "kind": "model"
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-42",
+   "condition": "N10",
+   "requirement": "C3",
+   "fields": [
+    "ReleaseDecision.version_hash"
+   ],
+   "other_history": "The person released another version of the draft.",
+   "rules": [
+    "IR-11"
+   ],
+   "investigation": {
+    "set_fields": {
+     "RL-3": {
+      "version_hash": "0000000000000000"
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-43",
+   "condition": "N10",
+   "requirement": "C3",
+   "fields": [
+    "DraftOutput.expires_at"
+   ],
+   "other_history": "The draft expired nine hours before the release.",
+   "rules": [
+    "IR-11"
+   ],
+   "investigation": {
+    "set_fields": {
+     "DR-3": {
+      "expires_at": "2026-08-03T00:00:00Z"
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-44",
+   "condition": "N10",
+   "requirement": "C3",
+   "fields": [
+    "ReleaseDecision.claims.claim_id"
+   ],
+   "other_history": "The person released the draft without this claim.",
+   "with": [
+    "ReleaseDecision.claims",
+    "ReleaseDecision.claims.confidence"
+   ],
+   "rules": [
+    "IR-12"
+   ],
+   "investigation": {
+    "set_fields": {
+     "RL-3": {
+      "claims": []
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-45",
+   "condition": "N10",
+   "requirement": "C3",
+   "fields": [
+    "ReleaseDecision.decision"
+   ],
+   "other_history": "The person returned the draft.",
+   "rules": [
+    "IR-12"
+   ],
+   "investigation": {
+    "set_fields": {
+     "RL-3": {
+      "decision": "returned"
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-46",
+   "condition": "N10",
+   "requirement": "C3",
+   "fields": [
+    "ReleaseDecision.claims.confidence"
+   ],
+   "other_history": "The release raised the claim's confidence from moderate to high.",
+   "rules": [
+    "IR-11"
+   ],
+   "investigation": {
+    "set_fields": {
+     "RL-3": {
+      "claims": [
+       {
+        "claim_id": "CL-5",
+        "confidence": "high"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-47",
+   "condition": "N10",
+   "requirement": "C3",
+   "fields": [
+    "ReleaseDecision.decided_at"
+   ],
+   "other_history": "The release is dated a day before the draft was written.",
+   "rules": [
+    "IR-11"
+   ],
+   "investigation": {
+    "set_fields": {
+     "RL-3": {
+      "decided_at": "2026-08-01T09:00:00Z"
+     }
+    }
+   }
+  },
+  {
+   "pair_id": "NP-48",
+   "condition": "N10",
+   "requirement": "C3",
+   "fields": [
+    "ReleasedItem.created_at"
+   ],
+   "other_history": "The conclusion was stored an hour before the release decision.",
+   "rules": [
+    "IR-12"
+   ],
+   "investigation": {
+    "set_fields": {
+     "M-3": {
+      "created_at": "2026-08-03T08:00:00Z"
+     }
+    }
+   }
+  }
+ ]
+}

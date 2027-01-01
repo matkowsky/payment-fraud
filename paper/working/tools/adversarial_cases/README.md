@@ -50,3 +50,10 @@ Threat model: worst case. A case of tier "agent" changes only DraftOutput record
 - Rulings (`round3/ADJUDICATION.md`): Claude ruled first on four cases, an outside reviewer (GPT-6 Astra Pro) ruled on each without seeing those rulings, the two agreed on all four, and the author confirmed them. The pass is a stated limit. Both rejections stand. The rules as stated reject the history that stopped the checker, so that case is one fault in the checker's code.
 - After the round the fault was fixed: the code for XR-01 reads an entity only from a returned observation. The generated reference test now runs all 29 rules. `run_cases.py` reports an error raised by the checker as a checker error, not as a malformed case. `CHECK_CANDIDATE.py` reruns the 16 cases.
 - The round is weak support. Its tester differs from the tester of rounds 1 and 2, and 13 of its 16 cases change one record.
+
+## Round 4 (planned, not run)
+
+- `round4/PLAN.md` fixes the tester, the packet, the scoring, the rulings and the stop rule. `PACKET_ROUND4.md` is written by `build_packet.py 4`.
+- It tests one claim: the released-negative statement of manuscript Section 8.6 and Supplement S4.4, and the claim that each field in its table of pairs is needed.
+- A tester writes histories the checkers should refuse and may not, sound negatives they may wrongly refuse, and smaller record designs. `tools/negative_property.py --cases` scores the histories against the checkers and the statement.
+- The statement, the rules' text, both checkers, the schemas, the joint history, the pairs and the script are frozen from the merge of the plan until every case is ruled on. `CHECK_CANDIDATE.py` holds them to the plan's hashes.
