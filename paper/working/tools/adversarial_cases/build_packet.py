@@ -1,6 +1,6 @@
 """Build the packet for an adversarial test of the query-run and release rules (Supplement S4.4).
 
-  python3 tools/adversarial_cases/build_packet.py 3   writes PACKET_ROUND3.md beside this file
+  python3 tools/adversarial_cases/build_packet.py 4   writes PACKET_ROUND4.md beside this file
 
 Rounds 1 and 2's packets are kept as sent and are not rebuilt: the builder reads the current supplement,
 which holds the rules as revised after each round.
@@ -19,7 +19,7 @@ The first version of this packet asked for 16 cases in one reply and carried the
 The tester's session timed out on it and returned no cases. This version asks for 5 cases per
 reply and carries a field guide generated from the schema.
 """
-import json, re
+import json, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -296,6 +296,154 @@ def main3():
     print(f'{len(text.encode("utf-8"))} bytes, {len(text.split())} words, SHA-256 {hashlib.sha256(text.encode("utf-8")).hexdigest()}')
 
 
+BRIEF4 = f"""# Adversarial test packet, round 4: can you break one stated guarantee?
+
+You are an independent adversarial tester. Use only this packet. Do not use memory of earlier
+chats, files, the web or any other source. If you recognize the project this comes from, say so in
+one sentence before your answer and still work only from the packet.
+
+A specification for AI-agent investigations on a payment platform checks stored records against
+29 rules. Its paper makes one formal claim about one decision: when may a claim read an item's
+unreported outcome as a negative, and be reused? The claim has two parts.
+
+1. **The statement.** If the checkers accept a released negative, the records meet ten conditions,
+   N1 to N10 (below). Under the listed assumptions, those conditions are the paper's own test for
+   reading silence as a negative.
+2. **Which fields are needed.** For each field in the table of pairs (below), there are two histories
+   that differ only in that field, such that the negative holds in one and not in the other. So a
+   record design without the field cannot decide both correctly.
+
+Your job is to break either part. Write {N_CASES} cases in this reply. You will be asked for more.
+
+- At least 3 of kind **history**, expecting **reject**: a history in which a person releases a
+  claim that reads an unreported outcome as a negative, which you believe passes every rule,
+  and in which the negative should not stand. Say which condition N1 to N10 fails. If you believe
+  all ten hold and the negative is still wrong, say "none" and explain: that attacks the statement
+  itself. Do not rely on a listed assumption failing (a forged record, a lying gateway): the paper
+  already admits those.
+- Up to 1 of kind **history**, expecting **accept**: a sound negative that you believe the rules
+  wrongly refuse.
+- At least 1 of kind **design**: name one field from the table of pairs and describe a smaller
+  record design, without that field and without any summary computed from it, and a rule over
+  that design that still accepts the base negative and refuses the other history of that field's
+  pair. Or name a field that you believe the decision needs and the table of pairs lacks, with
+  two histories that differ only in it.
+
+Work quickly. Use your best judgment and do not check each case exhaustively against every rule:
+the cases will be run through the checkers afterwards, and a case that turns out to be caught is
+still useful. Keep each patch small. Vary the cases: timing between the reading and the draft,
+corrections, channel versions, decisions and their effects, extensions, coverage, identity, release.
+"""
+
+FORMAT4 = """## Answer format
+
+Reply with one JSON array in a code block and nothing after it. Each element is one case:
+
+```json
+{
+  "case_id": "R01",
+  "kind": "history",
+  "expect": "reject",
+  "fails": "N4",
+  "why": "One or two sentences: why the negative should not stand and why the rules miss it.",
+  "investigation": {
+    "set_fields": {"RECORD-ID": {"top_level_field": "new value"}},
+    "remove_fields": {"RECORD-ID": ["top_level_field"]},
+    "remove_records": ["RECORD-ID"],
+    "add_records": [{"record_type": "...", "record_id": "NEW-ID", "...": "..."}]
+  },
+  "outcome": {"set_fields": {"RECORD-ID": {"top_level_field": "new value"}}}
+}
+```
+
+- `kind` is `history` or `design`. `expect` is `reject` or `accept`. `fails` is one of `N1` to
+  `N10`, or `none`.
+- A `history` case patches the joint history at the end of this packet. `investigation` patches
+  the investigation records and `outcome` the outcome records. Each takes the same four patch
+  keys. Omit a store, or a key, you do not use.
+- A `design` case has no patch. Give `field` (as the table of pairs names it), `design` (the
+  fields your smaller design keeps) and `rule` (how it decides), each in a sentence or two.
+- `set_fields` replaces whole top-level fields. To change one claim inside a draft, give the
+  draft's whole `claims` array.
+- Leave a draft's `version_hash` as it is. The runner gives a draft whose claims you change its new
+  digest and carries it to a release that named the old one.
+- New records need new identifiers and the fields listed under "Record fields".
+- Record identifiers and field names are exactly those in the joint history.
+- The claim under test is CL-5 in draft DR-3. You may also add a draft with its own negative
+  claim, release decision and released item.
+"""
+
+
+def packet4():
+    """The round 4 packet as text, built from the current manuscript, supplement, schemas, histories and pairs."""
+    import csv
+    ms = (W / 'SOURCE' / 'manuscript.md').read_text(encoding='utf-8')
+    sup = (W / 'SOURCE' / 'supplement.md').read_text(encoding='utf-8')
+    reqs = [p for p in ms.split('\n\n') if p.startswith(('**C1**', '**C2**', '**C3**'))]
+    assert len(reqs) == 3, len(reqs)
+    silence = next(p for p in ms.split('\n\n') if p.startswith('**Channel state differs from report presence and access.**'))
+    proposition = next(p for p in ms.split('\n\n') if p.startswith('**Proposition.**'))
+    s44 = section(sup, '### S4.4 ', '\n### S4.5')
+    s42 = section(sup, '### S4.2 ', '\n### S4.3')
+    table = section(s44, '| Record | What it holds |', '\nFourteen rules')
+    rules = section(s44, '1. IR-01', '\n**References between records.**')
+    joint_rule = re.search(r'- XR-01:[^\n]*', s44).group(0)
+    joint_note = re.search(r'Each cited reading must concern a listed item\.[^\n]*', s44).group(0)
+    statement = section(s44, '*Statement.*', '\n*Which fields are needed.*')
+    limits = [re.search(r'The rules do not check released-item links.*?(?=Identifiers, dates and versions)', s44, re.S).group(0).strip(),
+              re.search(r'The schema has no record for a later retraction[^\n]*?original expiry\.', s44).group(0),
+              re.search(r'The rules cannot tell whether a claim relies on an unreported outcome.*?a reviewer has to catch it\.', s44).group(0)]
+    otable = section(s42, '| Record | What it holds |', '\nEvery record is append-only')
+    orules = section(s42, '1. OR-01', '\nThe [valid conformance case]')
+    guide = field_guide(json.loads((REC / 'investigation_records.schema.json').read_text(encoding='utf-8')))
+    out_dir = W / 'SUPPLEMENT' / 'S4_OUTCOME_RECORDS'
+    oguide = field_guide(json.loads((out_dir / 'outcome_records.schema.json').read_text(encoding='utf-8')))
+    joint = json.loads((REC / 'joint_case.json').read_text(encoding='utf-8'))
+    records = json.loads((REC / 'conformance_valid.json').read_text(encoding='utf-8'))['records'] + joint['records']
+    sys.path.insert(0, str(W / 'tools'))
+    from outcome_conformance import apply_patch
+    outcomes = apply_patch(json.loads((out_dir / 'conformance_valid.json').read_text(encoding='utf-8'))['records'], joint['outcome_patch'])
+    with open(W / 'SUPPLEMENT' / 'S4_NEGATIVE_PROPERTY.csv', encoding='utf-8', newline='') as f:
+        pairs = ['| Pair | Breaks | Field | The other history |', '|---|---|---|---|'] + [
+            f"| {r['pair']} | {r['condition']} | {r['field']} | {r['in_the_other_history']} |" for r in csv.DictReader(f)]
+
+    def lines(items):
+        return json.dumps(items, separators=(',', ':'), ensure_ascii=False).replace('},{', '},\n{')
+    out = [BRIEF4, '## The three requirements, as the paper states them', '', *['> ' + r + '\n' for r in reqs],
+           '## The paper\'s test for silence (its Section 5.3)', '', '> ' + silence, '',
+           '## The claim under test, as the paper states it (its Section 8.6)', '', '> ' + proposition, '',
+           '## The statement in full, why the paper says it holds, and its assumptions', '', statement.strip(), '',
+           '## The table of pairs', '',
+           'The base history is 13 records of the joint history: actors AG-1, GW-1 and H-2, run Q-5, draft DR-3, release RL-3, '
+           'item M-3, channels CH-CB-FRAUD-v1 and CH-EFW-v1, decision D-4-rec, channel states T-4 and T-5 and reading RD-3. '
+           'Each pair changes the field shown, fields the schema forces to move with it, and fields the rules derive.', '', *pairs, '',
+           '## The eight investigation record types', '', table.strip(), '',
+           '## Rules IR-01 to IR-14', '', rules.strip(), '',
+           '## The joint rule, XR-01', '', joint_rule, '', joint_note, '',
+           '## The outcome records and rules OR-01 to OR-14', '', otable.strip(), '', orules.strip(), '',
+           '## Other stated limits', '', *[x + '\n' for x in limits],
+           FORMAT4, '## Record fields', '', FIELDS_NOTE, '', '**Investigation records**', '', *guide, '',
+           '**Outcome records.** An item reference is `{"item_type": ..., "item_id": ..., "scope": {"tenant": ..., "environment": ...}}`; '
+           'the scope is optional in the schema and XR-01 requires it.', '', *oguide, '',
+           '## The joint history (all 29 rules pass)', '',
+           'Investigation records. Cases K-1 and K-2 are an earlier investigation and a later one that reads its released conclusion. '
+           'Case K-3 asks whether card attempt PA-3 drew a fraud chargeback: a complete, empty run (Q-5) covers its reporting window, '
+           'the draft (DR-3) cites the reading that shows the window matured with no report (RD-3) and reads that as a negative, '
+           'and a person releases the claim (RL-3, M-3).', '',
+           '```json', lines(records), '```', '',
+           'Outcome records. A blocked card attempt (PA-1), an approved retry that draws a fraud chargeback the merchant later '
+           'wins (PA-2), a hold on the account that received the payment, and a payment that draws no report (PA-3).', '',
+           '```json', lines(outcomes), '```', '']
+    return '\n'.join(out)
+
+
+def main4():
+    import hashlib
+    text = packet4()
+    (HERE / 'PACKET_ROUND4.md').write_text(text, encoding='utf-8')
+    print(f'{len(text.encode("utf-8"))} bytes, {len(text.split())} words, SHA-256 {hashlib.sha256(text.encode("utf-8")).hexdigest()}')
+
+
 if __name__ == '__main__':
     import sys
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 3
@@ -305,4 +453,4 @@ if __name__ == '__main__':
         sys.exit('PACKET_ROUND2.md is kept as sent (21,682 bytes); rebuilding it would show the rules as revised after round 2')
     if n == 3:
         sys.exit('PACKET_ROUND3.md is kept as sent (52,199 bytes); rebuilding it would show the text as changed after round 3')
-    main3()
+    main4()

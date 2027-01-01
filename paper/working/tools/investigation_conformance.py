@@ -405,21 +405,37 @@ def reading_window(reading, window, known):
     start = exact_instant(clock.get('value') or clock['earliest'])
     if 'latest' in clock and exact_instant(clock['latest']) != start:
         return None
-    end = (start[0] + 86400 * window['days'], start[1])
-    for t in known:
-        if t['state'] == 'reopened_or_extended' and 'effective_to' in t:
-            end = max(end, exact_instant(t['effective_to']))
+    end = oc.effective_window_end(start, window['days'], known)   # no end while a reopening without one is known
     return (start, end) if end <= exact_instant(reading['read_time']) else None
+
+
+def barring_decisions(outcomes, item, channel, start, end, at):
+    """Decisions on an item, made and known by an instant, that bar reading its silence on a channel as a negative:
+    one that changed the channel's meaning; one that closed the channel, or whose effect on it is unknown, by the
+    window's end; one that delayed it after the clock start and by the window's end."""
+    out = []
+    for d in oc.known_at(outcomes, 'ControlAction', at):
+        made = exact_instant(d['decided_at'])
+        if item not in {oc.key(x) for x in d['targets']} or made > at:
+            continue
+        for e in d['channel_effects']:
+            if e['channel_id'] == channel and (
+                    e['effect'] == 'changed_meaning' or (e['effect'] in ('closed', 'unknown') and made <= end)
+                    or (e['effect'] == 'delayed' and start < made <= end)):
+                out.append(d['decision_id'])
+    return sorted(set(out))
 
 
 def check_joint(records, outcomes):
     """XR-01: a claim that states or relies on items' outcomes not being reported lists the items, says which of the
     two it does, and cites for each item a channel reading taken by the time of the draft. Every cited reading of a
     listed item was made with full access and shows that no report had arrived. Where the claim reads the absence as
-    a negative, it names sources. For every matured reading, each source needs a complete run over the item from
-    its clock start through the effective window end and returned nothing about it. Local outcome keys must bind
-    unambiguously to the listed tenant and draft environment. Negative evidence needs snapshot coverage in that
-    environment. Scope is an identity check only and does not confer permission."""
+    a negative, it names sources, and the negative is judged by what the outcome store knew when the draft was
+    written: no report on the item had been learned, the window had ended by the reading and was open throughout,
+    and no known decision bars the reading. For every matured reading, each source needs a complete run over the
+    item from its clock start through the effective window end and returned nothing about it. Local outcome keys
+    must bind unambiguously to the listed tenant and draft environment. Negative evidence needs snapshot coverage
+    in that environment. Scope is an identity check only and does not confer permission."""
     found = []
     by = {r['record_id']: r for r in records}
     out = {r['record_id']: r for r in outcomes}
@@ -475,18 +491,36 @@ def check_joint(records, outcomes):
                     found.append(('XR-01', cid, f"{e['id']}: a cited reading was taken after the channel's meaning changed, "
                                                 'so it supports a status, not a negative'))
                     continue
+                written = exact_instant(d['created_at'])
                 for x in mine:
-                    # The window is that of the one channel version known at the reading, as in OR-12.
-                    versions = [v for v in oc.known_at(outcomes, 'OutcomeChannel', exact_instant(x['read_time']))
-                                if v['channel_id'] == x['channel_id']]
+                    # OR-12 judged the reading by what was known when it was taken. A negative is a claim made at
+                    # the draft, so the same conditions are applied again to what the outcome store knew by then.
+                    late = sorted(le['record_id'] for le in outcomes if le['record_type'] == 'LabelEvent'
+                                  and oc.key(le['item']) == local and le['channel_id'] == x['channel_id']
+                                  and exact_instant(le['learned_at']) <= written)
+                    if late:
+                        found.append(('XR-01', cid, f'{e["id"]}: a report on the item had been learned by the draft: {", ".join(late)}'))
+                        continue
+                    versions = [v for v in oc.known_at(outcomes, 'OutcomeChannel', written) if v['channel_id'] == x['channel_id']]
                     w = versions[0]['reporting_window'] if len(versions) == 1 else {}
-                    known = oc.known_transitions(outcomes, transitions, local, x['channel_id'],
-                                                 exact_instant(x['read_time']), exact_instant)
+                    known = oc.known_transitions(outcomes, transitions, local, x['channel_id'], written, exact_instant)
                     span = reading_window(x, w, known)
+                    if not span:
+                        found.append(('XR-01', cid, f'{e["id"]}: as known at the draft, no one version of the channel gives a window '
+                                                    'with an exact start that had ended by the reading'))
+                        continue
+                    if not oc.open_throughout(known, *span):
+                        found.append(('XR-01', cid, f'{e["id"]}: as known at the draft, the channel was not open throughout the window'))
+                        continue
+                    barred = barring_decisions(outcomes, local, x['channel_id'], *span, written)
+                    if barred:
+                        found.append(('XR-01', cid, f'{e["id"]}: a decision known at the draft changed, closed or delayed the channel, '
+                                                    f'or has an unknown effect on it: {", ".join(barred)}'))
+                        continue
                     # Bind the source and snapshot to the same run. Nothing here verifies that
                     # the named source actually carries reports for this channel.
                     covered = {s['source_id'] for q in runs
-                               if span and q['statuses'] == ['complete'] and not q['scope_limited']
+                               if q['statuses'] == ['complete'] and not q['scope_limited']
                                and ent(e) in {ent(v) for v in q['evaluated_entities']}
                                and covered_snapshot(q, *span, environment)
                                and not any(ent(by[i]['entity']) == ent(e) for i in q['returned']
@@ -677,10 +711,18 @@ def check_extended_reporting_window(records, outcomes, schema, outcome_schema):
     correction = dict(extension, record_id='T-7', corrects='T-6', effective_to='2026-06-04T00:00:00Z',
                       learned_at='2026-06-13T00:00:00Z')
     assert not check_both(records, extended + [correction], schema, outcome_schema)
-    later = dict(correction, learned_at='2026-06-16T00:00:00Z')
-    assert {f[0] for f in check_both(records, extended + [later], schema, outcome_schema)} == {'XR-01'}
-    later_extension = dict(extension, learned_at='2026-06-16T00:00:00Z')
-    assert not check_both(records, outcomes + [later_extension], schema, outcome_schema)
+    # A negative is judged by what was known at the draft (2 August), not at the reading (15 June).
+    # A correction learned between the two counts; one learned after the draft does not.
+    between = dict(correction, learned_at='2026-06-16T00:00:00Z')
+    assert not check_both(records, extended + [between], schema, outcome_schema)
+    after_draft = dict(correction, learned_at='2026-08-05T00:00:00Z')
+    assert {f[0] for f in check_both(records, extended + [after_draft], schema, outcome_schema)} == {'XR-01'}
+    # The same for an extension: learned between the reading and the draft it needs the longer run; learned later it is unseen.
+    extension_between = dict(extension, learned_at='2026-06-16T00:00:00Z')
+    assert {f[0] for f in check_both(records, outcomes + [extension_between], schema, outcome_schema)} == {'XR-01'}
+    assert not check_both(full, outcomes + [extension_between], schema, outcome_schema)
+    extension_after_draft = dict(extension, learned_at='2026-08-05T00:00:00Z')
+    assert not check_both(records, outcomes + [extension_after_draft], schema, outcome_schema)
 
 
 def check_current_period_coverage(valid, schema):

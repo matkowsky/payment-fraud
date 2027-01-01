@@ -487,6 +487,54 @@
      }
     }
    }
+  },
+  {
+   "case_id": "P08",
+   "description": "The platform learned on 16 June that PA-3's window had been extended to 12 June (the outcome records of joint case J10). Here the run covers the report feed through 12 June, so the negative stands: the draft is judged by what was known when it was written, and a run that covers the longer window meets it.",
+   "outcome": {
+    "add_records": [
+     {
+      "record_type": "ChannelStateTransition",
+      "record_id": "T-6",
+      "item": {
+       "item_type": "payment_attempt",
+       "item_id": "PA-3",
+       "scope": {
+        "tenant": "T1",
+        "environment": "synthetic"
+       }
+      },
+      "channel_id": "CH-CB-FRAUD",
+      "state": "reopened_or_extended",
+      "effective_from": "2026-06-01T00:00:00Z",
+      "cause": {
+       "kind": "rule_event",
+       "source": "illustrative network rule (synthetic)",
+       "rule_version": "SYN-CB-1"
+      },
+      "clock_start": {
+       "status": "exact",
+       "value": "2026-02-04T00:00:00Z"
+      },
+      "learned_at": "2026-06-16T00:00:00Z",
+      "effective_to": "2026-06-12T00:00:00Z"
+     }
+    ]
+   },
+   "investigation": {
+    "set_fields": {
+     "Q-5": {
+      "requested_interval": {
+       "from": "2026-02-04T00:00:00Z",
+       "to": "2026-06-12T00:00:00Z"
+      },
+      "evaluated_interval": {
+       "from": "2026-02-04T00:00:00Z",
+       "to": "2026-06-12T00:00:00Z"
+      }
+     }
+    }
+   }
   }
  ]
 }

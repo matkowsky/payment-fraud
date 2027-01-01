@@ -139,13 +139,30 @@ def known_transitions(records, transitions, item, channel, at, time_key=exact_in
             and t['channel_id'] == channel and time_key(t['learned_at']) <= at]
 
 
+NO_END = (float('inf'), '')   # later than every instant
+
+
 def effective_window_end(start, days, transitions):
-    """Apply all known extensions without shortening the nominal reporting window. Exact instants in and out."""
+    """Apply all known extensions without shortening the nominal reporting window. Exact instants in and out.
+    A reopening or extension that gives no end leaves the window open: the result is NO_END."""
     end = (start[0] + 86400 * days, start[1])
     for t in transitions:
-        if t['state'] == 'reopened_or_extended' and 'effective_to' in t:
-            end = max(end, exact_instant(t['effective_to']))
+        if t['state'] == 'reopened_or_extended':
+            end = max(end, exact_instant(t['effective_to']) if 'effective_to' in t else NO_END)
     return end
+
+
+def open_throughout(transitions, start, end):
+    """Open throughout: every transition that touches the window is open, and together they cover it from the
+    clock start to its end with no gap. A gap is a period of unknown state."""
+    covering = [t for t in transitions if exact_instant(t['effective_from']) < end
+                and ('effective_to' not in t or exact_instant(t['effective_to']) > start)]
+    reach = start
+    for t in sorted(covering, key=lambda t: exact_instant(t['effective_from'])):
+        if exact_instant(t['effective_from']) > reach:
+            break
+        reach = max(reach, exact_instant(t['effective_to'])) if 'effective_to' in t else end
+    return reach >= end and all(t['state'] in OPEN_STATES for t in covering)
 
 
 
@@ -390,16 +407,7 @@ def check(records, schema):
             if exact_read < end:
                 expected = 'pending'
             else:
-                covering = [t for t in known if exact_instant(t['effective_from']) < end
-                            and ('effective_to' not in t or exact_instant(t['effective_to']) > cs_lo)]
-                # Open throughout: every known transition in the window is open, and together they cover the window
-                # from the clock start to its end with no gap. A gap is a period of unknown state.
-                reach = cs_lo
-                for t in sorted(covering, key=lambda t: exact_instant(t['effective_from'])):
-                    if exact_instant(t['effective_from']) > reach:
-                        break
-                    reach = max(reach, exact_instant(t['effective_to'])) if 'effective_to' in t else end
-                open_all = reach >= end and all(t['state'] in OPEN_STATES for t in covering)
+                open_all = open_throughout(known, cs_lo, end)
                 expected = 'matured_absent' if open_all else 'unknown'
                 if open_all and rd.get('matured_under_rule_version') != window['rule_version']:
                     add('OR-12', rd['record_id'], 'a matured absence records the rule version it matured under')

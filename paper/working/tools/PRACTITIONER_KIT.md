@@ -6,7 +6,7 @@ The paper is written first for three groups: teams about to put an AI agent into
 
 | If you are | Do this | Read | Skip |
 |---|---|---|---|
-| A fraud practitioner | Take the three requirements as a checklist | Section 1; the four rules that open Section 8; Section 8.3 | Sections 2, 3 and 9; the audit; the evaluations |
+| A fraud practitioner | Take the three requirements as a checklist | Section 1; Section 8.3; the ten conditions of Section 8.6 | Sections 2, 3 and 9; the audit; the evaluations |
 | About to put an agent into investigations | The checklist, then check how the agent's records are kept | Also Sections 5.1, 6.2, 6.4, 6.5 and 7.3, and the traces in Sections 8.1 and 8.2 | Sections 2, 3 and 9 |
 | Buying or building an agent | Put the acceptance questions below to the design review; run the conformance suites on sample histories | Also Section 5 and Supplement S4 and S5 | Sections 2 and 3 |
 | Able to audit closed cases, or planning a study | The half-day first pass, then the full audit; later, a comparative study | Supplement S7.1 and Section 9 | Sections 2 and 3 |
@@ -50,9 +50,10 @@ Engineers can use the included histories without an agent, platform access or pr
 ```sh
 python3 tools/outcome_conformance.py
 python3 tools/investigation_conformance.py
+python3 tools/negative_property.py
 ```
 
-The first checks outcome histories against the schema and OR rules in S4.2. The second checks investigation and release histories, compares paired histories, and exercises the joint rule in S4.4. The suites accept valid histories and check specified rejections of invalid ones. An unexpected rejection of a permissible history or acceptance of a prohibited one warrants checking the record, the stated rule and the checker. Passing these fixtures establishes conformance on the supplied examples. It does not establish truthful records, human review or better decisions.
+The first checks outcome histories against the schema and OR rules in S4.2. The second checks investigation and release histories, compares paired histories, and exercises the joint rule in S4.4. The third checks the ten conditions of manuscript Section 8.6 for reading silence as a negative, with one pair of histories for each field the decision needs. The suites accept valid histories and check specified rejections of invalid ones. An unexpected rejection of a permissible history or acceptance of a prohibited one warrants checking the record, the stated rule and the checker. Passing these fixtures establishes conformance on the supplied examples. It does not establish truthful records, human review or better decisions.
 
 ## Evaluate decision support in a later study
 
